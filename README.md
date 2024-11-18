@@ -18,10 +18,10 @@ Bienvenue dans le projet **PPII - Semestre S5**. Ce projet est réalisé dans le
 ## Membres du groupe
 Veuillez compléter cette section avec les noms des membres du groupe :
 
-- **Nom Prénom 1** - [email@example.com](mailto:email@example.com)
-- **Nom Prénom 2** - [email@example.com](mailto:email@example.com)
-- **Nom Prénom 3** - [email@example.com](mailto:email@example.com)
-- **Nom Prénom 4** - [email@example.com](mailto:email@example.com)
+- **Siccardi Clément** - [clement.siccardi@telecomnancy.eu](mailto:clement.siccardi@telecomnancy.eu)
+- **Lukas Fauré** - [lukas.faure@telecomnancy.eu](mailto:lukas.faure@telecomnancy.eu)
+- **Nom Prénom 3** - [email@telecomnancy.eu](mailto:email@example.com)
+- **Nom Prénom 4** - [email@telecomnancy.eu](mailto:email@example.com)
 - ...
 
 
