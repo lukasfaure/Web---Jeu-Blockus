@@ -1,0 +1,12 @@
+.bg-prim {
+    background-color: #ffd000; 
+    color: white;
+    padding: 20px;
+    margin: 0px 250px 0px 250px;
+}
+
+.tex {
+    font-family: 'Times New Roman', Times, serif;
+    text-shadow: 3px 3px 5px yellow;
+}
+
