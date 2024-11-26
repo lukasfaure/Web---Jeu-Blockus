@@ -20,7 +20,7 @@ Veuillez compléter cette section avec les noms des membres du groupe :
 
 - **Siccardi Clément** - [clement.siccardi@telecomnancy.eu](mailto:clement.siccardi@telecomnancy.eu)
 - **Lukas Fauré** - [lukas.faure@telecomnancy.eu](mailto:lukas.faure@telecomnancy.eu)
-- **Nom Prénom 3** - [email@telecomnancy.eu](mailto:email@example.com)
+- **Senthuran Shanthoosh** - [shanthoosh.senthuran@telecomnancy.eu](mailto:shanthoosh.senthuran@telecomnancy.eu)
 - **Nom Prénom 4** - [email@telecomnancy.eu](mailto:email@example.com)
 - ...
 
