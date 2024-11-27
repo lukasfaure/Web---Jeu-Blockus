@@ -32,14 +32,7 @@ def TournerUnBlocV2(list):
             RotationNum = RotationNum + 1
     return RotaBlocs
 
-GrapheDesRotations = TournerUnBlocV2(listV2)
-
-"""   Le résultat est sous la forme :
-Graphe = { (121, 1) : [[1, 1, 1] , [0, 1, 0]],
- (121, 2): [[0, 1], [1, 1], [0, 1]],
- (121, 3): [[0, 1, 0], [1, 1, 1]],
- (121, 4): [[1, 0], [1, 1], [1, 0]]}        """
-
+GrapheDesRotations = TournerUnBlocV2(listV2)    #Graphe avec toutes les rotations possibles
 
 def InverserListe(list):
     L = []
@@ -47,23 +40,33 @@ def InverserListe(list):
         L.append(list[-i-1])
     return L
 
-#Matrice[(liste[k],m)]
-
 def RetournerUnBloc(Matrice,list) :
-    for k in range(len(list)):                                              #Parcours tous les blocs présent dans la liste (111, 1112,...)
+    for k in range(len(list)):                          #Parcours tous les blocs présent dans la liste (111, 1112,...)
         bloc = list[k][0]
-        for m in range(1,5):                                            #Parcours toutes les rotations
+        for m in range(1,5):                            # toutes les rotations
             A = Matrice[(bloc,m)]
-            L = InverserListe(A)
+            L = InverserListe(A)                        #Inverser les lignes (les 'GROSSES' listes)
             for i in range(len(L)):
-                L[i] = InverserListe(L[i])
+                L[i] = InverserListe(L[i])              #Inverser les colonnes (les 'PETITES' listes)
             Matrice[(bloc,-m)] = L
     return Matrice
 
+Graphe = RetournerUnBloc(GrapheDesRotations)    #Graphe final avec toutes les rotations possibles et tout les retournements possibles
 
 
-L = [(1202 , [[1,1,0],[0,1,1],[0,0,1]]) , 
-(20102 , [[1,0,0],[1,1,1],[0,0,1]]), (20201 , [[1,0,0],[1,1,1],[0,1,0]])]
-M = TournerUnBlocV2(L)
-print(RetournerUnBloc(M,L))
+
+
+"""   Le résultat est sous la forme :
+Graphe = { (121, 1) : [[1, 1, 1] , [0, 1, 0]],
+ (121, 2): [[0, 1], [1, 1], [0, 1]],
+ (121, 3): [[0, 1, 0], [1, 1, 1]],
+ (121, 4): [[1, 0], [1, 1], [1, 0]]}  
+ ....
+ (121, -1) : [[0, 1, 0] , [1, 1, 1]],
+ (121, -2) : [[1,0],[1,1],[1,0]],
+ ....
+      """
+
+
+
     
