@@ -26,7 +26,7 @@ def TournerUnBlocV2(list):
                 L.append([])
             for i in range(NombreColonne):                  #i représente la ligne de la future pièce, j représente la colonne de la future pièce
                 for j in range(NombreLigne):
-                    L[i].append(N[NombreLigne-1-j][i])
+                    L[i].append(N[NombreLigne-1-j][i])      
             RotaBlocs[(list[k][0],RotationNum)] = L
             N = RotaBlocs[(list[k][0],RotationNum)]
             RotationNum = RotationNum + 1
@@ -40,9 +40,30 @@ Graphe = { (121, 1) : [[1, 1, 1] , [0, 1, 0]],
  (121, 3): [[0, 1, 0], [1, 1, 1]],
  (121, 4): [[1, 0], [1, 1], [1, 0]]}        """
 
-def RetournerUnBloc(list) :
-    RetournementBlocs = {}
-    for k in range(list):
-        RetournementBlocs[(list[k][0],1)] = list[k][1]
-        RetournementBlocs[(list[k][0],-1)]
-        pass
+
+def InverserListe(list):
+    L = []
+    for i in range (len(list)):
+        L.append(list[-i-1])
+    return L
+
+#Matrice[(liste[k],m)]
+
+def RetournerUnBloc(Matrice,list) :
+    for k in range(len(list)):                                              #Parcours tous les blocs présent dans la liste (111, 1112,...)
+        bloc = list[k][0]
+        for m in range(1,5):                                            #Parcours toutes les rotations
+            A = Matrice[(bloc,m)]
+            L = InverserListe(A)
+            for i in range(len(L)):
+                L[i] = InverserListe(L[i])
+            Matrice[(bloc,-m)] = L
+    return Matrice
+
+
+
+L = [(1202 , [[1,1,0],[0,1,1],[0,0,1]]) , 
+(20102 , [[1,0,0],[1,1,1],[0,0,1]]), (20201 , [[1,0,0],[1,1,1],[0,1,0]])]
+M = TournerUnBlocV2(L)
+print(RetournerUnBloc(M,L))
+    
