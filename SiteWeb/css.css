@@ -1,0 +1,55 @@
+body {
+    margin: 0;
+    overflow: hidden; 
+}
+video {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; 
+    z-index: -1; 
+}
+.btn_jouer {
+            position: fixed;
+            bottom: 100px;
+            left: 20px;
+            background-color: #5d3a02;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: background-color 0.3s ease;
+}
+.btn_paramètres {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    background-color: #5d3a02;
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    font-size: 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: background-color 0.3s ease;
+}
+
+.btn_jouer:hover {
+    background-color: #743c04;
+}
+.btn_jouer:active {
+    background-color: #6c3902;
+}
+
+.btn_paramètres:hover {
+    background-color: #743c04;
+}
+.btn_paramètres:active {
+    background-color: #6c3902;
+}
