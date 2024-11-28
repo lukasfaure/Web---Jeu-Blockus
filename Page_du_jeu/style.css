@@ -1,0 +1,50 @@
+h1{
+    color: crimson;
+    text-align: center;
+    font-size: 7vh;
+}
+
+.Pause{
+    color: #fff;
+    text-align: center;
+    background-color: darkred;
+    cursor: pointer;
+}
+
+.Pause:hover{
+    background-color: blue;
+}
+
+.Info_joueurs{
+    color: #fff;
+    text-align: center;
+    background-color:darkred;
+    cursor: pointer;
+}
+
+.Info_joueurs:hover{
+    background-color: blue;
+}
+
+.Paramètre{
+    color: #fff;
+    text-align: center;
+    background-color: darkred;
+    cursor: pointer; /* quand je pose la souris sur le bouton-> transfo*/
+}
+
+.Paramètre:hover{
+    background-color: blue; 
+}
+
+.Musique{
+    color: #fff;
+    text-align: center;
+    background-color: darkred;
+    cursor: pointer;
+    /*border-radius: 50%; pour un bouton rond*/
+}
+
+.Musique:hover{
+    background-color: blue;
+}
