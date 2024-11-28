@@ -13,7 +13,9 @@
     <h1>
         BLOKUS
     </h1>
-
+    <h2>
+        Tour n°... :
+    </h2>
     <!--les boutons-->
     <button class="Pause" type="button">
         Pause
@@ -27,8 +29,22 @@
     <button class="Musique" type="button">
         Musique
     </button>
+    
+    <table id="tableau"></table>
+    <script>
+        // Récupération de la table HTML
+        const tableau = document.getElementById('tableau');
 
-
-
+        // Boucle pour créer 20 lignes
+        for (let i = 0; i < 20; i++) {
+            const ligne = document.createElement('tr'); // Crée une ligne
+            // Boucle pour créer 20 cellules dans chaque ligne
+            for (let j = 0; j < 20; j++) {
+                const cellule = document.createElement('td'); // Crée une cellule
+                ligne.appendChild(cellule); // Ajoute la cellule à la ligne
+            }
+            tableau.appendChild(ligne); // Ajoute la ligne au tableau
+        }
+    </script>
 </body>
 </html>

@@ -1,7 +1,14 @@
 h1{
     color: crimson;
+    margin-top: 10px;
     text-align: center;
-    font-size: 7vh;
+    font-size: 8vh;
+}
+
+h2{
+    color:black;
+    text-align: center;
+    font-size: 4vh;
 }
 
 .Pause{
@@ -9,6 +16,17 @@ h1{
     text-align: center;
     background-color: darkred;
     cursor: pointer;
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    border: none;
+    padding: 10px 20px;
+    font-size: 18px;
+    border-radius: 5px;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: background-color 0.3s ease;
+
 }
 
 .Pause:hover{
@@ -20,6 +38,16 @@ h1{
     text-align: center;
     background-color:darkred;
     cursor: pointer;
+    position: fixed;
+    top: 10px;
+    left: 120px;
+    border: none;
+    padding: 10px 20px;
+    font-size: 18px;
+    border-radius: 5px;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: background-color 0.3s ease;
 }
 
 .Info_joueurs:hover{
@@ -31,6 +59,16 @@ h1{
     text-align: center;
     background-color: darkred;
     cursor: pointer; /* quand je pose la souris sur le bouton-> transfo*/
+    position: fixed;
+    top: 10px;
+    right: 10px;
+    border: none;
+    padding: 10px 20px;
+    font-size: 18px;
+    border-radius: 5px;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: background-color 0.3s ease;
 }
 
 .Paramètre:hover{
@@ -43,8 +81,31 @@ h1{
     background-color: darkred;
     cursor: pointer;
     /*border-radius: 50%; pour un bouton rond*/
+    position: fixed;
+    top: 10px;
+    right: 170px;
+    border: none;
+    padding: 10px 20px;
+    font-size: 18px;
+    border-radius: 5px;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: background-color 0.3s ease;
 }
 
 .Musique:hover{
     background-color: blue;
+}
+
+table {
+    width: 45%;
+    height: 10px;
+    border-collapse: collapse; /* Supprime les espaces entre les bordures */
+    margin-left: 420px; /* Déplace la table vers la droite en fonction de px */
+}
+td {
+    border: 1px solid black; /* Ajoute une grille */
+    width: 1px; 
+    height: 0.5px;
+    padding-bottom: 5%; /*pour des carrés*/
 }
