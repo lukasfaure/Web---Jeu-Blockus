@@ -1,10 +1,5 @@
 def NewPlateau():
-    P = []
-    for i in range(20): #Créer une ligne
-        P.append([])
-        for j in range(20): #Rempli cette ligne de 0 qui signifie qu'il n'y a pas de blocs dessus
-            P[i].append(0)
-    return P
+    return [[0 for i in range(20)] for i in range(20)]
 
 """Comment fonctionne une pièce : 121, C'est donc OOO
                                                    O   
@@ -57,4 +52,4 @@ def TournerUnBloc(list):
 
 All = TournerUnBloc(list)
 
-print(All[(20201,2)])
+#print(All[(20201,2)])
