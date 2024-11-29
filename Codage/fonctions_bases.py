@@ -7,49 +7,35 @@ board = NewPlateau()
 
 piece = [[1,0,0],[1,0,0],[1,0,0]]
 
-def corner_piece(piece):  # récupère les coins de la pièce
-    
-    height = len(piece)
-    width = len(piece[0])
-    corner = []
-    # test si les 4 coins de piece font partie de la pièce ou non 
-    
-    for i in [0,height-1]:
-        for j in [0,width-1]:
-            if piece[i][j] == 1 : 
-                corner.append((i,j))
-                
-    # test si sur la premiere/derniere ligne il y a un coin
-    
-    for i in range(1,width-1):
-        if (piece[0][i]==1 and piece[0][i-1]==0) and piece[0][i+1] == 0 :
-            corner.append((0,i))
-        if (piece[height-1][i]==1 and piece[height-1][i-1]==0) and piece[height-1][i+1] == 0 :
-            corner.append((height-1,i))
-    
-    # test si sur la premiere/derniere colonne il y a un coin
-    for i in range(1,height-1):
-        if (piece[i][0]==1 and piece[i-1][0]==0) and piece[i+1][0] == 0 :
-            corner.append((i,0))
-        if (piece[i][width-1]==1 and piece[i-1][width-1]==0) and piece[i+1][width-1] == 0 :
-            corner.append((i,0))
-    
-    # test sur le reste 
-    
-    for i in range(1,height-1): 
-        for j in range(1,width-1):
-            if piece[i][j] == 1 :
-                nb = 0 # nb représente le nombre de 0 entourrant piece[i][j] de chaque coté (max 4 pour une piece de une case isolé)
-                for p in [-1,1]: 
-                    for q in [-1,1]: 
-                        if piece[i+p][i+q] == 0 :
-                            nb += 1
-                if nb >= 2 : 
-                    corner.append((i,j))
-                    
-                    
-    return corner 
-    
+def corner_piece(piece):
+    Hauteur = len(piece)
+    Largeur = len(piece[0])
+    L = []
+    h = 0
+    while h <= Hauteur-1:
+        l = 0
+        while l <= Largeur-1:
+            if piece[h][l] == 1:
+                if (h == 0 or h == Hauteur-1) and (l == 0 or l == Largeur -1):
+                    L.append((h,l))
+                elif h == 0:
+                    if piece[h][l-1] == 0 or piece[h][l+1] == 0:
+                        L.append((h,l))
+                elif h == Hauteur-1:
+                    if piece[h][l-1] == 0 or piece[h][l+1] == 0:
+                        L.append((h,l))
+                elif l == 0:
+                    if piece[h-1][l] == 0 or piece[h+1][l] == 0:
+                        L.append((h,l))
+                elif l == Largeur-1 and piece[h][l] == 1:
+                    if piece[h-1][l] == 0 or piece[h+1][l] == 0:
+                        L.append((h,l))
+                else :
+                    if (piece[h][l-1] == 0 or piece[h][l+1] == 0) and (piece[h-1][l] == 0 or piece[h+1][l] == 0):
+                        L.append((h,l))
+            l = l + 1 
+        h = h + 1
+    return L
     
 
 
