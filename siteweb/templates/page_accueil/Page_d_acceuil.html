@@ -3,14 +3,15 @@
 <head>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Blokus-Page d'acceuil</title>
-    <link href="css.css" rel="stylesheet">  <!--lien vers le CSS-->
+    <link rel="stylesheet" href="{{ url_for('static', filename='accueil/accueil.css') }}">  <!--lien vers le CSS-->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet"> <!--lien vers le CSS Bootstrap-->
+    <script src="{{ url_for('static', filename='accueil/acceuil.js') }}" defer></script> <!-- je lie la page javascript à la page html avec defer qui l'ouvre après-->
 </head>
 
 
 
 <video autoplay loop muted>
-    <source src="videos/acc_video2.mp4" type="video/mp4">   <!--vidéo de fond-->
+    <source src="{{ url_for('static', filename='accueil/acc_video2.mp4') }}" type="video/mp4">   <!--vidéo de fond-->
 </video>
 
 
@@ -25,10 +26,10 @@
         <h5>Paramètres</h5>
     </button>
 
-    <img src="images/Blokus_logo.webp" alt="Blokus logo" style="width: 300px; height: auto;"> <!--logo Blokus en attendant le dessin de 100tch-->
+    <img src="{{ url_for('static', filename='accueil/Blokus_logo.webp') }}" alt="Blokus logo" style="width: 300px; height: auto;"> <!--logo Blokus en attendant le dessin de 100tch-->
 
     <audio autoplay loop>
-        <source src="musiques/musique.mp3" type="audio/mpeg">     <!-- musique de fond (à régler)-->
+        <source src="{{ url_for('static', filename='accueil/musique.mp3') }}" type="audio/mpeg">     <!-- musique de fond (à régler)-->
     </audio>
 
     <div class="fond_flouté" id="flou"></div>    <!-- fond flouté durant l'ouverture du pop up-->
@@ -45,7 +46,7 @@
     </div>
 
 
-<script src="javascript.js"></script> <!-- je lie la page javascript à la page html-->
+
 </body>
 
 
