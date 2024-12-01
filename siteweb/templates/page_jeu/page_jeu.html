@@ -6,11 +6,11 @@
     <title>
         BLOKUS
     </title>
-    <link rel="shortcut icon" href="ring.jpg" type="image/x-icon" /> <!--mini icône à côté du nom de la page : BLOKUS-->
+    <link rel="shortcut icon" href="{{ url_for('static', filename='page_jeu/ring.jpg') }}" type="image/x-icon" /> <!--mini icône à côté du nom de la page : BLOKUS-->
 </head>
 
 <body>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='page_jeu/style.css') }}">
     <h1>
         BLOKUS
     </h1>
@@ -86,7 +86,7 @@
                 </p>
                 <!-- Audio avec ID -->
                 <audio id="myAudio" loop>
-                    <source src="saurontheme.mp3" type="audio/mp3">
+                    <source src="musiques/saurontheme.mp3" type="audio/mp3">
                 </audio>
 
                 <script>
@@ -320,6 +320,7 @@
                 }
             });
         </script>
+<!--blocs-->
 
 </body>
 </html>
