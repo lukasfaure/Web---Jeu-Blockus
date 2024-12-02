@@ -27,7 +27,9 @@
             <span class="close-Pause">&times;</span>
             <h2>Le jeu est en Pause !!!</h2>
             <button id="resumeButtonPause" class="Reprendre">Reprendre</button>
-            <button onclick="location.href='blank.html'" class="Abandonner">Abandonner</button> <!--redirection vers la page d'accueil-->
+            <button class="Abandonner" onclick="location.href='{{ url_for('accueil') }}';"> <!--il y a une erreure ici mais ça marche et ça cause aucun problème donc bon-->
+                Abandonner
+            </button>
             </div>
         </div>
     <!--Joueur-->
@@ -86,7 +88,7 @@
                 </p>
                 <!-- Audio avec ID -->
                 <audio id="myAudio" loop>
-                    <source src="musiques/saurontheme.mp3" type="audio/mp3">
+                    <source src="{{ url_for('static', filename='page_jeu/saurontheme.mp3') }}" type="audio/mp3">
                 </audio>
 
                 <script>
