@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Texte barré en diagonale</title>
+    <style>
+        .barrée-diagonale {
+            position: relative;
+            display: inline-block;
+            padding: 10px;
+        }
+
+        .barrée-diagonale::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-top: 2px solid black;  /* La ligne diagonale */
+            transform: rotate(45deg);  /* Tourner la ligne pour obtenir un effet diagonal */
+            transform-origin: top left; /* Définir l'origine de la rotation au coin supérieur gauche */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="barrée-diagonale">
+        Ce texte est barré en diagonale.
+    </div>
+
+</body>
+</html>

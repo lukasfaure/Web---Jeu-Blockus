@@ -21,15 +21,11 @@
        <h5>Jouer</h5>
     </button>
 
-    <button class="btn_paramètres" id="popup_paramètres">      <!-- un bouton paramètre pour plus tard (musique, sons, mode daltonien j'en sais rien)-->
+    <button class="btn_paramètres" id="popup_param1">      <!-- un bouton paramètre pour plus tard (musique, sons, mode daltonien j'en sais rien)-->
         <h5>Paramètres</h5>
     </button>
 
     <img src="Blokus_logo.webp" alt="Blokus logo" style="width: 300px; height: auto;"> <!--logo Blokus en attendant le dessin de 100tch-->
-
-    <audio autoplay loop>
-        <source src="musique.mp3" type="audio/mpeg">     <!-- musique de fond (à régler)-->
-    </audio>
 
     <div class="fond_flouté" id="flou"></div>    <!-- fond flouté durant l'ouverture du pop up-->
 
@@ -39,13 +35,34 @@
             <input type="text" placeholder="Nom d'utilisateur" required class="champ-a-remplir"><br> <!--le br permet de faire un retour à la ligne-->
             <input type="password" placeholder="Mot de passe" required class="champ-a-remplir"><br>
             <button type="submit" class="btn-se-connecter">Se connecter</button>
-            <button type="submit" class="btn-pas-de-compte">Je ne fais pas encore parti de la communauté de l'anneau</button>
+            <button class="btn-pas-de-compte" id="popup_inscription1">Je ne fais pas encore parti de la communauté de l'anneau</button>
         </form>  <!-- pop up de connexion-->
+
+    <div class="popup_inscription" id="popup_inscription2">
+        <h5 class="centrer_texte">Inscription</h5>
+        <form>
+            <input type="text" placeholder="Nom d'utilisateur" required class="champ-a-remplir"><br> <!--le br permet de faire un retour à la ligne-->
+            <input type="password" placeholder="Mot de passe" required class="champ-a-remplir"><br>
+            <button type="submit" class="btn-se-connecter">S'inscrire</button>
+            <button class="btn-pas-de-compte" id="popup_reconnexion">Je fais déjà parti de la communauté de l'anneau</button>
+        </form>  <!-- pop up de connexion-->
+
+    </div>
         
     </div>
-    <div class = "popupParam" id="popup_param2"
-        <
 
+
+    <div class = "popupParam" id="popup_param2">            <!-- Gère le clique sur Paramètres-->
+        <h5 class="centrer_texte">Paramètres</h5>
+        <button class="btn_musique" id="musique">           <!-- Gère le bouton musique -->
+            Musique
+         </button>
+         <input id="volume" type="range" min="0" max="1" step ="0.1" value="0.5">   <!-- Créer la barre de volume -->
+         <br><br>
+         <button class="btn_luminosité" id="lum">                                   <!-- Bouton luminosité -->
+            Luminosité
+         </button>
+         <input type="range" id="luminosité" min="50" max="200" value="100">        <!-- Gère la luminosité -->
     </div>
 
 
