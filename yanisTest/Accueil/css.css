@@ -88,6 +88,21 @@ video {
     width: 750px; /*largeur de 300 pixels */
 }
 
+.popupParam {
+
+    display: none; /* n'affiche pas le flou par défaut mais que quand le javascript lui dit*/
+    position: fixed; /*il ne bouge pas meme si on scroll */
+    top: 50%;
+    left: 50%;  /* place le popup au centre */
+    transform: translate(-50%, -50%); /* translate le popup un peu à gauche et vers le haut pour bien le centrer sinon il est au bord de la fenetre */
+    background-color: white;
+    padding: 20px; /* espacement entre l'interieur et les bords */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /*je me suis fait kiffer j'ai rajouté de l'ombre */
+    border-radius: 8px; /*la aussi en arrondissant les bords */
+    z-index: 1001; /*place le popup au dessus du flou qui était en 1000 */
+    width: 1200px; /*largeur de 300 pixels */
+}
+
 .centrer_texte {
     text-align: center;
 }
