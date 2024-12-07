@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blokus-Page d'acceuil</title>
+    <link href="../static/accueil/accueil.css" rel="stylesheet">  <!--lien vers le CSS-->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet"> <!--lien vers le CSS Bootstrap-->
+</head>
+
+
+
+<video autoplay loop muted>
+    <source src="../static/accueil/acc_video2.mp4" type="video/mp4">   <!--vidéo de fond-->
+</video>
+
+
+
+<body>
+
+    <button class="btn_jouer" id="popup_connexion">  <!-- le bouton jouer ouvre un pop up pour se connecter-->
+       <h5>Jouer</h5>
+    </button>
+
+    <button class="btn_paramètres" id="popup_param1">      <!-- un bouton paramètre pour plus tard (musique, sons, mode daltonien j'en sais rien)-->
+        <h5>Paramètres</h5>
+    </button>
+
+    <img src="../static/accueil/Blokus_logo.webp" alt="Blokus logo" style="width: 300px; height: auto;"> <!--logo Blokus en attendant le dessin de 100tch-->
+
+    <div class="fond_flouté" id="flou"></div>    <!-- fond flouté durant l'ouverture du pop up-->
+
+    <div class="popup" id="popuplogin">
+        <h5 class="centrer_texte">Connexion</h5>
+        <form action="{{ url_for('connexion')}}" method="POST">
+            <input type="text" name="pseudo" placeholder="Nom d'utilisateur" required class="champ-a-remplir"><br> <!--le br permet de faire un retour à la ligne-->
+            <input type="password" name="password" placeholder="Mot de passe" required class="champ-a-remplir"><br>
+            <button type="submit" class="btn-se-connecter">Se connecter</button>
+            <button class="btn-pas-de-compte" id="popup_inscription1">Je ne fais pas encore parti de la communauté de l'anneau</button>
+        </form>  <!-- pop up de connexion-->
+
+    <div class="popup_inscription" id="popup_inscription2">
+        <h5 class="centrer_texte">Inscription</h5>
+        <form action ="{{ url_for('inscription')}}" method="POST">
+            <input type="text" name="pseudo" placeholder="Nom d'utilisateur" required class="champ-a-remplir"><br> <!--le br permet de faire un retour à la ligne-->
+            <input type="password" name="password" placeholder="Mot de passe" required class="champ-a-remplir"><br>
+            <button type="submit" class="btn-se-connecter">S'inscrire</button>
+            <button class="btn-pas-de-compte" id="popup_reconnexion">Je fais déjà parti de la communauté de l'anneau</button>
+        </form>  <!-- pop up d'inscription'-->
+
+    </div>
+        
+    </div>
+
+
+    <div class = "popupParam" id="popup_param2">            <!-- Gère le clique sur Paramètres-->
+        <h5 class="centrer_texte">Paramètres</h5>
+        <button class="btn_musique" id="musique">           <!-- Gère le bouton musique -->
+            Musique
+         </button>
+         <input id="volume" type="range" min="0" max="1" step ="0.1" value="0.5">   <!-- Créer la barre de volume -->
+         <br><br>
+         <button class="btn_luminosité" id="lum">                                   <!-- Bouton luminosité -->
+            Luminosité
+         </button>
+         <input type="range" id="luminosité" min="50" max="200" value="100">        <!-- Gère la luminosité -->
+    </div>
+
+
+<script src="../static/accueil/acceuil.js"></script> <!-- je lie la page javascript à la page html-->
+</body>
+
+
+</html>
