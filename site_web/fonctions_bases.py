@@ -1,8 +1,3 @@
-from TournerUnBloc import *
-
-
-
-board = NewPlateau()
 
 
 piece = [[1,0,0],[1,0,0],[1,0,0]]
@@ -386,7 +381,7 @@ def place_piece(board, piece, x, y, player):
                     x += 1
         
         return board
-    
+    raise ValueError
     
 
 
