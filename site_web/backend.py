@@ -170,6 +170,35 @@ def inscription():
     conn.close()
     return 'okok'
 
+# Route pour se connecter
+@app.route('/co', methods=['POST'])
+def connexion():
+    conn = sqlite3.connect("db/game.db") #ouverture de la bd
+    cursor = conn.cursor() # nécessaire pour intéragir avec la bd
+    donnees = request.form
+    Pseudo = donnees.get('pseudo')
+    Password = donnees.get('password')
+    cursor.execute("SELECT Password from Joueur WHERE pseudo = ?", (Pseudo,)) 
+    mdp = cursor.fetchone()
+    print(mdp)
+    if mdp is None or mdp[0] != Password:
+        return "Pseudo ou mot de passe faux1"
+    else :
+        return render_template('page_apres_accueil.html')
+        
+# Route pour s'inscrire  
+@app.route('/ins', methods=['POST'])        
+def inscription():
+    conn = sqlite3.connect("db/game.db") #ouverture de la bd
+    cursor = conn.cursor() # nécessaire pour intéragir avec la bd
+    donnees = request.form
+    pseudo = donnees.get('pseudo')
+    password = donnees.get('password')
+    cursor.execute("INSERT INTO Joueur (Pseudo, Password) VALUES (?, ?)", (pseudo, password))
+    conn.commit()
+    conn.close()
+    return render_template("Page_d_accueil.html")
+
 
 
 
