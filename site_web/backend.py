@@ -9,10 +9,10 @@ app = Flask(__name__)
 socketio = SocketIO(app)
 
 # Connexion à la base de données (éviter `check_same_thread=False` en production)
-base_donnee = "db/game.db"
+
 
 def get_db():
-    conn = sqlite3.connect(base_donnee)
+    conn = sqlite3.connect("game.db")
     conn.row_factory = sqlite3.Row
     return conn
 
