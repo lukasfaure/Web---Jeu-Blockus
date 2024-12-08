@@ -2,16 +2,17 @@ from flask import Flask, render_template, request, jsonify
 from flask_socketio import SocketIO, emit
 import sqlite3
 import json
-from fonctions_bases import place_piece  
+from fonctions_bases import place_piece 
+from datetime import datetime 
 
 app = Flask(__name__)
 socketio = SocketIO(app)
 
 # Connexion à la base de données (éviter `check_same_thread=False` en production)
-
+base_donnee = "db/game.db"
 
 def get_db():
-    conn = sqlite3.connect("db/game.db")
+    conn = sqlite3.connect(base_donnee)
     conn.row_factory = sqlite3.Row
     return conn
 
@@ -46,7 +47,7 @@ class Board:
 def index():
     return render_template("Page_d_accueil.html")
     #return render_template('Page_d_accueil.html')  # Rendu du fichier HTML
-    
+
 @app.route('/gametest')
 def gametest():
     return render_template("page_jeu.html")
@@ -88,7 +89,7 @@ def inscription():
 def manage_game(game_id):
     conn = get_db()
     cursor = conn.cursor()
-
+    
     # Vérifier si la partie existe
     cursor.execute("SELECT * FROM Partie WHERE id_partie = ?", (game_id,))
     partie = cursor.fetchone()
@@ -124,18 +125,23 @@ def manage_game(game_id):
 
 @socketio.on('create_game')
 # Connexion à la base de données et insertion d'une nouvelle partie
-def add_new_game(état, board_data):
-    conn = sqlite3.connect('db/game.db')
+def add_new_game():
+    conn = sqlite3.connect('')
     cursor = conn.cursor()
-
+    cursor.execute("SELECT COUNT(*) FROM Partie")
+    idp = cursor.fetchone()[0] + 1
     # Convertir le plateau de jeu en chaîne JSON
-    board_json = json.dumps(board_data)
+    board = [[0 for i in range(20)] for i in range(20)]
 
     # Requête SQL pour insérer une nouvelle partie
-    requete_ajout_partie = " "
+    requete_ajout_partie = """INSERT INTO db/game.db
+                          (id_partie, date_creation, etat, dernier_joueur, numero_dernier_tour, Matrice) 
+                           VALUES 
+                          (?,?,'en_cours',1,0,?)"""
     
     # Exécution de la requête d'insertion
-    cursor.execute(requete_ajout_partie, (état, board_json))
+    date = str(datetime.now())
+    cursor.execute(requete_ajout_partie, (idp,date,board ))
 
     # Validation des changements
     conn.commit()
