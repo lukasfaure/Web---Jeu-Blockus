@@ -18,9 +18,9 @@ def get_db():
 
 # Classe Joueur et Board
 class Joueur:
-    def __init__(self, nom, id):
+    def __init__(self, nom, num):
         self.nom = nom
-        self.id = id
+        self.numero = num
 
 class Board:
     def __init__(self, board_data, joueurs):
@@ -109,14 +109,17 @@ def manage_game(game_id):
         WHERE Numéro_joueur.id_partie = ?
     """, (game_id,))
     joueurs_data = cursor.fetchall()
-    joueurs = [Joueur(nom=row['Pseudo'], id=index) for index, row in enumerate(joueurs_data)]
+    joueurs = []
+    for row in joueurs_data:
+        joueurs.append(Joueur(nom=row['Pseudo'], num=i))
+        i += 1
 
     # Charger la matrice (plateau de jeu)
-    board_data = json.loads(partie['Matrice'])
+    board = json.loads(partie['Matrice'])
 
     conn.close()
 
-    return render_template('game_page.html', game_id=game_id, board=board_data, joueurs=[joueur.nom for joueur in joueurs])
+    return render_template('game_page.html', game_id=game_id, board=board, joueurs=[joueur.nom for joueur in joueurs])
 
 
 
@@ -129,7 +132,7 @@ def add_new_game():
     conn = sqlite3.connect('')
     cursor = conn.cursor()
     cursor.execute("SELECT COUNT(*) FROM Partie")
-    idp = cursor.fetchone()[0] + 1
+    idp = cursor.fetchone()[0] + 1 #id de la partie qui correspond au numéro de la partie dans la db ce qui permet d'éviter d'avoir 2 id identiques
     # Convertir le plateau de jeu en chaîne JSON
     board = [[0 for i in range(20)] for i in range(20)]
 
@@ -159,7 +162,7 @@ def start_game(data):
     cursor = conn.cursor()
 
     cursor.execute("SELECT Matrice FROM Partie WHERE id_partie = ?", (game_id,))
-    board_data = json.loads(cursor.fetchone()['Matrice'])
+    board = json.loads(cursor.fetchone()['Matrice'])
 
     cursor.execute("""
         SELECT Joueur.Pseudo 
@@ -168,10 +171,13 @@ def start_game(data):
         WHERE Numéro_joueur.id_partie = ?
     """, (game_id,))
     joueurs_data = cursor.fetchall()
-    joueurs = [Joueur(nom=row['Pseudo'], id=index) for index, row in enumerate(joueurs_data)]
+    joueurs = []
+    for row in joueurs_data:
+        joueurs.append(Joueur(nom=row['Pseudo'], num=i))
+        i += 1
 
     # Initialiser le plateau et la partie
-    board = Board(board_data, joueurs)
+    board = Board(board, joueurs)
 
     # Émettre l'état initial du jeu
     emit('update_board', {'board': board.board, 'joueurs': [joueur.nom for joueur in joueurs]})
