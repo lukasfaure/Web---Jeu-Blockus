@@ -1,3 +1,4 @@
+
 h1{
     color: crimson;
     margin-top: 6px;
@@ -267,3 +268,17 @@ td {
 .tourner:hover{
     background-color: rgb(114, 114, 0);
 }
+
+/* Image de fond et configuration principale */
+body {
+    margin: 0;
+    padding: 0;
+    background-image: url('/static/images/plateau.png');
+    background-size: cover; 
+    background-position: center; 
+    background-repeat: no-repeat; 
+    height: 100vh; 
+}
+
+
+
