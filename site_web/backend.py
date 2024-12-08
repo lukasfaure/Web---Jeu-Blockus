@@ -8,10 +8,10 @@ app = Flask(__name__)
 socketio = SocketIO(app)
 
 # Connexion à la base de données (éviter `check_same_thread=False` en production)
-DATABASE = "db/game.db"
+
 
 def get_db():
-    conn = sqlite3.connect(DATABASE)
+    conn = sqlite3.connect("db/game.db")
     conn.row_factory = sqlite3.Row
     return conn
 
@@ -23,10 +23,11 @@ class Joueur:
 
 class Board:
     def __init__(self, board_data, joueurs):
-        self.board = board_data
-        self.joueurs = joueurs
-        self.joueur_actuel = 0
-        self.joueurs_passes = set()
+        self.board = board_data  
+        self.joueurs = joueurs  
+        self.joueur_actuel = 0  
+        self.joueurs_passes = set()  # Ensemble des joueurs ayant passé leur tour : set est une structure de donnée , non ordonnée et sans répétition : {1;2;3}
+        self.partie_terminee = False
 
     def joueur_suivant(self):
         self.joueur_actuel = (self.joueur_actuel + 1) % len(self.joueurs)
@@ -34,14 +35,56 @@ class Board:
     def tous_passent(self):
         return len(self.joueurs_passes) == len(self.joueurs)
 
+    def joueur_actuel_nom(self):
+        return self.joueurs[self.joueur_actuel].nom
+
+    def terminer_partie(self):
+        self.partie_terminee = True
+
 #route principale
 @app.route('/')
 def index():
     return render_template("Page_d_accueil.html")
     #return render_template('Page_d_accueil.html')  # Rendu du fichier HTML
+    
+@app.route('/gametest')
+def gametest():
+    return render_template("page_jeu.html")
+
+# Route pour se connecter
+@app.route('/co', methods=['POST'])
+def connexion():
+    conn = sqlite3.connect("db/game.db") #ouverture de la bd
+    cursor = conn.cursor() # nécessaire pour intéragir avec la bd
+    donnees = request.form
+    Pseudo = donnees.get('pseudo')
+    Password = donnees.get('password')
+    cursor.execute("SELECT Password from Joueur WHERE pseudo = ?", (Pseudo,)) 
+    mdp = cursor.fetchone()
+    print(mdp)
+    if mdp is None or mdp[0] != Password:
+        return "Pseudo ou mot de passe faux1"
+    else :
+        return render_template('page_apres_accueil.html')
+        
+# Route pour s'inscrire  
+@app.route('/ins', methods=['POST'])        
+def inscription():
+    conn = sqlite3.connect("db/game.db") #ouverture de la bd
+    cursor = conn.cursor() # nécessaire pour intéragir avec la bd
+    donnees = request.form
+    pseudo = donnees.get('pseudo')
+    password = donnees.get('password')
+    cursor.execute("INSERT INTO Joueur (Pseudo, Password) VALUES (?, ?)", (pseudo, password))
+    conn.commit()
+    conn.close()
+    return render_template("Page_d_accueil.html")
+
+
 
 # Route pour gérer une partie
 @app.route('/game/<int:game_id>')
+
 def manage_game(game_id):
     conn = get_db()
     cursor = conn.cursor()
@@ -72,25 +115,46 @@ def manage_game(game_id):
 
     conn.close()
 
-    return render_template(
-        'game_page.html',
-        game_id=game_id,
-        board=board_data,
-        joueurs=[joueur.nom for joueur in joueurs]
-    )
+    return render_template('game_page.html', game_id=game_id, board=board_data, joueurs=[joueur.nom for joueur in joueurs])
+
+
+
+
+
+
+@socketio.on('create_game')
+# Connexion à la base de données et insertion d'une nouvelle partie
+def add_new_game(état, board_data):
+    conn = sqlite3.connect('db/game.db')
+    cursor = conn.cursor()
+
+    # Convertir le plateau de jeu en chaîne JSON
+    board_json = json.dumps(board_data)
+
+    # Requête SQL pour insérer une nouvelle partie
+    requete_ajout_partie = " "
+    
+    # Exécution de la requête d'insertion
+    cursor.execute(requete_ajout_partie, (état, board_json))
+
+    # Validation des changements
+    conn.commit()
+    print("Nouvelle partie ajoutée avec succès.")
+
+    # Fermeture de la connexion
+    conn.close()
 
 # Événement Socket.IO pour démarrer une partie
 @socketio.on('start_game')
+
 def start_game(data):
     game_id = data['game_id']
     conn = get_db()
     cursor = conn.cursor()
 
-    # Charger la matrice
     cursor.execute("SELECT Matrice FROM Partie WHERE id_partie = ?", (game_id,))
     board_data = json.loads(cursor.fetchone()['Matrice'])
 
-    # Charger les joueurs
     cursor.execute("""
         SELECT Joueur.Pseudo 
         FROM Numéro_joueur
@@ -100,104 +164,56 @@ def start_game(data):
     joueurs_data = cursor.fetchall()
     joueurs = [Joueur(nom=row['Pseudo'], id=index) for index, row in enumerate(joueurs_data)]
 
-    # Initialiser le plateau
+    # Initialiser le plateau et la partie
     board = Board(board_data, joueurs)
 
-    emit('update_board', {
-        'board': board.board,
-        'joueurs': [joueur.nom for joueur in joueurs]
-    })
+    # Émettre l'état initial du jeu
+    emit('update_board', {'board': board.board, 'joueurs': [joueur.nom for joueur in joueurs]})
 
     conn.close()
 
+
 # Événement Socket.IO pour gérer les actions des joueurs
 @socketio.on('player_action')
-def player_action(data):
-    action_type = data['action_type']
-    game_id = data['game_id']
-    conn = get_db()
-    cursor = conn.cursor()
 
-    cursor.execute("SELECT Matrice FROM Partie WHERE id_partie = ?", (game_id,))
-    board_data = json.loads(cursor.fetchone()['Matrice'])
+def player_action(data):
+    """Gère les actions des joueurs."""
+    game_id = data['game_id']
+    action_type = data['action_type']
+    board = app.config.get(f'game_{game_id}')
+
+    if not board:
+        emit('error', {"message": "Partie introuvable"})
+        return
+
+    joueur_nom = board.joueur_actuel_nom()
 
     if action_type == 'pass':
-        emit('player_passed', {"message": "Le joueur a passé son tour"})
+        board.joueurs_passes.add(joueur_nom)
+        emit('player_passed', {"joueur": joueur_nom}, broadcast=True)
     elif action_type == 'place_piece':
         piece = data['piece']
         x = data['x']
         y = data['y']
-        joueur_nom = data['joueur']
         try:
-            place_piece(board_data, piece, x, y, joueur_nom)  # Remplir la logique
-            cursor.execute("UPDATE Partie SET Matrice = ? WHERE id_partie = ?", (json.dumps(board_data), game_id))
-            conn.commit()
-            emit('update_board', {"board": board_data})
+            place_piece(board.board, piece, x, y, joueur_nom)
+            board.joueurs_passes.clear()  # Réinitialiser les passes si une pièce est placée
+            emit('update_board', {"board": board.board}, broadcast=True)
         except ValueError:
             emit('error', {"message": "Placement non valide"})
+            return
 
-    conn.close()
+    # Vérifier si tous les joueurs ont passé leur tour
+    if board.tous_passent():
+        emit('game_over', {"message": "Tous les joueurs ont passé leur tour. Fin de la partie."}, broadcast=True)
+
+    # Passer au joueur suivant
+    board.joueur_suivant()
 
 
 
 
-# Route pour afficher le formulaire et traiter les données soumises
-@app.route('/co', methods=['POST'])
-def connexion():
-    conn = sqlite3.connect("db/game.db") #ouverture de la bd
-    cursor = conn.cursor() # nécessaire pour intéragir avec la bd
-    donnees = request.form
-    Pseudo = donnees.get('pseudo')
-    Password = donnees.get('password')
-    cursor.execute("SELECT Password from Joueur WHERE pseudo = ?", (Pseudo,)) 
-    mdp = cursor.fetchone()
-    print(mdp)
-    if mdp is None or mdp[0] != Password:
-        return "Pseudo ou mot de passe faux1"
-    else :
-        return render_template('page_apres_accueil.html')
-        
-        
-@app.route('/ins', methods=['POST'])        
-def inscription():
-    conn = sqlite3.connect("db/game.db") #ouverture de la bd
-    cursor = conn.cursor() # nécessaire pour intéragir avec la bd
-    donnees = request.form
-    pseudo = donnees.get('pseudo')
-    password = donnees.get('password')
-    cursor.execute("INSERT INTO Joueur (Pseudo, Password) VALUES (?, ?)", (pseudo, password))
-    conn.commit()
-    conn.close()
-    return 'okok'
 
-# Route pour se connecter
-@app.route('/co', methods=['POST'])
-def connexion():
-    conn = sqlite3.connect("db/game.db") #ouverture de la bd
-    cursor = conn.cursor() # nécessaire pour intéragir avec la bd
-    donnees = request.form
-    Pseudo = donnees.get('pseudo')
-    Password = donnees.get('password')
-    cursor.execute("SELECT Password from Joueur WHERE pseudo = ?", (Pseudo,)) 
-    mdp = cursor.fetchone()
-    print(mdp)
-    if mdp is None or mdp[0] != Password:
-        return "Pseudo ou mot de passe faux1"
-    else :
-        return render_template('page_apres_accueil.html')
-        
-# Route pour s'inscrire  
-@app.route('/ins', methods=['POST'])        
-def inscription():
-    conn = sqlite3.connect("db/game.db") #ouverture de la bd
-    cursor = conn.cursor() # nécessaire pour intéragir avec la bd
-    donnees = request.form
-    pseudo = donnees.get('pseudo')
-    password = donnees.get('password')
-    cursor.execute("INSERT INTO Joueur (Pseudo, Password) VALUES (?, ?)", (pseudo, password))
-    conn.commit()
-    conn.close()
-    return render_template("Page_d_accueil.html")
 
 
 

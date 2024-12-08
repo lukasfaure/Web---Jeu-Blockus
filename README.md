@@ -21,7 +21,7 @@ Veuillez compléter cette section avec les noms des membres du groupe :
 - **Siccardi Clément** - [clement.siccardi@telecomnancy.eu](mailto:clement.siccardi@telecomnancy.eu)
 - **Lukas Fauré** - [lukas.faure@telecomnancy.eu](mailto:lukas.faure@telecomnancy.eu)
 - **Senthuran Shanthoosh** - [shanthoosh.senthuran@telecomnancy.eu](mailto:shanthoosh.senthuran@telecomnancy.eu)
-- **Nom Prénom 4** - [email@telecomnancy.eu](mailto:email@example.com)
+- **Yanis STOUTAH ** - [yanis.stoutah@telecomnancy.eu](mailto:yanis.stoutah@telecomnancy.eu)
 - ...
 
 
@@ -29,7 +29,7 @@ Veuillez compléter cette section avec les noms des membres du groupe :
 
 Ajoutez ici une description du projet, ses objectifs, et toute autre information pertinente :
 
-- **Sujet :** 
+- **Sujet :Blokus** 
 - **Objectifs :**
 - **Technologies utilisées :**
 
