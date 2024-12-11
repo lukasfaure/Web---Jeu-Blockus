@@ -154,7 +154,7 @@ h1{
     position: absolute;
     border-collapse: collapse; /* Supprime les espaces entre les bordures */
     left: 36%;
-    top: 11%;
+    top: 11.5%;
 }
 .tableau2{
     width: 25%;
@@ -285,7 +285,7 @@ td {
 body {
     margin: 0;
     padding: 0;
-    background-image: url('/static/images/plateau.png');
+    background-image: url('/static/images/plateau_vide_2.png');
     background-size: cover; 
     background-position: center; 
     background-repeat: no-repeat; 
