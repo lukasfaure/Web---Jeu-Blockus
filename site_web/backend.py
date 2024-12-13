@@ -103,7 +103,7 @@ def manage_game(game_id):
 
     # Charger les joueurs
     cursor.execute("""
-        SELECT Joueur.Pseudo 
+        SELECT Joueur.Pseudo, 
         FROM Numéro_joueur
         JOIN Joueur ON Numéro_joueur.Pseudo = Joueur.Pseudo
         WHERE Numéro_joueur.id_partie = ?
@@ -175,10 +175,10 @@ def start_game(data):
     for row in joueurs_data:
         joueurs.append(Joueur(nom=row['Pseudo'], num=i))
         i += 1
-
+    app.config['jouer_{game_id}'] = joueurs #permet de sauvegarder temporairement les joueurs et y accéder dans d'autres fonctions
     # Initialiser le plateau et la partie
     board = Board(board, joueurs)
-
+    app.config['board'] = board
     # Émettre l'état initial du jeu
     emit('update_board', {'board': board.board, 'joueurs': [joueur.nom for joueur in joueurs]})
 
@@ -223,6 +223,28 @@ def player_action(data):
     board.joueur_suivant()
 
 
+@socketio.on('abandon_game')
+def abandon(data):
+    game_id = data['game_id']
+    # print(f"Game {game_id} abandoned.")
+    player_number = data['player_number']
+    player_pseudo = data['player_pseudo']
+    board = app.config.get(f'game_{game_id}')
+    players = app.config.get[f'joueurs_{game_id}']
+    players.remove(f'{player_pseudo}')
+    conn = sqlite3.connect('game.db')
+    cursor = conn.cursor()
+    update_request = """
+        DELETE FROM Numéro_joueur
+            WHERE Pseudo = ? AND id_partie = ?;
+                            """
+    cursor.execute(update_request, (player_pseudo,game_id)) # enlève la table avec le joueur et l'id de la partie pour montrer qu'il a give up
+
+    # informer 
+    socketio.emit('game_abandoned', {
+        'game_id': game_id,
+        'player_number': player_number
+    }, broadcast=True)
 
 
 
