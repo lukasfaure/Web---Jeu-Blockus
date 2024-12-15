@@ -23,7 +23,7 @@
             Pause
         </button>
         <div id="modalPause" class="modal-Pause">
-            <div class="modal-content-Pause">
+            <div class="modal-contenu-Pause">
             <span class="close-Pause">&times;</span>
             <h2>Le jeu est en Pause !!!</h2>
             <button id="resumeButtonPause" class="Reprendre">Reprendre</button>
@@ -37,7 +37,7 @@
             Joueurs
         </button>
         <div id="modalJoueur" class="modal-Joueur">
-            <div class="modal-content-Joueur">
+            <div class="modal-contenu-Joueur">
                 <span class="close-Joueur">&times;</span>
                     <p><button class="joueur-1">Joueur n°1</button></p>
                     <p><button class="joueur-2">Joueur n°2</button></p>
@@ -51,7 +51,7 @@
             Paramètre
         </button>
         <div id="modalParametres" class="modal-Parametres">
-            <div class="modal-content-Parametres">
+            <div class="modal-contenu-Parametres">
                 <span class="close-Parametres">&times;</span>
                 <h2>Paramètre du Jeu</h2>
                 <p>
@@ -71,23 +71,23 @@
             Musique
         </button>
         <div id="modalMusique" class="modal-Musique">
-            <div class="modal-content-Musique">
+            <div class="modal-contenu-Musique">
                 <span class="close-Musique">&times;</span>
                 <h2>Options de Musique</h2>
-                <!-- Bouton pour jouer l'audio -->
+                <!-- bouton pour jouer l'audio -->
                 <p>
                     <button onclick="playAudio()">Son</button>
 
-                    <!-- Bouton pour couper/reprendre le son -->
-                    <button onclick="toggleMute()">Mute/Unmute</button>
+                    <!-- bouton pour couper/reprendre le son -->
+                    <button onclick="mute()">Mute/Unmute</button>
                 </p>
                 <p>
-                    <!-- Curseur pour ajuster le volume -->
+                    <!-- curseur pour ajuster le volume -->
                     <label for="volumeControl">Volume:</label>
-                    <input type="range" id="volumeControl" min="0" max="1" step="0.01" value="1" onchange="setVolume(this.value)">
+                    <input type="range" id="volumeControl" min="0" max="1" step="0.01" value="1" onchange="volume(this.value)">
                 </p>
-                <!-- Audio avec ID -->
-                <audio id="myAudio" loop>
+                
+                <audio id="laMusique" loop>
                     <source src="{{ url_for('static', filename='page_jeu/saurontheme.mp3') }}" type="audio/mp3">
                 </audio>
             </div>
