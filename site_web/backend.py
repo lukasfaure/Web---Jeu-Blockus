@@ -225,7 +225,10 @@ def player_action(data):
 
 @socketio.on('abandon_game')
 def abandon(data):
+    #print("Event received") #c'est un test
+    #print(f"Data received: {data}") #idem
     game_id = data['game_id']
+    pass
     # print(f"Game {game_id} abandoned.")
     player_number = data['player_number']
     player_pseudo = data['player_pseudo']
@@ -241,14 +244,20 @@ def abandon(data):
     cursor.execute(update_request, (player_pseudo,game_id)) # enlève la table avec le joueur et l'id de la partie pour montrer qu'il a give up
 
     # informer 
-    socketio.emit('game_abandoned', {
+    socketio.emit('abandon_game', {
         'game_id': game_id,
         'player_number': player_number
     }, broadcast=True)
 
 
 
+@socketio.on('connect')
+def handle_connect():
+    print("Client connected")
 
+@socketio.on('disconnect')
+def handle_disconnect():
+    print("Client disconnected")
 
 
 

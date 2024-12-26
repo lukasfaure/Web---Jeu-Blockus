@@ -27,9 +27,21 @@
             <span class="close-Pause">&times;</span>
             <h2>Le jeu est en Pause !!!</h2>
             <button id="resumeButtonPause" class="Reprendre">Reprendre</button>
-            <button class="Abandonner" onclick="location.href='{{ url_for('index') }}';"> <!--il y a une erreure ici mais ça marche et ça cause aucun problème donc bon-->
+            <button id ="abandon_game" class="Abandonner"> <!--il y a une erreure ici mais ça marche et ça cause aucun problème donc bon-->
                 Abandonner
             </button>
+            <script>
+                const abandonButton = document.getElementById('abandon_game');
+                abandonButton.addEventListener('click', () => {
+                const gameId = "?"//a récup
+                const playerNumber = "?" //a récup
+                const playerPseudo = "?" //a récup
+                console.log('Émission de abandon_game');
+                socket.emit('abandon_game', {game_id: gameId,player_number: playerNumber,player_pseudo: playerPseudo});
+                // attente avant de rediriger pour donner le temps à l'événement de passer
+                setTimeout(() => {window.location.href = "{{ url_for('index') }}"; }, 500); // Attente de 500 ms
+                });
+            </script>
             </div>
         </div>
     <!--Joueur-->
@@ -136,11 +148,18 @@
 <!--blocs-->
 
 <!--connexion socket.io-->
-<script src="/socket.io/socket.io.js"></script>
-<script src="../static/page_jeu/page_jeu.js"
+<script src="../static/page_jeu/page_jeu.js"></script> 
+<script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+    <script>
+    const socket = io(); // Initialise Socket.IO
+    </script>
 <script>
-  var socket = io();
-</script>
+    socket.on('connect', () => {
+    console.log('Connected to the server');
+});
 
+socket.on('disconnect', () => {
+    console.log('Disconnected from the server');
+});</script>
 </body>
 </html>
