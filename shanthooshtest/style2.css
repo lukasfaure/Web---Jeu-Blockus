@@ -1,0 +1,36 @@
+
+        .piece {
+          gap: 2px;
+          margin-bottom: 10px;
+          cursor: grab;
+          display: grid;
+          grid-template-columns: repeat(5, 30px);
+          grid-template-rows: repeat(5, 30px);
+        }
+    
+        .case_piece {
+          width: 30px;
+          height: 30px;
+          background-color: green;
+        }
+
+        .tableau {
+          display: grid;
+          grid-template-columns: repeat(20, 30px);  /*20 colonnes de taille égale*/
+          grid-gap: 2px;
+          margin: 20px;
+        }
+         
+        .case_tableau {
+          width: 30px;
+          height: 30px;
+          background-color: #f0f0f0;
+          border: 1px solid black;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+
+        .dragging{
+            opacity: 0.5;
+        }
