@@ -6,11 +6,11 @@
     <title>
         BLOKUS
     </title>
-    <link rel="shortcut icon" href="ring.jpg'" type="image/x-icon" /> <!--mini icône à côté du nom de la page : BLOKUS-->
+    <link rel="shortcut icon" href="{{ url_for('static', filename='page_jeu/ring.jpg') }}" type="image/x-icon" /> <!--mini icône à côté du nom de la page : BLOKUS-->
 </head>
 
 <body>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='page_jeu/style.css') }}">
     <h1>
         BLOKUS
     </h1>
@@ -23,13 +23,25 @@
             Pause
         </button>
         <div id="modalPause" class="modal-Pause">
-            <div class="modal-content-Pause">
+            <div class="modal-contenu-Pause">
             <span class="close-Pause">&times;</span>
             <h2>Le jeu est en Pause !!!</h2>
             <button id="resumeButtonPause" class="Reprendre">Reprendre</button>
-            <button class="Abandonner" onclick="location.href='{{ url_for('index') }}';"> <!--il y a une erreure ici mais ça marche et ça cause aucun problème donc bon-->
+            <button id ="abandon_game" class="Abandonner"> <!--il y a une erreure ici mais ça marche et ça cause aucun problème donc bon-->
                 Abandonner
             </button>
+            <script>
+                const abandonButton = document.getElementById('abandon_game');
+                abandonButton.addEventListener('click', () => {
+                const gameId = "?"//a récup
+                const playerNumber = "?" //a récup
+                const playerPseudo = "?" //a récup
+                console.log('Émission de abandon_game');
+                socket.emit('abandon_game', {game_id: gameId,player_number: playerNumber,player_pseudo: playerPseudo});
+                // attente avant de rediriger pour donner le temps à l'événement de passer
+                setTimeout(() => {window.location.href = "{{ url_for('index') }}"; }, 500); // Attente de 500 ms
+                });
+            </script>
             </div>
         </div>
     <!--Joueur-->
@@ -37,7 +49,7 @@
             Joueurs
         </button>
         <div id="modalJoueur" class="modal-Joueur">
-            <div class="modal-content-Joueur">
+            <div class="modal-contenu-Joueur">
                 <span class="close-Joueur">&times;</span>
                     <p><button class="joueur-1">Joueur n°1</button></p>
                     <p><button class="joueur-2">Joueur n°2</button></p>
@@ -51,7 +63,7 @@
             Paramètre
         </button>
         <div id="modalParametres" class="modal-Parametres">
-            <div class="modal-content-Parametres">
+            <div class="modal-contenu-Parametres">
                 <span class="close-Parametres">&times;</span>
                 <h2>Paramètre du Jeu</h2>
                 <p>
@@ -71,23 +83,23 @@
             Musique
         </button>
         <div id="modalMusique" class="modal-Musique">
-            <div class="modal-content-Musique">
+            <div class="modal-contenu-Musique">
                 <span class="close-Musique">&times;</span>
                 <h2>Options de Musique</h2>
-                <!-- Bouton pour jouer l'audio -->
+                <!-- bouton pour jouer l'audio -->
                 <p>
                     <button onclick="playAudio()">Son</button>
 
-                    <!-- Bouton pour couper/reprendre le son -->
-                    <button onclick="toggleMute()">Mute/Unmute</button>
+                    <!-- bouton pour couper/reprendre le son -->
+                    <button onclick="mute()">Mute/Unmute</button>
                 </p>
                 <p>
-                    <!-- Curseur pour ajuster le volume -->
+                    <!-- curseur pour ajuster le volume -->
                     <label for="volumeControl">Volume:</label>
-                    <input type="range" id="volumeControl" min="0" max="1" step="0.01" value="1" onchange="setVolume(this.value)">
+                    <input type="range" id="volumeControl" min="0" max="1" step="0.01" value="1" onchange="volume(this.value)">
                 </p>
-                <!-- Audio avec ID -->
-                <audio id="myAudio" loop>
+                
+                <audio id="laMusique" loop>
                     <source src="{{ url_for('static', filename='page_jeu/saurontheme.mp3') }}" type="audio/mp3">
                 </audio>
             </div>
@@ -122,12 +134,32 @@
 
     </div>
 
-<!--connexion socket.io-->
-<script src="/socket.io/socket.io.js"></script>
-<script src="page_jeu.js"></script>
-<script>
-  var socket = io();
-</script>
+<!--Script pour les boutons-->
 
+    <!--Pause-->
+
+
+    <!--Info Joueur-->
+
+    <!--Paramètre-->
+ 
+
+    <!--Musique-->
+<!--blocs-->
+
+<!--connexion socket.io-->
+<script src="../static/page_jeu/page_jeu.js"></script> 
+<script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+    <script>
+    const socket = io(); // Initialise Socket.IO
+    </script>
+<script>
+    socket.on('connect', () => {
+    console.log('Connected to the server');
+});
+
+socket.on('disconnect', () => {
+    console.log('Disconnected from the server');
+});</script>
 </body>
 </html>

@@ -301,9 +301,39 @@ body {
 }
 
 
-.popup_piece{
-    
-}
+.plateau {
+    display: grid;
+    grid-template-columns: repeat(20, 30px);
+    grid-gap: 2px;
+    margin: 20px 0;
+  }
 
+.case_plateau {
+    width: 30px;
+    height: 30px;
+    background-color: #f0f0f0;
+    border: 1px solid #ccc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+.piece {
+    display: flex;
+    gap: 2px;
+    margin-bottom: 10px;
+    cursor: grab;
+  }
+
+.case_piece {
+    width: 30px;
+    height: 30px;
+    background-color: #4caf50;
+    border: 1px solid #388e3c;
+  }
+
+.dragging {
+    opacity: 0.5;
+  }
 
 

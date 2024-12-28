@@ -1,42 +1,35 @@
 // Fonction pour jouer l'audio
 function playAudio() {
-    var audio = document.getElementById('myAudio');
+    var audio = document.getElementById('laMusique');
     audio.muted = false;  // Assure que l'audio n'est pas coupé
     audio.play();  // Démarre l'audio
 }
 
 // Fonction pour couper/reprendre le son
-function toggleMute() {
-    var audio = document.getElementById('myAudio');
+function mute() {
+    var audio = document.getElementById('laMusique');
     audio.muted = !audio.muted;  // Inverse l'état du son (muté ou non)
 }
 
 // Fonction pour ajuster le volume
-function setVolume(volume) {
-    var audio = document.getElementById('myAudio');
+function volume(volume) {
+    var audio = document.getElementById('laMusique');
     audio.volume = volume;  // Ajuste le volume en fonction de la valeur du curseur
 }
 
 
 
-
-
-
-
-
-
-
-// Récupération de la table HTML
+// Pour récupérer le tabeau3 (tableau avec des pièces ) de la table HTML
 const tableau3 = document.getElementById('tableau3');
     
-// Fonction pour créer un modal dynamique
+// Fonction pour créer un modal
 function creerModal(id) {
-    const modal = document.createElement('div');
+    const modal = document.createElement('div');   //équivalent (pour piece n°1) de <div class='modal-1'> <div class="modal-contenu"> <h2> Pièce n°1 ...</h2>...</div> </div>
     modal.className = 'modal';
     modal.id = `modal-${id}`;
     modal.style.display = 'none'; // Par défaut, il est caché
     modal.innerHTML = `
-        <div class="modal-content">
+        <div class="modal-contenu">
             <h2>Pièce n°${id}</h2>
             <p>GOUGOU GAGA</p>
             <button class="tourner">Tourner</button>
@@ -44,55 +37,56 @@ function creerModal(id) {
             <button class="annuler" data-id="${id}">Annuler</button>
         </div>
     `;
-    document.body.appendChild(modal);
+    document.body.appendChild(modal);     //ajouter dans le modal
 
-    // Ajouter un événement au bouton "Annuler" pour fermer le modal
+    // pour ajouter un événement au bouton "Annuler" pour fermer le modal
     const annulerBtn = modal.querySelector('.annuler');
     annulerBtn.addEventListener('click', () => {
         modal.style.display = 'none'; // Cacher le modal
     });
 
-    // Ajouter un événement pour fermer le modal en cliquant à l'extérieur
+    // pour ajouter un événement pour fermer le modal en cliquant à l'extérieur (dehors de pop up)
     modal.addEventListener('click', (event) => {
         if (event.target === modal) {
-            modal.style.display = 'none'; // Cacher le modal
+            modal.style.display = 'none'; // cacher le modal
         }
     });
 }
 
-let compteur = 1; // Initialiser le compteur pour les pièces
+let compteur = 1; // pour initialiser le compteur pour les pièces
 
-// Boucle pour créer 7 lignes
+// boucle pour créer 7 lignes du tableau
 for (let i = 0; i < 7; i++) {
     const ligne3 = document.createElement('tr'); // Crée une ligne
 
-    // Boucle pour créer 3 cellules dans chaque ligne
+    // boucle pour créer 3 cellules dans chaque ligne
     for (let j = 0; j < 3; j++) {
         if (compteur > 21) break; // Arrêter si le compteur dépasse 21
 
-        const cellule3 = document.createElement('td'); // Crée une cellule
+        const cellule3 = document.createElement('td'); // Crée une cellule (ça parcours de gauche à droite-> d'abord, il crée les 3 cellules une par une en ajoutant les contenus directement puis il va à la ligne ainsi de suite)
 
-        // Créer un bouton
-        const bouton = document.createElement('button');
-        const numeroPiece = compteur.toString().padStart(2, '0'); // Ajoute un zéro si le numéro est inférieur à 10
+        // on crée un bouton piece avec les numéros pour chaque cellule
+        const bouton = document.createElement('button'); // equivalent de <button class="piece" data-id="${id}">pièce n°..</button>
+        const numeroPiece = compteur.toString().padStart(2, '0'); // ça ajoute un zéro si le numéro est inférieur à 10 (ex: 02 au lieu de 2)
+        modal.numeroPiece = `modal-${numeroPiece}`;
         bouton.className= 'piece'; 
-        bouton.textContent = `pièce n°${numeroPiece}`; // Texte du bouton
+        bouton.innerHTML = '<img src="../images/piece${numeroPiece}"/>'; // Image de la pièce
         bouton.dataset.id = compteur; // Ajouter un data-id au bouton
         creerModal(compteur); // Créer un modal pour chaque bouton
 
-        // Ajouter un événement de clic pour ouvrir le modal
+        // on ajoute un événement de click pour ouvrir le modal
         bouton.addEventListener('click', (event) => {
             const id = event.target.dataset.id; // Récupérer l'id depuis data-id
             const modal = document.getElementById(`modal-${id}`);
-            modal.style.display = 'flex'; // Afficher le modal
+            modal.style.display = 'flex'; // afficher le modal
         });
 
-        cellule3.appendChild(bouton); // Ajouter le bouton à la cellule
-        ligne3.appendChild(cellule3); // Ajouter la cellule à la ligne
-        compteur++; // Incrémenter le compteur
+        cellule3.appendChild(bouton); // pour ajouter le bouton à la cellule
+        ligne3.appendChild(cellule3); // pour ajouter la cellule à la ligne
+        compteur++; // incrémenter le compteur
     }
 
-    tableau3.appendChild(ligne3); // Ajouter la ligne au tableau
+    tableau3.appendChild(ligne3); // ajouter la ligne au tableau 
 }
 
 
@@ -107,29 +101,19 @@ for (let i = 0; i < 7; i++) {
 
 
 
-// Récupération de la table HTML
+// on récupère le "tableau" (plateau) de la table HTML
 const tableau = document.getElementById('tableau');
 
 // Boucle pour créer 20 lignes
 for (let i = 0; i < 20; i=i+1) {
-    const ligne = document.createElement('tr'); // Crée une ligne
+    const ligne = document.createElement('tr'); // on crée une ligne
     // Boucle pour créer 20 cellules dans chaque ligne
     for (let j = 0; j < 20; j=j+1) {
-        const cellule = document.createElement('td'); // Crée une cellule
-        ligne.appendChild(cellule); // Ajoute la cellule à la ligne
+        const cellule = document.createElement('td'); // on crée une cellule
+        ligne.appendChild(cellule); // on ajoute la cellule à la ligne
     }
-    tableau.appendChild(ligne); // Ajoute la ligne au tableau
+    tableau.appendChild(ligne); // on ajoute la ligne au tableau
 }
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -152,21 +136,17 @@ const tableau2 = document.getElementById('tableau2');
 
 
 
-
-
-
-
-// Sélection des éléments
+// on sélectionne des éléments avec leur class
 const modalPause = document.querySelector('.modal-Pause'); // Sélection par classe
 const openModalButtonPause = document.querySelector('.Pause'); // Bouton Pause
 const resumeButtonPause = document.querySelector('.Reprendre'); // Bouton Reprendre
 
-// Afficher la modale
+// pour afficher la modale
 openModalButtonPause.addEventListener('click', () => {
     modalPause.style.display = 'flex'; // Afficher la modale
 });
 
-// Fermer la modale uniquement en cliquant sur "Reprendre"
+// pour fermer la modale uniquement en cliquant sur "Reprendre"
 resumeButtonPause.addEventListener('click', () => {
     modalPause.style.display = 'none'; // Cacher la modale
 });
@@ -174,24 +154,15 @@ resumeButtonPause.addEventListener('click', () => {
 
 
 
+            const modalJoueur = document.querySelector('.modal-Joueur');
+            const ouvrirJoueur = document.querySelector('.Info_joueurs');
+            const fermerJoueur = document.querySelector('.close-Joueur');
 
-
-
-
-
-
-
-
-
-const modalJoueur = document.querySelector('.modal-Joueur');
-            const openModalButtonJoueur = document.querySelector('.Info_joueurs');
-            const closeModalButtonJoueur = document.querySelector('.close-Joueur');
-
-            openModalButtonJoueur.addEventListener('click', () => {
+            ouvrirJoueur.addEventListener('click', () => {
                 modalJoueur.style.display = 'flex';
             });
 
-            closeModalButtonJoueur.addEventListener('click', () => {
+            fermerJoueur.addEventListener('click', () => {
             modalJoueur.style.display = 'none';
             });
 
@@ -202,23 +173,15 @@ const modalJoueur = document.querySelector('.modal-Joueur');
             });
 
 
-
-
-
-
-
-
-
-
             const modalParametres = document.querySelector('.modal-Parametres');
-            const openModalButtonParametres = document.querySelector('.Parametres');
-            const closeModalButtonParametres = document.querySelector('.close-Parametres');
+            const ouvrirParametres = document.querySelector('.Parametres');
+            const fermerParametres = document.querySelector('.close-Parametres');
 
-            openModalButtonParametres.addEventListener('click', () => {
+            ouvrirParametres.addEventListener('click', () => {
                 modalParametres.style.display = 'flex';
             });
 
-            closeModalButtonParametres.addEventListener('click', () => {
+            fermerParametres.addEventListener('click', () => {
                 modalParametres.style.display = 'none';
             });
 
@@ -231,14 +194,14 @@ const modalJoueur = document.querySelector('.modal-Joueur');
 
 
             const modalMusique = document.querySelector('.modal-Musique');
-            const openModalButtonMusique = document.querySelector('.Musique');
-            const closeModalButtonMusique = document.querySelector('.close-Musique');
+            const ouvrirMusique = document.querySelector('.Musique');
+            const fermerMusique = document.querySelector('.close-Musique');
 
-            openModalButtonMusique.addEventListener('click', () => {
+            ouvrirMusique.addEventListener('click', () => {
                 modalMusique.style.display = 'flex';
             });
 
-            closeModalButtonMusique.addEventListener('click', () => {
+            fermerMusique.addEventListener('click', () => {
                 modalMusique.style.display = 'none';
             });
 
