@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Afficher une liste</title>
+    <style>
+        /* Style pour la liste */
+        #liste {
+            display: none;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Le bouton -->
+    <button id="btnAfficherListe">1</button>
+    
+    <!-- Zone où la liste sera affichée -->
+    <div id="liste"></div>
+
+    <script>
+        // Lorsque le bouton est cliqué
+        document.getElementById('btnAfficherListe').onclick = function() {
+            // Sélectionner la div où la liste sera ajoutée
+            var listeDiv = document.getElementById('liste');
+
+            // Vérifier si la liste est déjà affichée
+            if (listeDiv.style.display === "none") {
+                // Créer la liste
+                var listeHtml = '';
+                for (var i = 1; i <= 6; i++) {
+                    listeHtml += '<p>' + i + '</p>'; // Ajoute chaque chiffre dans un paragraphe
+                }
+                
+                // Afficher la liste
+                listeDiv.innerHTML = listeHtml;
+                listeDiv.style.display = "block"; // Afficher la div avec la liste
+            } else {
+                // Si la liste est déjà affichée, la cacher
+                listeDiv.style.display = "none";
+            }
+        };
+    </script>
+</body>
+</html>
