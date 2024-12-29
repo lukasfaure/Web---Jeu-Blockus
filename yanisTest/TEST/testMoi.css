@@ -1,0 +1,47 @@
+body {
+    margin: 0;
+    padding: 0;
+    background-image: url('plateau_vide_2.png');
+    background-size: cover; 
+    background-position: center; 
+    background-repeat: no-repeat; 
+    height: 100vh; 
+}
+
+table {
+    height: 55%;
+    border-collapse: collapse;
+    margin-left: 150px;
+    margin-top: 100px;
+    width: 280px;
+    background-color: rgb(175, 154, 154);
+    border-radius: 9px;
+}
+
+td {
+    border: 1px solid#8f5e5e ;
+    
+
+}
+
+.piece {
+    gap: 2px;
+    margin-bottom: 5px;
+    cursor: grab;
+    display: grid;
+    grid-template-columns: repeat(5, 15px);
+    grid-template-rows: repeat(5, 15px);
+}
+
+.case_piece {
+    width: 15px;
+    height: 15px;
+    background-color: red;
+}
+
+.dragging {
+    opacity: 0.5;
+}
+
+
+

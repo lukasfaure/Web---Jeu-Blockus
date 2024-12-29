@@ -64,16 +64,20 @@ for (let i = 0; i < 7; i++) {
         if (compteur > 21) break; // Arrêter si le compteur dépasse 21
 
         const cellule3 = document.createElement('td'); // Crée une cellule (ça parcours de gauche à droite-> d'abord, il crée les 3 cellules une par une en ajoutant les contenus directement puis il va à la ligne ainsi de suite)
-
+        if (compteur=1)
         // on crée un bouton piece avec les numéros pour chaque cellule
-        const bouton = document.createElement('button'); // equivalent de <button class="piece" data-id="${id}">pièce n°..</button>
+        const bouton = document.createElement('bouton'); // equivalent de <button class="piece" data-id="${id}">pièce n°..</button>
         const numeroPiece = compteur.toString().padStart(2, '0'); // ça ajoute un zéro si le numéro est inférieur à 10 (ex: 02 au lieu de 2)
-        modal.numeroPiece = `modal-${numeroPiece}`;
-        bouton.className= 'piece'; 
-        bouton.innerHTML = '<img src="../images/piece${numeroPiece}"/>'; // Image de la pièce
-        bouton.dataset.id = compteur; // Ajouter un data-id au bouton
-        creerModal(compteur); // Créer un modal pour chaque bouton
-
+        bouton.className= 'pieces';
+        bouton.id='piece'
+        bouton.innerHTML+= `<p><div class="piece" id="piece_${compteur}" draggable="true"> <div class="case_piece"></div></div></p>`;   
+           
+        if (compteur=2)                                                //METTRE LE NOM DE LA CLASS
+        const bouton = document.createElement('bouton'); // equivalent de <button class="piece" data-id="${id}">pièce n°..</button>
+        const numeroPiece = compteur.toString().padStart(2, '0'); // ça ajoute un zéro si le numéro est inférieur à 10 (ex: 02 au lieu de 2)
+        bouton.className= 'pieces';
+        bouton.id='piece'
+        bouton.innerHTML+= `<p><div class="piece" id="piece_${compteur}" draggable="true"> <div class="case_piece"></div></div></p>`; 
         // on ajoute un événement de click pour ouvrir le modal
         bouton.addEventListener('click', (event) => {
             const id = event.target.dataset.id; // Récupérer l'id depuis data-id

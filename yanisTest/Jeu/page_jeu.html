@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8">
+    <title>
+        BLOKUS
+    </title>
+    <link rel="shortcut icon" href="{{ url_for('static', filename='page_jeu/ring.jpg') }}" type="image/x-icon" /> <!--mini icône à côté du nom de la page : BLOKUS-->
+</head>
+
+<body>
+    <link rel="stylesheet" href="style.css">
+    <h1>
+        BLOKUS
+    </h1>
+
+
+<!--les boutons-->
+
+    <!--Pause-Reprendre-->
+        <button class="Pause" type="button">
+            Pause
+        </button>
+        <div id="modalPause" class="modal-Pause">
+            <div class="modal-content-Pause">
+            <span class="close-Pause">&times;</span>
+            <h2>Le jeu est en Pause !!!</h2>
+            <button id="resumeButtonPause" class="Reprendre">Reprendre</button>
+            <button class="Abandonner" onclick="location.href='{{ url_for('index') }}';"> <!--il y a une erreure ici mais ça marche et ça cause aucun problème donc bon-->
+                Abandonner
+            </button>
+            </div>
+        </div>
+    <!--Joueur-->
+        <button class="Info_joueurs" type="button">
+            Joueurs
+        </button>
+        <div id="modalJoueur" class="modal-Joueur">
+            <div class="modal-content-Joueur">
+                <span class="close-Joueur">&times;</span>
+                    <p><button class="joueur-1">Joueur n°1</button></p>
+                    <p><button class="joueur-2">Joueur n°2</button></p>
+                    <p><button class="joueur-3">Joueur n°3</button></p>
+                    <p><button class="joueur-4">Joueur n°4</button></p>
+            </div>
+        </div>
+
+    <!--Paramètre-->
+        <button class="Parametres" type="button">
+            Paramètre
+        </button>
+        <div id="modalParametres" class="modal-Parametres">
+            <div class="modal-content-Parametres">
+                <span class="close-Parametres">&times;</span>
+                <h2>Paramètre du Jeu</h2>
+                <p>
+                    <button class="profil">Profil</button>
+                </p>
+                <p>
+                    <button class="regle">Règle</button>
+                </p>
+                <p>
+                    <button class="historique2">Historique</button>
+                </p>
+            </div>
+        </div>
+
+    <!--Musique-->
+        <button class="Musique" type="button">
+            Musique
+        </button>
+        <div id="modalMusique" class="modal-Musique">
+            <div class="modal-content-Musique">
+                <span class="close-Musique">&times;</span>
+                <h2>Options de Musique</h2>
+                <!-- Bouton pour jouer l'audio -->
+                <p>
+                    <button onclick="playAudio()">Son</button>
+
+                    <!-- Bouton pour couper/reprendre le son -->
+                    <button onclick="toggleMute()">Mute/Unmute</button>
+                </p>
+                <p>
+                    <!-- Curseur pour ajuster le volume -->
+                    <label for="volumeControl">Volume:</label>
+                    <input type="range" id="volumeControl" min="0" max="1" step="0.01" value="1" onchange="setVolume(this.value)">
+                </p>
+                <!-- Audio avec ID -->
+                <audio id="myAudio" loop>
+                    <source src="{{ url_for('static', filename='page_jeu/saurontheme.mp3') }}" type="audio/mp3">
+                </audio>
+            </div>
+        </div>
+
+<!--Tableaux-->
+
+    <div class="container">
+
+    <!--La liste des Blocs-->
+
+    <div>
+        <h2 class="NombredeBloc">Nombre de Blocs restants: ...</h2>
+        <table id="tableau3" class="tableau3"></table>
+    </div>
+    
+
+    <!--Plateau-->
+
+        <div>
+            <h2 class="Tour">N° de Tour: ...</h2>
+            <table id="tableau" class="tableau"></table>
+        </div>
+        
+
+    <!--tableau-historique-des-coups-->
+
+        <div>
+            <h2 class="Historique">Historique des coups</h2>
+            <table id="tableau2" class="tableau2"></table>
+        </div>
+
+    </div>
+
+<!--connexion socket.io-->
+<script src="/socket.io/socket.io.js"></script>
+<script src="page_jeu.js"></script>
+<script>
+  var socket = io();
+</script>
+
+</body>
+</html>

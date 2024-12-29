@@ -246,19 +246,6 @@ td {
     cursor: pointer;
 }
 
-.piece {
-    color: #fff;
-    text-align: center;
-    background-color: blue;
-    cursor: pointer;
-    border: none;
-    padding: 10px 20px;
-    font-size: 14px;
-    border-radius: 10px;
-    text-transform: uppercase;
-    transition: background-color 0.3s ease;
-    margin-left: 5px;
-}
 
 .piece:hover{
     background-color: green;
@@ -293,7 +280,7 @@ td {
 body {
     margin: 0;
     padding: 0;
-    background-image: url('/static/images/plateau_vide_2.png');
+    background-image: url('plateau_vide_2.png');
     background-size: cover; 
     background-position: center; 
     background-repeat: no-repeat; 
@@ -306,7 +293,7 @@ body {
     grid-template-columns: repeat(20, 30px);
     grid-gap: 2px;
     margin: 20px 0;
-  }
+}
 
 .case_plateau {
     width: 30px;
@@ -316,24 +303,25 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-  }
+}
 
 .piece {
-    display: flex;
     gap: 2px;
     margin-bottom: 10px;
     cursor: grab;
-  }
+    display: grid;
+    grid-template-columns: repeat(5, 30px);
+    grid-template-rows: repeat(5, 30px);
+}
 
 .case_piece {
     width: 30px;
     height: 30px;
-    background-color: #4caf50;
-    border: 1px solid #388e3c;
-  }
+    background-color: red;
+}
 
 .dragging {
     opacity: 0.5;
-  }
+}
 
 
