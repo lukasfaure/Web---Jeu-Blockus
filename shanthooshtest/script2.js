@@ -5,14 +5,18 @@ const tailleLigne = 20;
 for (let i = 0; i < tailleLigne * tailleLigne; i++) {
     const cases = document.createElement('div');               
     cases.classList.add('case_tableau');                          // pour le style css
-    cases.dataset.index = i;                                     // pour identifier la case grâce à l'index attribué à chaque case
+    const ligne = Math.floor(i / tailleLigne) + 1; 
+    const colonne = (i % tailleLigne) + 1;       
+    const id = `case-x${String(ligne)}-y${String(colonne)}`;
+    cases.id = id;                                                      //id de la case ex: case-x1-y1 pour la premiere case du tableau
+
     plateau.appendChild(cases);
 }
 
 
 //DRAG AND DROP xD
 
-const pieces = document.querySelectorAll('.pieces');
+const pieces = document.querySelectorAll('.piece');
 
 pieces.forEach(piece => {
 
@@ -20,7 +24,8 @@ pieces.forEach(piece => {
 
     piece.addEventListener('dragstart', (e) => {
         pieceDeplace = piece;                 // cet evenement commence dès qu'on grab et qu'on commence à glisser une piece avec notre cursor
-        piece.classList.add('dragging');      //pour chaque piece présent dans le container "pieces" -> si l'une des pieces est déplacé alors la variable pieceDeplace prend la "valeur" de la piece déplacé et j'ai ajouté une classe dragging pour qu'on puisse différencier la piece déplacé des autres grâce à la modif de l'opacité 
+        piece.classList.add('dragging');      //pour chaque piece présent dans le container "pieces" -> si l'une des pieces est déplacé alors la variable pieceDeplace prend la "valeur" de la piece déplacé et j'ai ajouté une classe dragging pour qu'on puisse différencier la piece déplacé des autres grâce à la modif de l'opacité
+        console.log("t'as commencé à bouger la piece "+ pieceDeplace.id)   //message dans la console -> la piece bougée
     });
 
     piece.addEventListener('dragend', () => {
@@ -45,6 +50,7 @@ casesTableau.forEach(casesT => {
 
         if (pieceDeplace) {
             casesT.appendChild(pieceDeplace);                  // drop la pièce déplacée dans la case
+            console.log("tu drop sur "+ e.target.id)           //message dans la console -> case dans laquelle on relache la pièce -> il faut qu'on fasse qlq chose pour avoir l'ensemble des cases occupés après le dépot
             pieceDeplace.classList.remove('dragging'); 
             pieceDeplace = null;
         }
