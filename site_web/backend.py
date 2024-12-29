@@ -55,7 +55,7 @@ def gametest():
 # Route pour se connecter
 @app.route('/co', methods=['POST'])
 def connexion():
-    conn = sqlite3.connect("db/game.db") #ouverture de la bd
+    conn = sqlite3.connect(".\site_web\db\game.db") #ouverture de la bd
     cursor = conn.cursor() # nécessaire pour intéragir avec la bd
     donnees = request.form
     Pseudo = donnees.get('pseudo')
@@ -71,7 +71,7 @@ def connexion():
 # Route pour s'inscrire  
 @app.route('/ins', methods=['POST'])        
 def inscription():
-    conn = sqlite3.connect("db/game.db") #ouverture de la bd
+    conn = sqlite3.connect(".\site_web\db\game.db") #ouverture de la bd
     cursor = conn.cursor() # nécessaire pour intéragir avec la bd
     donnees = request.form
     pseudo = donnees.get('pseudo')
