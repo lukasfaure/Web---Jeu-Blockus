@@ -1,6 +1,5 @@
 
         .piece {
-          gap: 2px;
           margin-bottom: 10px;
           cursor: grab;
           display: grid;
@@ -9,19 +8,22 @@
         }
     
         .case_piece {
+          z-index: 5;
           width: 30px;
           height: 30px;
           background-color: green;
+          overflow: visible;
+          border: 1px solid black;
         }
 
         .tableau {
           display: grid;
           grid-template-columns: repeat(20, 30px);  /*20 colonnes de taille égale*/
-          grid-gap: 2px;
           margin: 20px;
         }
          
         .case_tableau {
+          z-index: 1;
           width: 30px;
           height: 30px;
           background-color: #f0f0f0;
@@ -33,4 +35,13 @@
 
         .dragging{
             opacity: 0.5;
+        }
+
+        .container{
+          z-index: 10;
+          display: flex;
+          column-gap: 5%;
+          justify-content: left; /* Centre les tableaux horizontalement */
+          align-items: center; /* Centre verticalement */
+          height: 80%; /* Hauteur de la fenêtre */
         }
