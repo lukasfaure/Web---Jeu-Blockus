@@ -246,23 +246,6 @@ td {
     cursor: pointer;
 }
 
-.piece {
-    color: #fff;
-    text-align: center;
-    background-color: blue;
-    cursor: pointer;
-    border: none;
-    padding: 10px 20px;
-    font-size: 14px;
-    border-radius: 10px;
-    text-transform: uppercase;
-    transition: background-color 0.3s ease;
-    margin-left: 5px;
-}
-
-.piece:hover{
-    background-color: green;
-}
 
 .annuler,.valider,.tourner{
     color: #fff;
@@ -299,6 +282,37 @@ body {
     background-repeat: no-repeat; 
     height: 100vh; 
 }
+
+.tableBlocs {
+    height: 55%;
+    border-collapse: collapse;
+    margin-left: 0px;
+    margin-top: 0px;
+    width: 280px;
+    background-color: rgb(175, 154, 154);
+    border-radius: 9px;
+}
+
+
+.piece {
+    gap: 1px;
+    margin-bottom: 0px;
+    cursor: grab;
+    display: grid;
+    grid-template-columns: repeat(5, 25px);
+    grid-template-rows: repeat(5, 25px);
+}
+
+.case_piece {
+    width: 25px;
+    height: 25px;
+    background-color: red;
+}
+
+.dragging {
+    opacity: 0.5;
+}
+
 
 
 

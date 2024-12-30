@@ -12,7 +12,7 @@ for (let i = 0; i < tailleLigne * tailleLigne; i++) {
 
 //DRAG AND DROP xD
 
-const pieces = document.querySelectorAll('.pieces');
+const pieces = document.querySelectorAll('.piece');
 
 pieces.forEach(piece => {
 

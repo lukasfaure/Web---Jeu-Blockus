@@ -17,89 +17,6 @@ function volume(volume) {
     audio.volume = volume;  // Ajuste le volume en fonction de la valeur du curseur
 }
 
-
-
-// Pour récupérer le tabeau3 (tableau avec des pièces ) de la table HTML
-const tableau3 = document.getElementById('tableau3');
-    
-// Fonction pour créer un modal
-function creerModal(id) {
-    const modal = document.createElement('div');   //équivalent (pour piece n°1) de <div class='modal-1'> <div class="modal-contenu"> <h2> Pièce n°1 ...</h2>...</div> </div>
-    modal.className = 'modal';
-    modal.id = `modal-${id}`;
-    modal.style.display = 'none'; // Par défaut, il est caché
-    modal.innerHTML = `
-        <div class="modal-contenu">
-            <h2>Pièce n°${id}</h2>
-            <p>GOUGOU GAGA</p>
-            <button class="tourner">Tourner</button>
-            <button class="valider">Valider</button>
-            <button class="annuler" data-id="${id}">Annuler</button>
-        </div>
-    `;
-    document.body.appendChild(modal);     //ajouter dans le modal
-
-    // pour ajouter un événement au bouton "Annuler" pour fermer le modal
-    const annulerBtn = modal.querySelector('.annuler');
-    annulerBtn.addEventListener('click', () => {
-        modal.style.display = 'none'; // Cacher le modal
-    });
-
-    // pour ajouter un événement pour fermer le modal en cliquant à l'extérieur (dehors de pop up)
-    modal.addEventListener('click', (event) => {
-        if (event.target === modal) {
-            modal.style.display = 'none'; // cacher le modal
-        }
-    });
-}
-
-let compteur = 1; // pour initialiser le compteur pour les pièces
-
-// boucle pour créer 7 lignes du tableau
-for (let i = 0; i < 7; i++) {
-    const ligne3 = document.createElement('tr'); // Crée une ligne
-
-    // boucle pour créer 3 cellules dans chaque ligne
-    for (let j = 0; j < 3; j++) {
-        if (compteur > 21) break; // Arrêter si le compteur dépasse 21
-
-        const cellule3 = document.createElement('td'); // Crée une cellule (ça parcours de gauche à droite-> d'abord, il crée les 3 cellules une par une en ajoutant les contenus directement puis il va à la ligne ainsi de suite)
-
-        // on crée un bouton piece avec les numéros pour chaque cellule
-        const bouton = document.createElement('button'); // equivalent de <button class="piece" data-id="${id}">pièce n°..</button>
-        const numeroPiece = compteur.toString().padStart(2, '0'); // ça ajoute un zéro si le numéro est inférieur à 10 (ex: 02 au lieu de 2)
-        bouton.className= 'piece'; 
-        bouton.textContent = `pièce n°${numeroPiece}`; // Texte du bouton
-        bouton.dataset.id = compteur; // Ajouter un data-id au bouton
-        creerModal(compteur); // Créer un modal pour chaque bouton
-
-        // on ajoute un événement de click pour ouvrir le modal
-        bouton.addEventListener('click', (event) => {
-            const id = event.target.dataset.id; // Récupérer l'id depuis data-id
-            const modal = document.getElementById(`modal-${id}`);
-            modal.style.display = 'flex'; // afficher le modal
-        });
-
-        cellule3.appendChild(bouton); // pour ajouter le bouton à la cellule
-        ligne3.appendChild(cellule3); // pour ajouter la cellule à la ligne
-        compteur++; // incrémenter le compteur
-    }
-
-    tableau3.appendChild(ligne3); // ajouter la ligne au tableau 
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
 // on récupère le "tableau" (plateau) de la table HTML
 const tableau = document.getElementById('tableau');
 
@@ -109,6 +26,7 @@ for (let i = 0; i < 20; i=i+1) {
     // Boucle pour créer 20 cellules dans chaque ligne
     for (let j = 0; j < 20; j=j+1) {
         const cellule = document.createElement('td'); // on crée une cellule
+        cellule.classList.add('case_tableau')
         ligne.appendChild(cellule); // on ajoute la cellule à la ligne
     }
     tableau.appendChild(ligne); // on ajoute la ligne au tableau
@@ -210,6 +128,52 @@ resumeButtonPause.addEventListener('click', () => {
                 }
             });
 
+
+
+
+
+//DRAG AND DROP xD
+
+const pieces = document.querySelectorAll('.piece');
+
+pieces.forEach(piece => {
+
+    let pieceDeplace = null;                   //pas de piece déplacé au départ
+
+    piece.addEventListener('dragstart', (e) => {
+        pieceDeplace = piece;                 // cet evenement commence dès qu'on grab et qu'on commence à glisser une piece avec notre cursor
+        piece.classList.add('dragging');      //pour chaque piece présent dans le container "pieces" -> si l'une des pieces est déplacé alors la variable pieceDeplace prend la "valeur" de la piece déplacé et j'ai ajouté une classe dragging pour qu'on puisse différencier la piece déplacé des autres grâce à la modif de l'opacité
+        console.log("t'as commencé à bouger la piece "+ pieceDeplace.id)   //message dans la console -> la piece bougée
+    });
+
+    piece.addEventListener('dragend', () => {
+        pieceDeplace = null;                 //cet evenement coorespond au moment où on lache la piece
+        piece.classList.remove('dragging');
+    });
+
+});
+
+
+const casesTableau = document.querySelectorAll('.case_tableau');
+
+casesTableau.forEach(casesT => {
+    casesT.addEventListener('dragover', (e) => {
+        e.preventDefault();
+    });
+
+    casesT.addEventListener('drop', (e) => {
+        e.preventDefault();
+
+        const pieceDeplace = document.querySelector('.dragging'); // on recup la pièce actuellement en cours de déplacement
+
+        if (pieceDeplace) {
+            casesT.appendChild(pieceDeplace);                  // drop la pièce déplacée dans la case
+            console.log("tu drop sur "+ e.target.id)           //message dans la console -> case dans laquelle on relache la pièce -> il faut qu'on fasse qlq chose pour avoir l'ensemble des cases occupés après le dépot
+            pieceDeplace.classList.remove('dragging'); 
+            pieceDeplace = null;
+        }
+    });
+});
 
 
 

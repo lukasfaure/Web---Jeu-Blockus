@@ -11,8 +11,8 @@ body {
 table {
     height: 55%;
     border-collapse: collapse;
-    margin-left: 150px;
-    margin-top: 100px;
+    margin-left: 100px;
+    margin-top: 70px;
     width: 280px;
     background-color: rgb(175, 154, 154);
     border-radius: 9px;
@@ -25,23 +25,54 @@ td {
 }
 
 .piece {
-    gap: 2px;
-    margin-bottom: 5px;
+    z-index: 10;
+    gap: 1px;
+    margin-bottom: 0px;
     cursor: grab;
     display: grid;
-    grid-template-columns: repeat(5, 15px);
-    grid-template-rows: repeat(5, 15px);
+    grid-template-columns: repeat(5, 30px);
+    grid-template-rows: repeat(5, 30px);
+    position: relative;
 }
 
 .case_piece {
-    width: 15px;
-    height: 15px;
+    z-index: 10;
+    width: 30px;
+    height: 30px;
     background-color: red;
+    position: relative;
 }
 
 .dragging {
     opacity: 0.5;
 }
 
+.tableau {
+    z-index: 3;
+    display: grid;
+    grid-template-columns: repeat(20, 30px);  /*20 colonnes de taille égale*/
+    grid-gap: 2px;
+    margin: 20px;
+    position: relative;
+  }
 
+.case_tableau {
+    z-index: 3;
+    width: 30px;
+    height: 30px;
+    background-color: #f0f0f0;
+    border: 1px solid black;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.container{
+    display: flex;
+    column-gap: 5%;
+    justify-content: left; /* Centre les tableaux horizontalement */
+    align-items: center; /* Centre verticalement */
+    height: 80%; /* Hauteur de la fenêtre */
+}
 

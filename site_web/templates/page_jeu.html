@@ -111,10 +111,221 @@
 
     <!--La liste des Blocs-->
 
-    <div>
-        <h2 class="NombredeBloc">Nombre de Blocs restants: ...</h2>
-        <table id="tableau3" class="tableau3"></table>
+    <table class="tableBlocs"><div class="pieces" id="piece">
     </div>
+    <tr>
+        <td>
+            <div class="piece" id="piece_1" draggable="true">
+                <div class="case_piece" style="grid-row: 3; grid-column: 3;"></div>
+                <div class="case_piece_au_dessus" style="grid-row: 1; grid-column: 1;"></div>
+                <div class="case_piece_au_dessus" style="grid-row: 1; grid-column: 2;"></div>
+                <div class="case_piece_au_dessus" style="grid-row: 1; grid-column: 3;"></div>
+                <div class="case_piece_au_dessus" style="grid-row: 1; grid-column: 4;"></div>
+                <div class="case_piece_au_dessus" style="grid-row: 1; grid-column: 5;"></div>
+                <div class="case_piece_au_dessus" style="grid-row: 2; grid-column: 1;"></div>
+                <div class="case_piece_au_dessus" style="grid-row: 2; grid-column: 2;"></div>
+                <div class="case_piece_au_dessus" style="grid-row: 2; grid-column: 3;"></div>
+                <div class="case_piece_au_dessus" style="grid-row: 2; grid-column: 4;"></div>
+                <div class="case_piece_au_dessus" style="grid-row: 2; grid-column: 5;"></div>
+                <div class="case_piece_a_gauche" style="grid-row: 3; grid-column: 1;"></div>
+                <div class="case_piece_a_gauche" style="grid-row: 3; grid-column: 2;"></div>
+                <div class="case_piece_a_gauche" style="grid-row: 3; grid-column: 4;"></div>
+                <div class="case_piece_a_gauche" style="grid-row: 3; grid-column: 5;"></div>
+                <div class="case_piece_au_dessus" style="grid-row: 4; grid-column: 1;"></div>
+                <div class="case_piece_au_dessus" style="grid-row: 4; grid-column: 2;"></div>
+                <div class="case_piece_au_dessus" style="grid-row: 4; grid-column: 3;"></div>
+                <div class="case_piece_au_dessus" style="grid-row: 4; grid-column: 4;"></div>
+                <div class="case_piece_au_dessus" style="grid-row: 4; grid-column: 5;"></div>
+                <div class="case_piece_au_dessus" style="grid-row: 5; grid-column: 1;"></div>
+                <div class="case_piece_au_dessus" style="grid-row: 5; grid-column: 2;"></div>
+                <div class="case_piece_au_dessus" style="grid-row: 5; grid-column: 3;"></div>
+                <div class="case_piece_au_dessus" style="grid-row: 5; grid-column: 4;"></div>
+                <div class="case_piece_au_dessus" style="grid-row: 5; grid-column: 5;"></div>
+
+            </div>
+        </td>
+        <td>
+            <div class="piece" id="piece_2" draggable="true">
+                <div class="case_piece"  style="grid-row: 2; grid-column: 3;"></div>
+                <div class="case_piece"  style="grid-row: 3; grid-column: 3;"></div>
+        </td>
+        <td>
+            <div class="piece" draggable="true" id="piece-3" style="margin-left: 10px;">
+                <div class="case_piece" style="grid-row: 2; grid-column: 3; "></div> <!-- Centre -->
+                <div class="case_piece" style="grid-row: 2; grid-column: 2; "></div> <!-- Gauche -->
+                <div class="case_piece" style="grid-row: 3; grid-column: 3; "></div> <!-- Bas -->
+            </div>
+        </td>
+    </tr>
+    <tr>
+        <td>
+            <div class="piece" id="piece_4" draggable="true">
+                <div class="case_piece" style="grid-row: 3; grid-column: 2; "></div>
+                <div class="case_piece" style="grid-row: 3; grid-column: 3; "></div>
+                <div class="case_piece" style="grid-row: 3; grid-column: 4; "></div>
+            </div>
+        </td>
+        <td>
+            <div class="piece" id="piece-5" draggable="true">
+                <div class="case_piece" style="grid-row: 2; grid-column: 2; "></div> <!-- Centre -->
+                <div class="case_piece" style="grid-row: 2; grid-column: 3; "></div> <!-- Gauche -->
+                <div class="case_piece" style="grid-row: 3; grid-column: 2; "></div> <!-- Bas Centre-->
+                <div class="case_piece" style="grid-row: 3; grid-column: 3; "></div> <!-- Bas Gauche-->
+            </div>
+        </td>
+        <td>
+            <div class="piece" id="piece-6" draggable="true" style="margin-left: 10px;">
+                <div class="case_piece" style="grid-row: 3; grid-column: 2; "></div> 
+                <div class="case_piece" style="grid-row: 3; grid-column: 3; "></div> 
+                <div class="case_piece" style="grid-row: 3; grid-column: 4; "></div> 
+                <div class="case_piece" style="grid-row: 2; grid-column: 3; "></div>
+            </div>
+        </td>
+    </tr>
+    <tr>
+        <td>
+            <div class="piece" id="piece_7" draggable="true" style="margin-top: 15px;">
+                <div class="case_piece" style="grid-row: 3; grid-column: 2; "></div>
+                <div class="case_piece" style="grid-row: 3; grid-column: 3; "></div>
+                <div class="case_piece" style="grid-row: 3; grid-column: 4; "></div>
+                <div class="case_piece" style="grid-row: 3; grid-column: 5; "></div>
+            </div>
+        </td>
+        <td>
+            <div class="piece" id="piece-8" draggable="true" style="margin-top: 15px;">
+                <div class="case_piece" style="grid-row: 2; grid-column: 4; "></div> 
+                <div class="case_piece" style="grid-row: 3; grid-column: 4; "></div> 
+                <div class="case_piece" style="grid-row: 3; grid-column: 3; "></div> 
+                <div class="case_piece" style="grid-row: 3; grid-column: 2; "></div> 
+            </div>
+        </td>
+        <td>
+            <div class="piece" id="piece-9" draggable="true" style="margin-left: 10px; margin-top:15px;">
+                <div class="case_piece" style="grid-row: 2; grid-column: 3; "></div>
+                <div class="case_piece" style="grid-row: 2; grid-column: 4; "></div> 
+                <div class="case_piece" style="grid-row: 3; grid-column: 3; "></div> 
+                <div class="case_piece" style="grid-row: 3; grid-column: 2; "></div> 
+            </div>
+        </td>
+    </tr>
+    <tr>
+        <td>                                                                                <!--ligne 4-->
+            <div class="piece" id="piece-10" draggable="true">
+                <div class="case_piece" style="grid-row: 4; grid-column: 5; "></div>
+                <div class="case_piece" style="grid-row: 4; grid-column: 4; "></div> 
+                <div class="case_piece" style="grid-row: 4; grid-column: 3; "></div> 
+                <div class="case_piece" style="grid-row: 4; grid-column: 2; "></div>
+                <div class="case_piece" style="grid-row: 3; grid-column: 2; "></div>
+            </div>
+        </td>
+        <td>
+            <div class="piece" id="piece-11" draggable="true">
+                <div class="case_piece" style="grid-row: 2; grid-column: 3; "></div>
+                <div class="case_piece" style="grid-row: 3; grid-column: 3; "></div>
+                <div class="case_piece" style="grid-row: 4; grid-column: 4; "></div> 
+                <div class="case_piece" style="grid-row: 4; grid-column: 3; "></div> 
+                <div class="case_piece" style="grid-row: 4; grid-column: 2; "></div> 
+            </div>
+        </td>
+        <td>
+            <div class="piece" id="piece-12" draggable="true" style="margin-left: 10px;">
+                <div class="case_piece" style="grid-row: 2; grid-column: 2; "></div>
+                <div class="case_piece" style="grid-row: 3; grid-column: 2; "></div>
+                <div class="case_piece" style="grid-row: 4; grid-column: 4; "></div> 
+                <div class="case_piece" style="grid-row: 4; grid-column: 3; "></div> 
+                <div class="case_piece" style="grid-row: 4; grid-column: 2; "></div> 
+            </div>
+        </td>
+    </tr>
+    <tr>
+        <td>
+            <div class="piece" id="piece-13" draggable="true">
+                <div class="case_piece" style="grid-row: 3; grid-column: 5; "></div>
+                <div class="case_piece" style="grid-row: 3; grid-column: 3; "></div>
+                <div class="case_piece" style="grid-row: 3; grid-column: 4; "></div> 
+                <div class="case_piece" style="grid-row: 4; grid-column: 3; "></div> 
+                <div class="case_piece" style="grid-row: 4; grid-column: 2; "></div> 
+            </div>
+        </td>
+        <td>
+            <div class="piece" id="piece-14" draggable="true">
+                <div class="case_piece" style="grid-row: 4; grid-column: 2; "></div>
+                <div class="case_piece" style="grid-row: 3; grid-column: 2; "></div>
+                <div class="case_piece" style="grid-row: 3; grid-column: 3; "></div> 
+                <div class="case_piece" style="grid-row: 3; grid-column: 4; "></div> 
+                <div class="case_piece" style="grid-row: 2; grid-column: 4; "></div> 
+            </div>
+        </td>
+        <td>
+            <div class="piece" id="piece-15" draggable="true" style="margin-left: 10px;">
+                <div class="case_piece" style="grid-row: 5; grid-column: 3; "></div>
+                <div class="case_piece" style="grid-row: 4; grid-column: 3; "></div>
+                <div class="case_piece" style="grid-row: 3; grid-column: 3; "></div> 
+                <div class="case_piece" style="grid-row: 2; grid-column: 3; "></div> 
+                <div class="case_piece" style="grid-row: 1; grid-column: 3; "></div> 
+            </div>
+        </td>
+    </tr>
+    <tr>
+        <td>
+            <div class="piece" id="piece-16" draggable="true">
+                <div class="case_piece" style="grid-row: 3; grid-column: 4; "></div>
+                <div class="case_piece" style="grid-row: 4; grid-column: 4; "></div>
+                <div class="case_piece" style="grid-row: 4; grid-column: 3; "></div> 
+                <div class="case_piece" style="grid-row: 3; grid-column: 3; "></div> 
+                <div class="case_piece" style="grid-row: 2; grid-column: 3; "></div> 
+            </div>
+        </td>
+        <td>
+            <div class="piece" id="piece-17" draggable="true">
+                <div class="case_piece" style="grid-row: 2; grid-column: 4; "></div>
+                <div class="case_piece" style="grid-row: 2; grid-column: 3; "></div>
+                <div class="case_piece" style="grid-row: 3; grid-column: 3; "></div> 
+                <div class="case_piece" style="grid-row: 3; grid-column: 2; "></div> 
+                <div class="case_piece" style="grid-row: 4; grid-column: 2; "></div> 
+            </div>
+        </td>
+        <td>
+            <div class="piece" id="piece-18" draggable="true" style="margin-left: 15px;">
+                <div class="case_piece" style="grid-row: 2; grid-column: 3; "></div>
+                <div class="case_piece" style="grid-row: 4; grid-column: 3; "></div>
+                <div class="case_piece" style="grid-row: 4; grid-column: 2; "></div> 
+                <div class="case_piece" style="grid-row: 3; grid-column: 2; "></div> 
+                <div class="case_piece" style="grid-row: 2; grid-column: 2; "></div> 
+            </div>
+        </td>
+    </tr>
+    <tr>
+        <td>
+            <div class="piece" id="piece-19" draggable="true">
+                <div class="case_piece" style="grid-row: 4; grid-column: 3; "></div>
+                <div class="case_piece" style="grid-row: 3; grid-column: 3; "></div>
+                <div class="case_piece" style="grid-row: 2; grid-column: 3; "></div> 
+                <div class="case_piece" style="grid-row: 3; grid-column: 2; "></div> 
+                <div class="case_piece" style="grid-row: 2; grid-column: 4; "></div> 
+            </div>
+        </td>
+        <td>
+            <div class="piece" id="piece-20" draggable="true">
+                <div class="case_piece" style="grid-row: 3; grid-column: 3; "></div> 
+                <div class="case_piece" style="grid-row: 2; grid-column: 3; "></div> 
+                <div class="case_piece" style="grid-row: 3; grid-column: 2; "></div> 
+                <div class="case_piece" style="grid-row: 3; grid-column: 4; "></div>
+                <div class="case_piece" style="grid-row: 4; grid-column: 3; "></div>
+            </div>
+        </td>
+        <td>
+            <div class="piece" id="piece-21" draggable="true" style="margin-left: 18px; margin-top: 28px;">
+                <div class="case_piece" style="grid-row: 2; grid-column: 2; "></div>
+                <div class="case_piece" style="grid-row: 3; grid-column: 4; "></div>
+                <div class="case_piece" style="grid-row: 3; grid-column: 3; "></div> 
+                <div class="case_piece" style="grid-row: 3; grid-column: 2; "></div> 
+                <div class="case_piece" style="grid-row: 3; grid-column: 1; "></div> 
+            </div>
+        </td>
+    </tr>
+    </tr>
+</table>
     
 
     <!--Plateau-->
