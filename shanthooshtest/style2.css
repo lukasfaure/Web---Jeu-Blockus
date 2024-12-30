@@ -5,16 +5,109 @@
           gap: 1px;
         }
 
-        
+        .piece#piece-1 {
+          grid-template-columns: repeat(1, 30px);
+          grid-template-rows: repeat(1, 30px);
+        }
 
-        .piece#piece-5 {
+        .piece#piece-11 {
+          grid-template-columns: repeat(3, 30px);
+          grid-template-rows: repeat(1, 30px);
+        }
+
+        .piece#piece-21 {
           grid-template-columns: repeat(3, 30px);
           grid-template-rows: repeat(3, 30px);
         }
 
-        .piece#piece-15 {
-          grid-template-columns: repeat(1, 30px);
-          grid-template-rows: repeat(9, 30px);
+        .piece#piece-111 {
+          grid-template-columns: repeat(5, 30px);
+          grid-template-rows: repeat(1, 30px);
+        }
+
+        .piece#piece-22 {
+          grid-template-columns: repeat(3, 30px);
+          grid-template-rows: repeat(3, 30px);
+        }
+
+        .piece#piece-121 {
+          grid-template-columns: repeat(5, 30px);
+          grid-template-rows: repeat(3, 30px);
+        }
+
+        .piece#piece-1111 {
+          grid-template-columns: repeat(7, 30px);
+          grid-template-rows: repeat(1, 30px);
+        }
+
+        .piece#piece-112 {
+          grid-template-columns: repeat(5, 30px);
+          grid-template-rows: repeat(3, 30px);
+        }
+
+        .piece#piece-1201 {
+          grid-template-columns: repeat(5, 30px);
+          grid-template-rows: repeat(3, 30px);
+        }
+
+        .piece#piece-1112 {
+          grid-template-columns: repeat(7, 30px);
+          grid-template-rows: repeat(3, 30px);
+        }
+
+        .piece#piece-131 {
+          grid-template-columns: repeat(5, 30px);
+          grid-template-rows: repeat(5, 30px);
+        }
+
+        .piece#piece-311 {
+          grid-template-columns: repeat(5, 30px);
+          grid-template-rows: repeat(5, 30px);
+        }
+
+        .piece#piece-11201 {
+          grid-template-columns: repeat(7, 30px);
+          grid-template-rows: repeat(3, 30px);
+        }
+
+        .piece#piece-122 {
+          grid-template-columns: repeat(5, 30px);
+          grid-template-rows: repeat(3, 30px);
+        }
+
+        .piece#piece-212 {
+          grid-template-columns: repeat(5, 30px);
+          grid-template-rows: repeat(3, 30px);
+        }
+
+        .piece#piece-1121 {
+          grid-template-columns: repeat(7, 30px);
+          grid-template-rows: repeat(3, 30px);
+        }
+
+        .piece#piece-20102 {
+          grid-template-columns: repeat(5, 30px);
+          grid-template-rows: repeat(5, 30px);
+        }
+
+        .piece#piece-1202 {
+          grid-template-columns: repeat(5, 30px);
+          grid-template-rows: repeat(5, 30px);
+        }
+
+        .piece#piece-20201 {
+          grid-template-columns: repeat(3, 30px);
+          grid-template-rows: repeat(5, 30px);
+        }
+
+        .piece#piece-O301 {
+          grid-template-columns: repeat(3, 30px);
+          grid-template-rows: repeat(5, 30px);
+        }
+
+        .piece#piece-11111 {
+          grid-template-columns: repeat(9, 30px);
+          grid-template-rows: repeat(1, 30px);
         }
     
         .case_piece {
@@ -24,11 +117,18 @@
           background-color: rgb(30, 153, 30);
         }
 
-        .case_piece#noire {
+        .case_piece#vertClair {
           z-index: 5;
           width: 30px;
           height: 30px;
           background-color: rgb(171, 247, 153);
+        }
+
+        .case_piece#gris {
+          z-index: 5;
+          width: 30px;
+          height: 30px;
+          background-color: rgb(205, 211, 205);
         }
 
         .tableau {
