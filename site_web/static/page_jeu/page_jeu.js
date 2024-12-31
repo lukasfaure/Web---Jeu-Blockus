@@ -20,18 +20,6 @@ function volume(volume) {
 // on récupère le "tableau" (plateau) de la table HTML
 const tableau = document.getElementById('tableau');
 
-// Boucle pour créer 20 lignes
-for (let i = 0; i < 20; i=i+1) {
-    const ligne = document.createElement('tr'); // on crée une ligne
-    // Boucle pour créer 20 cellules dans chaque ligne
-    for (let j = 0; j < 20; j=j+1) {
-        const cellule = document.createElement('td'); // on crée une cellule
-        cellule.classList.add('case_tableau')
-        ligne.appendChild(cellule); // on ajoute la cellule à la ligne
-    }
-    tableau.appendChild(ligne); // on ajoute la ligne au tableau
-}
-
 
 
 
@@ -129,7 +117,15 @@ resumeButtonPause.addEventListener('click', () => {
             });
 
 
-
+const plateau = document.getElementById('plateau');
+const tailleLigne = 20;
+            
+for (let i = 0; i < tailleLigne * tailleLigne; i++) {
+    const cases = document.createElement('div');               
+    cases.classList.add('case_tableau');                          // pour le style css
+    cases.dataset.index = i;                                     // pour identifier la case grâce à l'index attribué à chaque case
+    plateau.appendChild(cases);
+}
 
 
 //DRAG AND DROP xD
