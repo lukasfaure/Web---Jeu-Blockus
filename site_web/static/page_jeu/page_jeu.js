@@ -117,6 +117,30 @@ resumeButtonPause.addEventListener('click', () => {
             });
 
 
+            
+
+            const modalPiece = document.querySelector('.modal-Piece');
+            const ouvrirPiece = document.querySelector('.n00');
+            const fermerPiece = document.querySelector('.close-Piece');
+
+            ouvrirPiece.addEventListener('click', () => {
+                modalPiece.style.display = 'flex';
+            });
+
+            fermerPiece.addEventListener('click', () => {
+                modalPiece.style.display = 'none';
+            });
+
+            window.addEventListener('click', (event) => {
+                if (event.target === modalPiece) {
+                    modalPiece.style.display = 'none';
+                }
+            });
+
+
+
+
+
 const plateau = document.getElementById('plateau');
 const tailleLigne = 20;
             
@@ -170,6 +194,16 @@ casesTableau.forEach(casesT => {
         }
     });
 });
+
+
+//TOURNER 
+
+const boutonTourner = document.getElementById("t11")
+
+boutonTourner.addEventListener("click", function() {
+    const piece = document.getElementById("case-piece-1");
+    piece.style.backgroundColor = "red";
+  });
 
 
 
