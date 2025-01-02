@@ -273,6 +273,8 @@ body {
     width: auto;
     background-color: rgb(175, 154, 154);
     border-radius: 9px;
+    position: fixed;
+    margin-left: 1%;
 }
 
 
@@ -283,17 +285,24 @@ body {
     gap: 1px;
   }
 
-  .piece#piece-1 {
+  .piece#piece-1a1 {
     grid-template-columns: repeat(1, 20px);
     grid-template-rows: repeat(1, 20px);
   }
 
-  .piece#piece-11 {
+  .piece#piece-11a1 {
+    display: grid;
     grid-template-columns: repeat(3, 20px);
     grid-template-rows: repeat(1, 20px);
   }
 
-  .piece#piece-21 {
+  .piece#piece-11a2 {
+    display: none;
+    grid-template-columns: repeat(1, 20px);
+    grid-template-rows: repeat(3, 20px);
+  }
+
+  .piece#piece-21a1 {
     grid-template-columns: repeat(3, 20px);
     grid-template-rows: repeat(3, 20px);
   }
@@ -413,8 +422,8 @@ body {
     display: grid;
     grid-template-columns: repeat(20, 20px);  /*20 colonnes de taille égale*/
     gap : 1px;
+    margin-left: 132%;
     margin-bottom: 35%;
-    margin-left: 4%;
   }
    
   .case_tableau {

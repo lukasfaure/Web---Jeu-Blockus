@@ -115,18 +115,22 @@
     </div>
     <tr>
         <td>
-            <div class="piece" id="piece-1" draggable="true">
+            <div class="piece" id="piece-1a1" draggable="true">
                 <div class="case_piece" id="case-piece-1" style="grid-row: 1; grid-column: 1; "></div>
             </div>
         </td>
         <td>
-            <div class="piece" id="piece-11" draggable="true">
+            <div class="piece" id="piece-11a1" draggable="true">
                 <div class="case_piece" style="grid-row: 1; grid-column: 1; "></div>
                 <div class="case_piece" id="vertClair" style="grid-row: 1; grid-column: 2; "></div>
             </div>
+            <div class="piece" id="piece-11a2" draggable="true">
+                <div class="case_piece" style="grid-row: 1; grid-column: 1; "></div>
+                <div class="case_piece" id="vertClair" style="grid-row: 2; grid-column: 1; "></div>
+            </div>
         </td>
         <td>
-            <div class="piece" draggable="true" id="piece-21">
+            <div class="piece" draggable="true" id="piece-21a1">
                 <div class="case_piece" style="grid-row: 1; grid-column: 2; "></div> <!-- Centre -->
                 <div class="case_piece" style="grid-row: 1; grid-column: 3; "></div> <!-- Gauche -->
                 <div class="case_piece" id="vertClair" style="grid-row: 2; grid-column: 2; "></div>
@@ -330,162 +334,175 @@
             <div class="n010">
                     <div>
                             <p>Piece n°01</p>
+                            <button id="t10" class="Tourner">0°</button>
                             <button id="t11" class="Tourner">090°</button>   <!--tourner la piece n°1 2 fois -> t12 -->
                             <button id="t12" class="Tourner">180°</button>
                             <button id="t13" class="Tourner">270° </button>
-                            <button id="t14" class="Tourner">360°</button>
                     </div>
                     <div>
                             <p>Piece n°02</p>
-                            <button id="t21" class="Tourner">090°</button>   
-                            <button id="t22" class="Tourner">180°</button>
-                            <button id="t23" class="Tourner">270°</button>
-                            <button id="t24" class="Tourner">360°</button>
+                            <button id="t20" class="Tourner">0°</button>
+                            <button id="t21" class="Tourner">090°</button>
+                            <button id="t22" class="Tourner">180°</button>  
+                            <button id="t23" class="Tourner">270°</button>  
                     </div>
                     <div>    
                             <p>Piece n°03</p>
+                            <button id="t30" class="Tourner"> 0°</button>
                             <button id="t31" class="Tourner">090°</button>   
                             <button id="t32" class="Tourner">180°</button>
                             <button id="t33" class="Tourner"> 270°</button>
-                            <button id="t34" class="Tourner"> 360°</button>
                     </div>
             </div>
             <div class="n020">
                     <div>
-                            <p>Piece n°04</p>
+                            <p>Piece n°00</p>
+                            <button id="t40" class="Tourner"> 0°</button>
                             <button id="t41" class="Tourner"> 090°</button>   
                             <button id="t42" class="Tourner"> 180°</button>
                             <button id="t43" class="Tourner"> 270°</button>
-                            <button id="t44" class="Tourner"> 360°</button>
                     </div>  
                     <div>    
                             <p>Piece n°05</p>
+                            <button id="t50" class="Tourner"> 0°</button>
                             <button id="t51" class="Tourner"> 090°</button>   
                             <button id="t52" class="Tourner"> 180°</button>
                             <button id="t53" class="Tourner"> 270°</button>
-                            <button id="t54" class="Tourner"> 360°</button>
                     </div>
                     <div>    
                             <p>Piece n°06</p>
+                            <button id="t60" class="Tourner"> 0°</button>
                             <button id="t61" class="Tourner"> 090°</button>   
                             <button id="t62" class="Tourner"> 180°</button>
                             <button id="t63" class="Tourner"> 270°</button>
-                            <button id="t64" class="Tourner"> 360°</button>
+                            
                     </div>
             </div>
             <div class="n030">
                 <div>
                         <p>Piece n°07</p>
+                        <button id="t70" class="Tourner"> 0°</button>
                         <button id="t71" class="Tourner"> 090°</button>   
                         <button id="t72" class="Tourner"> 180°</button>
                         <button id="t73" class="Tourner"> 270°</button>
-                        <button id="t74" class="Tourner"> 360°</button>
                 </div>  
                 <div>    
                         <p>Piece n°08</p>
+                        <button id="t80" class="Tourner"> 0°</button>
                         <button id="t81" class="Tourner"> 090°</button>   
                         <button id="t82" class="Tourner"> 180°</button>
                         <button id="t83" class="Tourner"> 270°</button>
-                        <button id="t84" class="Tourner"> 360°</button>
                 </div>
                 <div>    
                         <p>Piece n°09</p>
+                        <button id="t90" class="Tourner"> 0°</button>
                         <button id="t91" class="Tourner"> 090°</button>   
                         <button id="t92" class="Tourner"> 180°</button>
                         <button id="t93" class="Tourner"> 270°</button>
-                        <button id="t94" class="Tourner"> 360°</button>
                 </div>
             </div> 
             <div class="n040">
                 <div>
                         <p>Piece n°10</p>
+                        <button id="t100" class="Tourner"> 0°</button>
                         <button id="t101" class="Tourner"> 090°</button>   
                         <button id="t102" class="Tourner"> 180°</button>
                         <button id="t103" class="Tourner"> 270°</button>
-                        <button id="t104" class="Tourner"> 360°</button>
+                        
                 </div>  
                 <div>    
                         <p>Piece n°11</p>
+                        <button id="t110" class="Tourner"> 0°</button>
                         <button id="t111" class="Tourner"> 090°</button>   
                         <button id="t112" class="Tourner"> 180°</button>
                         <button id="t113" class="Tourner"> 270°</button>
-                        <button id="t114" class="Tourner"> 360°</button>
+                        
                 </div>
                 <div>    
                         <p>Piece n°12</p>
+                        <button id="t120" class="Tourner"> 0°</button>
                         <button id="t121" class="Tourner"> 090°</button>   
                         <button id="t122" class="Tourner"> 180°</button>
                         <button id="t123" class="Tourner"> 270°</button>
-                        <button id="t124" class="Tourner"> 360°</button>
+                        
                 </div>
             </div>
             <div class="n050">
                 <div>
                         <p>Piece n°13</p>
+                        <button id="t130" class="Tourner"> 0°</button>
                         <button id="t131" class="Tourner"> 090°</button>   
                         <button id="t132" class="Tourner"> 180°</button>
                         <button id="t133" class="Tourner"> 270°</button>
-                        <button id="t134" class="Tourner"> 360°</button>
+                        
                 </div>  
                 <div>    
                         <p>Piece n°14</p>
+                        <button id="t140" class="Tourner"> 0°</button>
                         <button id="t141" class="Tourner"> 090°</button>   
                         <button id="t142" class="Tourner"> 180°</button>
                         <button id="t143" class="Tourner"> 270°</button>
-                        <button id="t144" class="Tourner"> 360°</button>
+                        
                 </div>
                 <div>    
                         <p>Piece n°15</p>
+                        <button id="t150" class="Tourner"> 0°</button>
                         <button id="t151" class="Tourner"> 090°</button>   
                         <button id="t152" class="Tourner"> 180°</button>
                         <button id="t153" class="Tourner"> 270°</button>
-                        <button id="t154" class="Tourner"> 360°</button>
+                       
                 </div>
             </div>
             <div class="n060">
                 <div>
                         <p>Piece n°16</p>
+                        <button id="t160" class="Tourner"> 0°</button>
                         <button id="t161" class="Tourner"> 090°</button>   
                         <button id="t162" class="Tourner"> 180°</button>
                         <button id="t163" class="Tourner"> 270°</button>
-                        <button id="t164" class="Tourner"> 360°</button>
+                        
                 </div>  
                 <div>    
                         <p>Piece n°17</p>
-                        <button id="t171" class="Tourner"> 090°</button>   
+                        <button id="t170" class="Tourner"> 0°</button>
+                        <button id="t171" class="Tournerdisplay: grid;"> 090°</button>   
                         <button id="t172" class="Tourner"> 180°</button>
                         <button id="t173" class="Tourner"> 270°</button>
-                        <button id="t174" class="Tourner"> 360°</button>
+                        
                 </div>
                 <div>    
                         <p>Piece n°18</p>
+                        <button id="t180" class="Tourner"> 0°</button>
                         <button id="t181" class="Tourner"> 090°</button>   
                         <button id="t182" class="Tourner"> 180°</button>
                         <button id="t183" class="Tourner"> 270°</button>
-                        <button id="t184" class="Tourner"> 360°</button>
+                        
                 </div>
             </div>
             <div class="n070">
                 <div>
                         <p>Piece n°19</p>
+                        <button id="t190" class="Tourner"> 0°</button>
                         <button id="t191" class="Tourner"> 090°</button>   
                         <button id="t192" class="Tourner"> 180°</button>
                         <button id="t193" class="Tourner"> 270°</button>
-                        <button id="t194" class="Tourner"> 360°</button>
+                        
                 </div>  
                 <div>    
                         <p>Piece n°20</p>
+                        <button id="t200" class="Tourner"> 0°</button>
                         <button id="t201" class="Tourner"> 090°</button>   
                         <button id="t202" class="Tourner"> 180°</button>
                         <button id="t203" class="Tourner"> 270°</button>
-                        <button id="t204" class="Tourner"> 360°</button>
+                        
                 </div>
                 <div>    
                         <p>Piece n°21</p>
+                        <button id="t210" class="Tourner"> 0°</button>
                         <button id="t211" class="Tourner"> 090°</button>   
                         <button id="t212" class="Tourner"> 180°</button>
                         <button id="t213" class="Tourner"> 270°</button>
-                        <button id="t214" class="Tourner"> 360°</button>
+                        
                 </div>
             </div>
 

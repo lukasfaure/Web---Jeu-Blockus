@@ -198,12 +198,22 @@ casesTableau.forEach(casesT => {
 
 //TOURNER 
 
-const boutonTourner = document.getElementById("t11")
+const boutonTourner_11a2 = document.getElementById("t21")
+const boutonTourner_11a1 = document.getElementById("t20")
+const piece11a2 = document.getElementById("piece-11a2")
+const piece11a1 = document.getElementById("piece-11a1")
 
-boutonTourner.addEventListener("click", function() {
-    const piece = document.getElementById("case-piece-1");
-    piece.style.backgroundColor = "red";
+boutonTourner_11a2.addEventListener("click", function() {
+    piece11a1.style.display="none";
+    piece11a2.style.display="grid";
   });
+
+  boutonTourner_11a1.addEventListener("click", function() {
+    piece11a1.style.display="grid";
+    piece11a2.style.display="none";
+  });
+
+
 
 
 
