@@ -66,13 +66,13 @@ def is_in_starting_corner(piece, row, column, player):
 
     # Vérifier si la cellule se trouve dans le coin de départ
     return (actual_row, actual_col) == (target_row, target_col)
-
+"""
 def nexttocorner(board,piece,row,column,player): # verif qu'un coin de pièce touche bien un autre block allié 
     (a,b) = most_left(piece)
     (c,d)= most_right_bottom(piece)
     height = len(piece)
     width = len(piece[0])
-    if (( (player==1 and (column,row-a) == (0,0))) or (player ==2 and (row+a,column) == (0,19)) ) or (player ==3 and (row+(height-1-a),column) == (19,19))or (player ==4 and (row+(height-1-a),column) == (19,0)):
+    if is_in_starting_corner(piece, row, column, player):
         return False
     
     res = False 
@@ -83,7 +83,32 @@ def nexttocorner(board,piece,row,column,player): # verif qu'un coin de pièce to
                         if board[row+x+p][column+y+q] == player :
                             res = True
     return res
+"""
+def nexttocorner(board, piece, row, column, player):
+    """
+    Vérifie qu'un coin de la pièce touche un autre bloc allié par un coin.
+    """
+    # Obtenez les dimensions de la pièce
+    height = len(piece)
+    width = len(piece[0])
 
+    # Récupérer les coins de la pièce
+    corners = corner_piece(piece)  # Liste des coordonnées des coins de la pièce
+
+    # Initialiser la vérification
+    for (x, y) in corners:
+        for p in [-1, 1]:  # Vérification dans les directions adjacentes
+            for q in [-1, 1]:
+                # Calculer les coordonnées globales
+                global_row = row - (height - 1 - x) + p
+                global_col = column - (width - 1 - y) + q
+
+                # Vérifiez si les coordonnées sont dans les limites du plateau
+                if 0 <= global_row < len(board) and 0 <= global_col < len(board[0]):
+                    # Vérifiez si c'est un bloc allié
+                    if board[global_row][global_col] == player:
+                        return True  # Un coin touche un bloc allié
+    return False  # Aucun coin ne touche un bloc allié
 
 def IsValid(board,piece,row,column,player): # vérifie si un placement est valide
     (a,b) = most_left(piece)
@@ -337,7 +362,7 @@ def most_right_up(piece):
             return (row, column)
 
 def place_piece(board, piece, x, y, player):
-
+    new_board = board.copy()
     height = len(piece)
     width = len(piece[0])
 
@@ -351,8 +376,8 @@ def place_piece(board, piece, x, y, player):
             for j in range(width):
                 if piece[i][j] == 1:  # Si la cellule de la pièce est occupée
                     # Calculer la position réelle sur le plateau
-                    board[x - (c - i)][y - (d - j)] = player
-        return board
+                    new_board[y - (c - i)][x - (d - j)] = player
+        return new_board
 
     # Lever une exception si le placement est invalide
     raise ValueError("Placement non valide")

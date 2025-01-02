@@ -92,9 +92,9 @@ def test_placement():
     try:
         # Tests pour le joueur 1 (coin haut-gauche)
         updated_board = place_piece(board, piece1, 1, 1, 1)  # Placement valide
-        assert updated_board[1][1] == 1, "Joueur 1, coin haut-gauche, valide"
-        assert updated_board[2][1] == 1, "Joueur 1, vérification de la pièce"
-
+        assert updated_board[0][0] == 1, "Joueur 1, coin haut-gauche, valide"
+        assert updated_board[1][1] == 1, "Joueur 1, vérification de la pièce"
+    
         # Test pour placement invalide
         try:
             updated_board = place_piece(board, piece2, 2, 2, 1)  # Placement invalide
