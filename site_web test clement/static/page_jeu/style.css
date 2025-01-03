@@ -1,0 +1,453 @@
+
+h1{
+    color: crimson;
+    margin-top: 6px;
+    text-align: center;
+    font-size: 6.2vh;
+}
+
+.Historique{
+    color:black;
+    text-align: center;
+    font-size: 2.5vh;
+    top:18%;
+    left:80.5%;
+    position: absolute;
+}
+
+.Tour{
+    color:black;
+    font-size: 3vh;
+    top:75%;
+    left:37%;
+    position: absolute;
+}
+
+.NombredeBloc{
+    color:black;
+    text-align: center;
+    font-size: 2.5vh;
+    top:18%;
+    left:5%;
+    position: absolute;
+}
+
+.Pause{
+    color: #fff;
+    text-align: center;
+    background-color: darkred;
+    cursor: pointer;
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    border: none;
+    padding: 10px 20px;
+    font-size: 18px;
+    border-radius: 5px;
+    text-transform: uppercase;
+    transition: background-color 0.3s ease;
+
+}
+
+.Pause:hover{
+    background-color: blue;
+}
+
+.Reprendre{
+    color: white;
+    background-color:darkblue;
+    text-align: center;
+    cursor: pointer;
+    font-size: 15px;
+    border-radius: 5px;
+}
+
+.Reprendre:hover{
+    background-color: green;
+}
+
+.Abandonner{
+    color: white;
+    background-color:darkblue;
+    text-align: center;
+    cursor: pointer;
+    font-size: 15px;
+    border-radius: 5px;
+}
+
+.Abandonner:hover{
+    background-color: crimson;
+}
+
+.Info_joueurs{
+    color: #fff;
+    text-align: center;
+    background-color:darkred;
+    cursor: pointer;
+    position: fixed;
+    top: 10px;
+    left: 120px;
+    border: none;
+    padding: 10px 20px;
+    font-size: 18px;
+    border-radius: 5px;
+    text-transform: uppercase;
+    transition: background-color 0.3s ease;
+}
+
+.Info_joueurs:hover{
+    background-color: blue;
+}
+
+.Parametres{
+    color: #fff;
+    text-align: center;
+    background-color: darkred;
+    cursor: pointer; /* quand je pose la souris sur le bouton-> transfo*/
+    position: fixed;
+    top: 10px;
+    right: 10px;
+    border: none;
+    padding: 10px 20px;
+    font-size: 18px;
+    border-radius: 5px;
+    text-transform: uppercase;
+    transition: background-color 0.3s ease;
+}
+
+.Parametres:hover{
+    background-color: blue; 
+}
+
+.Musique{
+    color: #fff;
+    text-align: center;
+    background-color: darkred;
+    cursor: pointer;
+    position: fixed;
+    top: 10px;
+    right: 170px;
+    border: none;
+    padding: 10px 20px;
+    font-size: 18px;
+    border-radius: 5px;
+    text-transform: uppercase;
+    transition: background-color 0.3s ease;
+}
+
+.Musique:hover{
+    background-color: blue;
+}
+
+.n00{
+  color: #fff;
+  text-align: center;
+  background-color: green;
+  cursor: pointer;
+  position: fixed;
+  border: none;
+  padding: 10px 20px;
+  font-size: 18px;
+  border-radius: 5px;
+  text-transform: uppercase;
+  left:5%;
+  transition: background-color 0.3s ease;
+}
+
+.n00:hover{
+  background-color: rgb(0, 50, 0);
+}
+
+.n010, .n020, .n030, .n040, .n050, .n060, .n070{
+  display: flex;
+}
+
+.container{
+    z-index: 10;
+    display: flex;
+    column-gap: 5%;
+    justify-content: left; /* Centre les tableaux horizontalement */
+    align-items: center; /* Centre verticalement */
+    height: 80%; /* Hauteur de la fenêtre */
+}
+
+/*.tableau{
+    z-index: 10;
+    width: 28%;
+    height: 63.5%;
+    column-gap: 3%;
+    position: absolute;
+    border-collapse: collapse; /* Supprime les espaces entre les bordures */
+    /*left: 36%;
+    top: 11.5%;
+}*/
+
+.tableau2{
+    z-index: 10;
+    width: 25%;
+    height: 35%;
+    position: absolute;
+    border-collapse: collapse; /* Supprime les espaces entre les bordures */
+    left:73%;
+    top:25%;
+}
+
+.tableau3{
+    z-index: 10;
+    width: 20%;
+    height: 45%;
+    position: absolute;
+    border-collapse: collapse;
+    left:2%;
+    top:25%; 
+}
+
+td {
+    border: 1px solid black; /* Ajoute une grille */
+}
+
+.modal-Pause, .modal-Joueur, .modal-Musique, .modal-Parametres, .modal-Piece {
+    display: none; /* La modale est invisible par défaut */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+  
+  /* Contenu de la modale */
+.modal-contenu-Pause, .modal-contenu-Joueur, .modal-contenu-Parametres, .modal-contenu-Musique, .modal-contenu-Piece{
+    background-color: #c2c2c2;
+    padding: 20px;
+    border-radius: 5px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    width: 300px;
+    max-width: 80%;
+    z-index: 1000;
+}
+  
+  /* Bouton pour fermer la modale */
+.close-Pause, .close-Joueur, .close-Musique, .close-Parametres, .close-Piece {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+
+.Tourner{
+    color: #fff;
+    text-align: center;
+    background-color: rgb(0, 65, 0);
+    cursor: pointer;
+    border: none;
+    font-size: 14px;
+    border-radius: 10px;
+    text-transform: uppercase;
+    transition: background-color 0.3s ease;
+}
+
+.Tourner:hover{
+    background-color: green;
+}
+
+/* Image de fond et configuration principale */
+body {
+    margin: 0;
+    padding: 0;
+    background-image: url('/static/images/plateau_vide_2.png');
+    background-size: cover; 
+    background-position: center; 
+    background-repeat: no-repeat; 
+    height: 100vh; 
+}
+
+.tableBlocs {
+    height: 55%;
+    border-collapse: collapse;
+    width: auto;
+    background-color: rgb(175, 154, 154);
+    border-radius: 9px;
+    position: fixed;
+    margin-left: 1%;
+}
+
+
+
+.piece {
+    cursor: grab;
+    display: grid;
+    gap: 1px;
+  }
+
+  .piece#piece-1a1 {
+    grid-template-columns: repeat(1, 20px);
+    grid-template-rows: repeat(1, 20px);
+  }
+
+  .piece#piece-11a1 {
+    display: grid;
+    grid-template-columns: repeat(3, 20px);
+    grid-template-rows: repeat(1, 20px);
+  }
+
+  .piece#piece-11a2 {
+    display: none;
+    grid-template-columns: repeat(1, 20px);
+    grid-template-rows: repeat(3, 20px);
+  }
+
+  .piece#piece-21a1 {
+    grid-template-columns: repeat(3, 20px);
+    grid-template-rows: repeat(3, 20px);
+  }
+
+  .piece#piece-111 {
+    grid-template-columns: repeat(5, 20px);
+    grid-template-rows: repeat(1, 20px);
+  }
+
+  .piece#piece-22 {
+    grid-template-columns: repeat(3, 20px);
+    grid-template-rows: repeat(3, 20px);
+  }
+
+  .piece#piece-121 {
+    grid-template-columns: repeat(5, 20px);
+    grid-template-rows: repeat(3, 20px);
+  }
+
+  .piece#piece-1111 {
+    grid-template-columns: repeat(7, 20px);
+    grid-template-rows: repeat(1, 20px);
+  }
+
+  .piece#piece-112 {
+    grid-template-columns: repeat(5, 20px);
+    grid-template-rows: repeat(3, 20px);
+  }
+
+  .piece#piece-1201 {
+    grid-template-columns: repeat(5, 20px);
+    grid-template-rows: repeat(3, 20px);
+  }
+
+  .piece#piece-1112 {
+    grid-template-columns: repeat(7, 20px);
+    grid-template-rows: repeat(3, 20px);
+  }
+
+  .piece#piece-131 {
+    grid-template-columns: repeat(5, 20px);
+    grid-template-rows: repeat(5, 20px);
+  }
+
+  .piece#piece-311 {
+    grid-template-columns: repeat(5, 20px);
+    grid-template-rows: repeat(5, 20px);
+  }
+
+  .piece#piece-11201 {
+    grid-template-columns: repeat(7, 20px);
+    grid-template-rows: repeat(3, 20px);
+  }
+
+  .piece#piece-122 {
+    grid-template-columns: repeat(5, 20px);
+    grid-template-rows: repeat(3, 20px);
+  }
+
+  .piece#piece-212 {
+    grid-template-columns: repeat(5, 20px);
+    grid-template-rows: repeat(3, 20px);
+  }
+
+  .piece#piece-1121 {
+    grid-template-columns: repeat(7, 20px);
+    grid-template-rows: repeat(3, 20px);
+  }
+
+  .piece#piece-20102 {
+    grid-template-columns: repeat(5, 20px);
+    grid-template-rows: repeat(5, 20px);
+  }
+
+  .piece#piece-1202 {
+    grid-template-columns: repeat(5, 20px);
+    grid-template-rows: repeat(5, 20px);
+  }
+
+  .piece#piece-20201 {
+    grid-template-columns: repeat(3, 20px);
+    grid-template-rows: repeat(5, 20px);
+  }
+
+  .piece#piece-O1301 {
+    grid-template-columns: repeat(3, 20px);
+    grid-template-rows: repeat(5, 20px);
+  }
+
+  .piece#piece-11111 {
+    grid-template-columns: repeat(9, 20px);
+    grid-template-rows: repeat(1, 20px);
+  }
+
+  .case_piece {
+    z-index: 5;
+    width: 20px;
+    height: 20px;
+    background-color: rgb(30, 153, 30);
+  }
+
+  .case_piece#vertClair {
+    z-index: 5;
+    width: 20px;
+    height: 20px;
+    background-color: rgb(171, 247, 153);
+  }
+
+  .case_piece#gris {
+    z-index: 5;
+    width: 20px;
+    height: 20px;
+    background-color: rgb(205, 211, 205);
+  }
+
+  .tableau {
+    display: grid;
+    grid-template-columns: repeat(20, 20px);  /*20 colonnes de taille égale*/
+    gap : 1px;
+    margin-left: 132%;
+    margin-bottom: 35%;
+  }
+   
+  .case_tableau {
+    z-index: 1;
+    width: 20px;
+    height: 20px;
+    background-color: #f0f0f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .dragging{
+      opacity: 0.5;
+  }
+
+  .container{
+    z-index: 10;
+    display: flex;
+    column-gap: 5%;
+    justify-content: left; /* Centre les tableaux horizontalement */
+    align-items: center; /* Centre verticalement */
+    height: 80%; /* Hauteur de la fenêtre */
+  }
+
+
+
