@@ -16,7 +16,7 @@ h1{
 }
 
 .Tour{
-    color:black;
+    color:white;
     font-size: 3vh;
     top:75%;
     left:37%;
@@ -157,6 +157,28 @@ h1{
 .n00:hover{
   background-color: rgb(0, 50, 0);
 }
+
+.bt112, .bt1321 {
+  color: #fff;
+  text-align: center;
+  background-color: green;
+  cursor: pointer;
+  position: fixed;
+  border: none;
+  padding: 10px 20px;
+  font-size: 18px;
+  border-radius: 5px;
+  text-transform: uppercase;
+  left:15%;
+  transition: background-color 0.3s ease;
+}
+
+.bt112:hover, .bt1321:hover{
+  background-color: rgb(0, 50, 0);
+}
+
+
+
 
 .n010, .n020, .n030, .n040, .n050, .n060, .n070{
   display: flex;

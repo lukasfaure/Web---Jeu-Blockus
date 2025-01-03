@@ -139,6 +139,27 @@ resumeButtonPause.addEventListener('click', () => {
 
 
 
+const bt112 = document.querySelector(".bt112")
+const bt1321 = document.querySelector(".bt1321")
+const tableaubloc1 = document.getElementById("bloc1")
+const tableaubloc2 = document.getElementById("bloc2")
+
+bt112.addEventListener("click", function() {
+  tableaubloc2.style.display="none";
+  tableaubloc1.style.display="grid";
+  bt1321.style.display="block";
+  bt112.style.display="none";
+});
+
+bt1321.addEventListener("click", function() {
+  tableaubloc2.style.display="grid";
+  tableaubloc1.style.display="none";
+  bt1321.style.display="none";
+  bt112.style.display="block";
+});
+
+
+
 
 
 const plateau = document.getElementById('plateau');
