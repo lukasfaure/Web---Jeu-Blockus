@@ -16,6 +16,12 @@ def get_db():
     conn.row_factory = sqlite3.Row
     return conn
 
+def trouver_index_joueur(joueurs, numero):
+    for i, joueur in enumerate(joueurs):
+        if joueur.numero == numero:
+            return i
+    return None  # Retourne None si aucun joueur avec ce numéro
+
 # Classe Joueur et Board
 class Joueur:
     def __init__(self, nom, num):
@@ -207,7 +213,7 @@ def player_action(data):
     """Gère les actions des joueurs."""
     game_id = data['game_id']
     action_type = data['action_type']
-    board = games.get(game_id)
+    board = data['board']
 
     if not board:
         emit('error', {"message": "Partie introuvable"})
