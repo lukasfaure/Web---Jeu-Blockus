@@ -166,6 +166,19 @@ function envoyerAction(actionType, piece, x, y) {
         player_number: playerId, // Envoi du numéro du joueur
     });
 }
+// Écouter l'abandon d'un joueur
+socket.on('player_abandoned', (data) => {
+    console.log(`Le joueur ${data.player_pseudo} (n°${data.player_number}) a abandonné.`);
+    alert(`Le joueur ${data.player_pseudo} a quitté la partie.`);
+});
+
+// Écouter les mises à jour des joueurs restants
+socket.on('update_players', (data) => {
+    console.log(`Joueurs restants :`, data.remaining_players);
+    console.log(`C'est au tour du joueur n°${data.current_turn}`);
+    // Mettre à jour l'affichage de la liste des joueurs et du tour actuel
+});
+
 socket.on('update_turn', (data) => {
     const joueurActuel = data.joueur_actuel;
     console.log(`C'est au tour du joueur ${joueurActuel}`);
@@ -197,44 +210,59 @@ pieces.forEach(piece => {
 const casesTableau = document.querySelectorAll('.case_tableau');
 
 casesTableau.forEach(casesT => {
-    casesT.addEventListener('dragover', (e) => {
-        e.preventDefault();
-    });
-
     casesT.addEventListener('drop', (e) => {
         e.preventDefault();
 
-        const pieceDeplace = document.querySelector('.dragging'); // on recup la pièce actuellement en cours de déplacement
-
+        const pieceDeplace = document.querySelector('.dragging'); // Pièce en déplacement
         if (pieceDeplace) {
-            const dropIndex = parseInt(casesT.dataset.index); // Identifiant de la case dans le tableau
-            const row = Math.floor(dropIndex / 20); // Calculer la ligne
-            const column = dropIndex % 20; // Calculer la colonne
-            const playerId = 
+            const dropIndex = parseInt(casesT.dataset.index);
+            const row = Math.floor(dropIndex / 20);
+            const column = dropIndex % 20;
+
+            // Vérifier si c'est le tour du joueur
+            if (joueurActuel !== playerId) {
+                alert("Ce n'est pas votre tour !");
+                return;
+            }
 
             // Envoyer les données au backend pour validation
-            socket.emit('validate_placement', {
-                piece: pieceDeplace.id, // Nom ou ID de la pièce
-                row: row,
-                column: column,
-                player: playerId,
-            });
-
-            console.log("Tentative de placement pour : ", {
+            socket.emit('player_action', {
+                game_id: gameId,
+                action_type: 'place_piece',
                 piece: pieceDeplace.id,
                 row: row,
                 column: column,
-                player: playerId,
+                player: playerId
+            });
+
+            console.log("Tentative de placement : ", {
+                game_id: gameId,
+                action_type: 'place_piece',
+                piece: pieceDeplace.id,
+                row: row,
+                column: column,
+                player: playerId
             });
         }
     });
 });
-            casesT.appendChild(pieceDeplace);                  // drop la pièce déplacée dans la case
-            console.log("tu drop sur "+ e.target.id)           //message dans la console -> case dans laquelle on relache la pièce -> il faut qu'on fasse qlq chose pour avoir l'ensemble des cases occupés après le dépot
-            pieceDeplace.classList.remove('dragging'); 
-            pieceDeplace = null;
+
+// Écouter le résultat du placement
+socket.on('placement_result', (data) => {
+    if (data.success) {
+        // Placement validé
+        console.log("Placement validé :", data);
+        const pieceDeplace = document.querySelector('.dragging');
+        const targetCell = document.querySelector(`.case_tableau[data-index="${data.index}"]`);
+        if (pieceDeplace && targetCell) {
+            targetCell.appendChild(pieceDeplace);
+            pieceDeplace.classList.remove('dragging');
         }
-    });
+    } else {
+        // Placement refusé
+        alert(`Placement refusé : ${data.message}`);
+    }
+    pieceDeplace = null;
 });
 
 
