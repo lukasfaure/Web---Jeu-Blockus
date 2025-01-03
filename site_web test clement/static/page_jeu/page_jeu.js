@@ -154,81 +154,81 @@ for (let i = 0; i < tailleLigne * tailleLigne; i++) {
 
 
 //DRAG AND DROP xD
-const socket = io();
+const socket = io(); // Initialiser la connexion Socket.IO
+
+// Déclarer `pieceDeplace` globalement pour suivre la pièce en cours
+let pieceDeplace = null;
+
+// Sélection des pièces disponibles
 const pieces = document.querySelectorAll('.piece');
 
 pieces.forEach(piece => {
-
-    let pieceDeplace = null;                   //pas de piece déplacé au départ
-
     piece.addEventListener('dragstart', (e) => {
-        pieceDeplace = piece;                 // cet evenement commence dès qu'on grab et qu'on commence à glisser une piece avec notre cursor
-        piece.classList.add('dragging');      //pour chaque piece présent dans le container "pieces" -> si l'une des pieces est déplacé alors la variable pieceDeplace prend la "valeur" de la piece déplacé et j'ai ajouté une classe dragging pour qu'on puisse différencier la piece déplacé des autres grâce à la modif de l'opacité
-        console.log("t'as commencé à bouger la piece "+ pieceDeplace.id)   //message dans la console -> la piece bougée
+        pieceDeplace = piece; // La pièce en déplacement
+        piece.classList.add('dragging'); // Ajouter une classe pour différencier la pièce déplacée
+        console.log("Début du déplacement de la pièce : " + pieceDeplace.id);
     });
 
     piece.addEventListener('dragend', () => {
-        pieceDeplace = null;                 //cet evenement coorespond au moment où on lache la piece
         piece.classList.remove('dragging');
     });
-
 });
-
 
 const casesTableau = document.querySelectorAll('.case_tableau');
 
 casesTableau.forEach(casesT => {
+    casesT.addEventListener('dragover', (e) => {
+        e.preventDefault(); // Permettre le drop
+    });
+
     casesT.addEventListener('drop', (e) => {
         e.preventDefault();
 
-        const pieceDeplace = document.querySelector('.dragging'); // Pièce en déplacement
         if (pieceDeplace) {
-            const dropIndex = parseInt(casesT.dataset.index);
-            const row = Math.floor(dropIndex / 20);
-            const column = dropIndex % 20;
+            const dropIndex = parseInt(casesT.dataset.index); // Identifier la case cible
+            const row = Math.floor(dropIndex / 20); // Calculer la ligne
+            const column = dropIndex % 20; // Calculer la colonne
 
-            // Envoyer les données au backend pour validation
+            // Envoyer les informations au backend pour validation
             socket.emit('player_action', {
-                game_id: gameId,
                 action_type: 'place_piece',
-                piece: pieceDeplace.id,
+                piece: pieceDeplace.id, // Nom ou ID de la pièce
                 row: row,
                 column: column,
-                player: playerId
+                player: 1 // Utilisez une fonction dynamique pour le numéro du joueur si nécessaire
             });
 
             console.log("Tentative de placement : ", {
-                game_id: gameId,
                 action_type: 'place_piece',
                 piece: pieceDeplace.id,
                 row: row,
                 column: column,
-                player: playerId
+                player: 1
             });
         }
     });
 });
 
-// Écouter le résultat du placement
+// Écouter la réponse du backend sur la tentative de placement
 socket.on('placement_result', (data) => {
     if (data.success) {
-        // Placement validé
         console.log("Placement validé :", data);
-        const pieceDeplace = document.querySelector('.dragging');
+
         const targetCell = document.querySelector(`.case_tableau[data-index="${data.index}"]`);
         if (pieceDeplace && targetCell) {
+            // Ajouter la pièce visuellement à la case
             targetCell.appendChild(pieceDeplace);
-            pieceDeplace.classList.remove('dragging');
+            pieceDeplace.classList.remove('dragging'); // Retirer la classe dragging
+            pieceDeplace.style.position = 'relative'; // Si nécessaire pour l'alignement
+            pieceDeplace = null; // Réinitialiser après le placement
         }
     } else {
-        // Placement refusé
         alert(`Placement refusé : ${data.message}`);
+        console.error(data.message);
     }
-    pieceDeplace = null;
 });
 
 
-//TOURNER 
 
 const boutonTourner_t21 = document.getElementById("t21")
 const boutonTourner_t20 = document.getElementById("t20")

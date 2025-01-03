@@ -2,7 +2,7 @@ from flask import Flask, render_template, request, jsonify
 from flask_socketio import SocketIO, emit
 import sqlite3
 import json
-from fonctions_bases import place_piece 
+from fonctions_bases import * 
 from datetime import datetime 
 from piece import *
 
@@ -11,25 +11,23 @@ socketio = SocketIO(app)
 
 GrapheDesRotations = TournerUnBlocV2(listV2)
 
-# Connexion à la base de données (éviter `check_same_thread=False` en production)
-
-
+board = [[0 for i in range(20)] for i in range(20)]
 def get_db():
     conn = sqlite3.connect("game.db")
     conn.row_factory = sqlite3.Row
     return conn
+
+def trouver_index_joueur(joueurs, numero):
+    for i, joueur in enumerate(joueurs):
+        if joueur.numero == numero:
+            return i
+    return None  # Retourne None si aucun joueur avec ce numéro
 
 # Classe Joueur et Board
 class Joueur:
     def __init__(self, nom, num):
         self.nom = nom
         self.numero = num
-        
-def trouver_index_joueur(joueurs, numero):
-    for i, joueur in enumerate(joueurs):
-        if joueur.numero == numero:
-            return i
-    return None  # Retourne None si aucun joueur avec ce numéro
 
 class Board:
     def __init__(self, board_data, joueurs):
@@ -74,6 +72,8 @@ def index():
 
 @app.route('/gametest')
 def gametest():
+    global board
+    board = [[0 for i in range(20)] for i in range(20)]
     return render_template("page_jeu.html")
 
 # Route pour se connecter
@@ -108,28 +108,6 @@ def inscription():
 
 
 # Route pour gérer une partie
-connected_players = []
-
-@socketio.on('join_game')
-def handle_join_game():
-    global connected_players
-
-    if len(connected_players) >= 4:
-        # Refuser si le nombre max de joueurs est atteint
-        emit('assign_player_id', {'playerId': None, 'message': 'Partie complète'})
-        return
-
-    # Assigner un nouvel ID (1 à 4) basé sur l'ordre de connexion
-    new_player_id = len(connected_players) +1
-    connected_players.append(new_player_id)
-
-    # Informer le joueur de son ID
-    emit('assign_player_id', {'playerId': new_player_id, 'message': 'Bienvenue dans la partie'})
-    
-
-    # Diffuser la liste des joueurs à tous les clients
-    socketio.emit('update_players', {'players': connected_players}, broadcast=True)
-
 @app.route('/game/<int:game_id>')
 
 def manage_game(game_id):
@@ -236,100 +214,81 @@ def start_game(data):
 
 def player_action(data):
     """Gère les actions des joueurs."""
-    game_id = data['game_id']
     action_type = data['action_type']
-    board = app.config.get(f'game_{game_id}')
+
     player = data['player']
-    if not board:
-        emit('error', {"message": "Partie introuvable"})
-        return
 
-    joueur_nom = board.joueur_actuel_nom()
-
-    if action_type == 'pass':
-        board.joueurs_passes.add(joueur_nom)
-        emit('player_passed', {"joueur": joueur_nom}, broadcast=True)
-    elif action_type == 'place_piece':
-        piece_name = data['piece']
+    if action_type == 'place_piece':
+        buff = data['piece']
+        piece_name = buff.split("-")[1]
+        print(piece_name)
         row = data['row']
         column = data['column']
-        piece = piece_dico.get(piece_name)
+        piece = GrapheDesRotations[piece_name]
+
         try:
             # Tente de placer la pièce
-            updated_board = place_piece(board.board, piece, row, column, player)
-            board.board = updated_board  # Mettre à jour le plateau dans l'état
+            new = place_piece(board, piece, column, row, player)
+            print(new)
             socketio.emit('placement_result', {
                 'success': True,
                 'index': row * 20 + column,
-                'board': board.board  # Optionnel : Diffuser l'état du plateau
-            }, broadcast=True)
+                'board': new  # Optionnel : Diffuser l'état du plateau
+            })
         except ValueError as e:
             # En cas de placement invalide, envoyer un message d'erreur
-            emit('placement_result', {'success': False, 'message': str(e)}, to=request.sid)
+            socketio.emit('placement_result', {'success': False, 'message': str(e)}, to=request.sid)
             return
 
     # Vérifier si tous les joueurs ont passé leur tour
-    if board.tous_passent():
-        socketio.emit('game_over', {"message": "Tous les joueurs ont passé leur tour. Fin de la partie."}, broadcast=True)
-
-    # Passer au joueur suivant
-    board.joueur_suivant()
-    socketio.emit('update_turn', {"joueur_actuel": board.joueur_actuel_numero()}, broadcast=True)
-
+    
 
 @socketio.on('abandon_game')
-
 def abandon(data):
-    # Récupérer les informations de la requête
+    #print("Event received") #c'est un test
+    #print(f"Data received: {data}") #idem
     game_id = data['game_id']
+    pass
+    # print(f"Game {game_id} abandoned.")
     player_number = data['player_number']
     player_pseudo = data['player_pseudo']
-
-    # Charger le plateau et la liste des joueurs depuis la configuration
-    board = app.config.get(f'game_{game_id}')
-    players = app.config.get(f'joueurs_{game_id}')
-
-    if not board or not players:
-        emit('error', {"message": "Partie introuvable ou joueurs introuvables"}, to=request.sid)
-        return
-
-    # Supprimer le joueur des données locales
-    if player_pseudo in players:
-        players.remove(player_pseudo)
-
-    # Supprimer le joueur de la base de données
+    players = app.config.get[f'joueurs_{game_id}']
+    players.remove(f'{player_pseudo}')
     conn = sqlite3.connect('game.db')
     cursor = conn.cursor()
     update_request = """
         DELETE FROM Numéro_joueur
-        WHERE Pseudo = ? AND id_partie = ?;
-    """
-    cursor.execute(update_request, (player_pseudo, game_id))
-    conn.commit()
-    conn.close()
+            WHERE Pseudo = ? AND id_partie = ?;
+                            """
+    cursor.execute(update_request, (player_pseudo,game_id)) # enlève la table avec le joueur et l'id de la partie pour montrer qu'il a give up
 
-    # Vérifier si un seul joueur reste
-    if len(board.joueurs) == 1:
-        board.terminer_partie()
-        socketio.emit('game_over', {"message": f"{board.joueurs[0].nom} a gagné, tous les autres joueurs ont abandonné."}, broadcast=True)
+    # informer 
+    socketio.emit('abandon_game', {
+        'game_id': game_id,
+        'player_number': player_number
+    }, broadcast=True)
+
+    
+
+@socketio.on('join_game')
+def handle_join_game():
+    global connected_players
+
+    if len(connected_players) >= 4:
+        # Refuser si le nombre max de joueurs est atteint
+        emit('assign_player_id', {'playerId': None, 'message': 'Partie complète'})
         return
 
-    # Retirer le joueur de la partie
-    board.retirer_joueur(player_number)
+    # Assigner un nouvel ID (1 à 4) basé sur l'ordre de connexion
+    new_player_id = len(connected_players) +1
+    connected_players.append(new_player_id)
 
-    # Informer les autres joueurs de l'abandon
-    socketio.emit('player_abandoned', {
-        "game_id": game_id,
-        "player_number": player_number,
-        "player_pseudo": player_pseudo
-    }, broadcast=True)
+    # Informer le joueur de son ID
+    emit('assign_player_id', {'playerId': new_player_id, 'message': 'Bienvenue dans la partie'})
 
-    # Émettre une mise à jour générale sur l'état du jeu
-    socketio.emit('update_players', {
-        "game_id": game_id,
-        "remaining_players": [joueur.nom for joueur in board.joueurs],
-        "current_turn": board.joueur_actuel_numero()
-    }, broadcast=True)
+
+    # Diffuser la liste des joueurs à tous les clients
+    socketio.emit('update_players', {'players': connected_players}, broadcast=True)
 
 
 
