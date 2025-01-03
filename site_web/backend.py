@@ -2,8 +2,9 @@ from flask import Flask, render_template, request, jsonify
 from flask_socketio import SocketIO, emit
 import sqlite3
 import json
-from fonctions_bases import place_piece 
+from fonctions_bases import *
 from datetime import datetime 
+from boucle_de_jeu import *
 
 app = Flask(__name__)
 socketio = SocketIO(app)
@@ -21,26 +22,37 @@ class Joueur:
     def __init__(self, nom, num):
         self.nom = nom
         self.numero = num
+        
+def trouver_index_joueur(joueurs, numero):
+    for i, joueur in enumerate(joueurs):
+        if joueur.numero == numero:
+            return i
+    return None  # Retourne None si aucun joueur avec ce numéro
 
 class Board:
     def __init__(self, board_data, joueurs):
         self.board = board_data  
-        self.joueurs = joueurs  
-        self.joueur_actuel = 0  
-        self.joueurs_passes = set()  # Ensemble des joueurs ayant passé leur tour : set est une structure de donnée , non ordonnée et sans répétition : {1;2;3}
+        self.joueurs = joueurs  # Liste de joueurs (Joueur(nom, num))
+        self.joueur_actuel = 0  # Index du joueur actif (lié au numéro)
+        self.joueurs_passes = set()  # Ensemble des joueurs ayant passé leur tour
         self.partie_terminee = False
 
     def joueur_suivant(self):
+        """Passer au joueur suivant."""
         self.joueur_actuel = (self.joueur_actuel + 1) % len(self.joueurs)
 
-    def tous_passent(self):
-        return len(self.joueurs_passes) == len(self.joueurs)
+    def joueur_actuel_numero(self):
+        """Retourne le numéro du joueur actif."""
+        return self.joueurs[self.joueur_actuel].numero
 
-    def joueur_actuel_nom(self):
-        return self.joueurs[self.joueur_actuel].nom
+    def retirer_joueur_par_numero(self, numero):
+        """Supprime un joueur par son numéro et ajuste l'index du joueur actif."""
+        joueur_index = trouver_index_joueur(self.joueurs, numero)
+        if joueur_index is not None:
+            self.joueurs.pop(joueur_index)
+            if joueur_index <= self.joueur_actuel:
+                self.joueur_actuel = self.joueur_actuel % len(self.joueurs)
 
-    def terminer_partie(self):
-        self.partie_terminee = True
 
 #route principale
 @app.route('/')
@@ -84,6 +96,28 @@ def inscription():
 
 
 # Route pour gérer une partie
+connected_players = []
+
+@socketio.on('join_game')
+def handle_join_game():
+    global connected_players
+
+    if len(connected_players) >= 4:
+        # Refuser si le nombre max de joueurs est atteint
+        emit('assign_player_id', {'playerId': None, 'message': 'Partie complète'})
+        return
+
+    # Assigner un nouvel ID (1 à 4) basé sur l'ordre de connexion
+    new_player_id = len(connected_players) +1
+    connected_players.append(new_player_id)
+
+    # Informer le joueur de son ID
+    emit('assign_player_id', {'playerId': new_player_id, 'message': 'Bienvenue dans la partie'})
+    
+
+    # Diffuser la liste des joueurs à tous les clients
+    socketio.emit('update_players', {'players': connected_players}, broadcast=True)
+
 @app.route('/game/<int:game_id>')
 
 def manage_game(game_id):
@@ -228,7 +262,6 @@ def abandon(data):
     #print("Event received") #c'est un test
     #print(f"Data received: {data}") #idem
     game_id = data['game_id']
-    pass
     # print(f"Game {game_id} abandoned.")
     player_number = data['player_number']
     player_pseudo = data['player_pseudo']
@@ -242,8 +275,15 @@ def abandon(data):
             WHERE Pseudo = ? AND id_partie = ?;
                             """
     cursor.execute(update_request, (player_pseudo,game_id)) # enlève la table avec le joueur et l'id de la partie pour montrer qu'il a give up
-
+    # Si plus qu'un joueur, terminer la partie
+    if len(board.joueurs) == 1:
+        board.terminer_partie()
+        emit('game_over', {"message": f"{board.joueurs[0].nom} a gagné, tous les autres joueurs ont abandonné."}, broadcast=True)
+        return
     # informer 
+        # Retirer le joueur de la partie
+    board.retirer_joueur(player_pseudo)
+    emit('player_abandoned', {"joueur": player_pseudo}, broadcast=True)
     socketio.emit('abandon_game', {
         'game_id': game_id,
         'player_number': player_number
