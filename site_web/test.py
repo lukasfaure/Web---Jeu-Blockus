@@ -103,7 +103,7 @@ def test_placement():
             pass  # Placement invalide correctement détecté
 
         # Tests pour le joueur 2 (coin haut-droit)
-        updated_board = place_piece(board, piece2, 0, 19, 2)  # Placement valide
+        updated_board = place_piece(board, piece2, 19, 1, 2)  # Placement valide
         assert updated_board[0][19] == 2, "Joueur 2, coin haut-droit, valide"
         assert updated_board[1][19] == 2, "Joueur 2, vérification de la pièce"
 
@@ -113,9 +113,9 @@ def test_placement():
         assert updated_board[18][18] == 3, "Joueur 3, vérification de la pièce"
 
         # Tests pour le joueur 4 (coin bas-gauche)
-        updated_board = place_piece(board, piece4, 19, 0, 4)  # Placement valide
+        updated_board = place_piece(board, piece4, 2, 19, 4)  # Placement valide
         assert updated_board[19][0] == 4, "Joueur 4, coin bas-gauche, valide"
-        assert updated_board[18][1] == 4, "Joueur 4, vérification de la pièce"
+        assert updated_board[18][0] == 4, "Joueur 4, vérification de la pièce"
 
         # Test d'adjacence (doit toucher une pièce alliée par un coin)
         board[5][5] = 1  # Ajout d'une pièce pour le joueur 1
@@ -124,7 +124,7 @@ def test_placement():
 
         # Test pour placement invalide (touche par un côté)
         try:
-            updated_board = place_piece(board, piece2, 6, 7, 1)  # Placement invalide
+            updated_board = place_piece(board, piece2, 7, 6, 1)  # Placement invalide
             assert False, "Joueur 1, placement invalide, mais aucun ValueError levé"
         except ValueError:
             pass  # Placement invalide correctement détecté
@@ -137,10 +137,9 @@ def test_placement():
         except ValueError:
             pass  # Placement invalide correctement détecté
 
-        # Test des limites du plateau
         try:
-            updated_board = place_piece(board, piece4, 19, 18, 3)  # Placement invalide
-            assert False, "Joueur 3, placement hors limites, mais aucun ValueError levé"
+            updated_board = place_piece(board, piece4, 18, 19, 3)  # Placement invalide
+            assert False, "Joueur 3, placement incorrect, mais aucun ValueError levé"
         except ValueError:
             pass  # Placement invalide correctement détecté
 

@@ -1,4 +1,4 @@
-
+import copy
 
 piece = [[1,0,0],[1,0,0],[1,0,0]]
 
@@ -88,7 +88,7 @@ def nexttocorner(board, piece, row, column, player):
     """
     Vérifie qu'un coin de la pièce touche un autre bloc allié par un coin.
     """
-    # Obtenez les dimensions de la pièce
+    # Obtenir les dimensions de la pièce
     height = len(piece)
     width = len(piece[0])
 
@@ -103,9 +103,9 @@ def nexttocorner(board, piece, row, column, player):
                 global_row = row - (height - 1 - x) + p
                 global_col = column - (width - 1 - y) + q
 
-                # Vérifiez si les coordonnées sont dans les limites du plateau
+                # Vérifie si les coordonnées sont dans les limites du plateau
                 if 0 <= global_row < len(board) and 0 <= global_col < len(board[0]):
-                    # Vérifiez si c'est un bloc allié
+                    # Vérifie si c'est un bloc allié
                     if board[global_row][global_col] == player:
                         return True  # Un coin touche un bloc allié
     return False  # Aucun coin ne touche un bloc allié
@@ -119,7 +119,7 @@ def IsValid(board,piece,row,column,player): # vérifie si un placement est valid
     
     #test si les dimensions globale de la pièce rentre dans le plateau
     
-        if (row + (height-1-a) > 19 or width + column>19) or row - a <0 :
+        if row - c < 0 or column-d < 0  :
             return False
         row_buff1, column_buff1 = row, column # copie de row et column 
     
@@ -157,7 +157,7 @@ def IsValid(board,piece,row,column,player): # vérifie si un placement est valid
     
     #test si les dimensions globale de la pièce rentre dans le plateau
     
-        if(row + (height-1-a) > 19 or width + column>19) or row - a <0 :
+        if(row -c < 0 or  column - d<0):
             return False
         row_buff1, column_buff1 = row, column # copie de row et column 
     
@@ -197,7 +197,7 @@ def IsValid(board,piece,row,column,player): # vérifie si un placement est valid
     
     #test si les dimensions globale de la pièce rentre dans le plateau
     
-        if (row + (height-c) > 19 or (-width + column)<0) or row - c <0 : 
+        if (row - c < 0 or ( column + (width-1 - d) )<0): 
             return False
         row_buff1, column_buff1 = row, column # copie de row et column 
     
@@ -235,7 +235,7 @@ def IsValid(board,piece,row,column,player): # vérifie si un placement est valid
     
     #test si les dimensions globale de la pièce rentre dans le plateau
     
-        if (row + (height-1-c) > 19 or (-width + column)<0) or row - c <0  : 
+        if (row -c < 0 or ((width-1-d) + column)>19) : 
             return False
         row_buff1, column_buff1 = row, column # copie de row et column 
     
@@ -243,71 +243,59 @@ def IsValid(board,piece,row,column,player): # vérifie si un placement est valid
     
         
         column_buff1, row_buff1 = column,row
-        for i in range(column_buff1):
-            if board[row][column_buff1] :
-                return False
-            column_buff1 -= 1
-            
-        column_buff1, row_buff1 = column,row-1
-                
-        for i in range(0,c,-1):
-            column_buff1 = column
-            for j in range(column):
-                if board[row_buff1][column_buff1] :
-                    return False
-                column_buff1 -= 1
-            row_buff1 -= 1
-                    
-        column_buff1, row_buff1 = column,row+1
-        for i in range(c+1,height):
-            column_buff1 = column
-            for j in range(column):
-                if board[row_buff1][column_buff1] :
-                    return False
-                column_buff1 -= 1
-            row_buff1 += 1
+        # Parcourir les lignes de la pièce, en commençant par la ligne du plateau correspondante
+    for i in range(height):
+        board_row = row - (height - 1 - i)  # Ligne sur le plateau
+        # Parcourir les colonnes de la pièce à gauche de `column` (jusqu'à d)
+        for j in range(d + 1):
+            board_col = column - d + j  # Colonne sur le plateau
+            # Vérifier si la cellule est pleine et déjà occupée sur le plateau
+            if piece[i][j] == 1 and board[board_row][board_col] != 0:
+                return False  # La cellule est occupée
+
+        # Parcourir les colonnes de la pièce à droite de `column` (jusqu'à width - 1 - d)
+        for j in range(d, width):
+            board_col = column + (j - d)  # Colonne sur le plateau
+
+            # Vérifier si la cellule est pleine et déjà occupée sur le plateau
+            if piece[i][j] == 1 and board[board_row][board_col] != 0:
+                return False  # La cellule est occupée
             
             
             
     # test si le block sera adjacent à un block allié
-    row_buff2, column_buff2 = row, column
+    row_buff2, column_buff2 = row, column + width-1-d
     
 
     # Regarde si un bloc allié est au-dessus / en dessous
     for i in range(width):  
-        if row != 0:  # Vérifie si ce n'est pas la première ligne
-            if ((player == 1 and (column - b, row - c) == (0, 0)) or 
-                (player == 2 and (row - c, column + (width - 1 - b)) == (0, 19)) or 
-                (player == 3 and (row + (height - 1 - c), column + (width - 1 - b)) == (19, 19)) or 
-                (player == 4 and (row + (height - 1 - c), column - b) == (19, 0))):  
+        if row != 19:  # Vérifie si ce n'est pas la première ligne
+            if is_in_starting_corner(piece,row,column,player):  
             # Vérifie les coins spécifiques
                 break
-            if board[row - 1][column_buff2] == player and piece[0][i] == 1:
+            if board[row + 1][column_buff2] == player and piece[c][i] == 1:
                 return False
-        if row != 19:  # Vérifie si ce n'est pas la dernière ligne
-            if ((player == 1 and (column - b, row - c) == (0, 0)) or 
-            (player == 2 and (row - c, column + (width - 1 - b)) == (0, 19)) or 
-            (player == 3 and (row + (height - 1 - c), column + (width - 1 - b)) == (19, 19)) or 
-            (player == 4 and (row + (height - 1 - c), column - b) == (19, 0))):  
+        if row != 0:  # Vérifie si ce n'est pas la dernière ligne
+            if is_in_starting_corner(piece,row,column,player):  
                 break
-            if board[row + height][column_buff2] == player and piece[height - 1][i] == 1:
+            if board[row - c][column_buff2] == player and piece[0][i] == 1:
                 return False
-        if player in [1, 4]:  # Joue dans les coins haut-gauche et bas-gauche
-            column_buff2 += 1  # Déplace à droite
-        if player in [2, 3]:  # Joue dans les coins haut-droite et bas-droite
-            column_buff2 -= 1  # Déplace à gauche
+        column_buff2 -=1  # Déplace à gauche
     
         # regarde si un bloc allié est sur le côté 
     row_buff2, column_buff2 = row, column
     
-    for i in range(height):  
+    for i in range(height):
+        if is_in_starting_corner(piece,row,column,player):  
+            # Vérifie les coins spécifiques
+                break  
         if column != 0 :
-            if board[row_buff2][column-1] == player and piece[i][0]==1 :
+            if board[row_buff2][column-d-1] == player and piece[i][0]==1 :
                 return False
         if column != 19 :
-            if board[row_buff2][column + width] == player and piece[i][width-1]==1:
+            if board[row_buff2][column + width-1-d] == player and piece[i][width-1]==1:
                 return False
-        row_buff2 += 1
+        row_buff2 -= 1
     
     # vérif si soit le block est placé dans le coin du joueur soit qu'il y ai un block allié dans un de ses coins
     
@@ -361,16 +349,17 @@ def most_right_up(piece):
         if piece[row][column] == 1:
             return (row, column)
 
-def place_piece(board, piece, x, y, player):
-    new_board = board.copy()
+def place_piece(board, piece, column, row, player):
+    new_board = copy.deepcopy(board)
     height = len(piece)
     width = len(piece[0])
-
+    x = column
+    y = row
     # Trouver la cellule pleine la plus en bas à droite
     (c, d) = most_right_bottom(piece)
 
     # Vérifier si le placement est valide
-    if IsValid(board, piece, x, y, player):
+    if IsValid(board, piece, y, x, player):
         # Parcourir la matrice de la pièce
         for i in range(height):
             for j in range(width):
