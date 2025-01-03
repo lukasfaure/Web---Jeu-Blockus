@@ -10,7 +10,7 @@ app = Flask(__name__)
 socketio = SocketIO(app)
 
 GrapheDesRotations = TournerUnBlocV2(listV2)
-
+print(GrapheDesRotations['1121a1'])
 def get_db():
     conn = sqlite3.connect("game.db")
     conn.row_factory = sqlite3.Row
@@ -227,6 +227,7 @@ def player_action(data):  # il faut rajouter action pass et si tous les joueurs 
 
         try:
             # Tente de placer la pièce
+            print(row,column)
             new = place_piece(board, piece, column, row, player)
             print(new)
             socketio.emit('placement_result', {

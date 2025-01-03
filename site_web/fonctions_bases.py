@@ -62,9 +62,11 @@ def is_in_starting_corner(piece, row, column, player):
         actual_row = row 
         actual_col = column - d + f
     else:
+        print("ici2")
         return False  # Joueur invalide
 
     # Vérifier si la cellule se trouve dans le coin de départ
+    print("ici:",(actual_row, actual_col) == (target_row, target_col))
     return (actual_row, actual_col) == (target_row, target_col)
 """
 def nexttocorner(board,piece,row,column,player): # verif qu'un coin de pièce touche bien un autre block allié 
@@ -108,7 +110,34 @@ def nexttocorner(board, piece, row, column, player):
                     # Vérifie si c'est un bloc allié
                     if board[global_row][global_col] == player:
                         return True  # Un coin touche un bloc allié
+    print("ici1")
     return False  # Aucun coin ne touche un bloc allié
+
+def has_common_face(board, piece, row, column, player):
+    """
+    Vérifie si la pièce posée a une face commune avec une autre pièce du même joueur.
+    """
+    height = len(piece)
+    width = len(piece[0])
+
+    for i in range(height):
+        for j in range(width):
+            if piece[i][j] == 1:  # Cellule pleine de la pièce
+                global_row = row - (height - 1 - i)  # Conversion en coordonnées du plateau
+                global_col = column - (width - 1 - j)
+
+                # Vérifie les cellules adjacentes (haut, bas, gauche, droite)
+                for dr, dc in [(0, 1), (1, 0), (0, -1), (-1, 0)]:
+                    adj_row = global_row + dr
+                    adj_col = global_col + dc
+
+                    # Vérifie si la cellule adjacente est dans les limites du plateau
+                    if 0 <= adj_row < len(board) and 0 <= adj_col < len(board[0]):
+                        if board[adj_row][adj_col] == player:
+                            # Log pour le débogage
+                            print(f"Face commune détectée : ({adj_row}, {adj_col}) avec joueur {player}")
+                            return True
+    return False
 
 def IsValid(board,piece,row,column,player): # vérifie si un placement est valide
     (a,b) = most_left(piece)
@@ -120,6 +149,7 @@ def IsValid(board,piece,row,column,player): # vérifie si un placement est valid
     #test si les dimensions globale de la pièce rentre dans le plateau
     
         if row - c < 0 or column-d < 0  :
+            print("ici3")
             return False
         row_buff1, column_buff1 = row, column # copie de row et column 
     
@@ -129,6 +159,7 @@ def IsValid(board,piece,row,column,player): # vérifie si un placement est valid
         column_buff1, row_buff1 = column,row
         for i in range(width):
             if board[row][column_buff1] :
+                print("ici4",piece)
                 return False
             column_buff1 += 1
             
@@ -138,6 +169,7 @@ def IsValid(board,piece,row,column,player): # vérifie si un placement est valid
             column_buff1 = column
             for j in range(width):
                 if board[row_buff1][column_buff1] :
+                    print("ici5")
                     return False
                 column_buff1 += 1
             row_buff1 -= 1
@@ -147,6 +179,7 @@ def IsValid(board,piece,row,column,player): # vérifie si un placement est valid
             column_buff1 = column
             for j in range(width):
                 if board[row_buff1][column_buff1] :
+                    print("ici6")
                     return False
                 column_buff1 += 1
             row_buff1 += 1
@@ -158,6 +191,7 @@ def IsValid(board,piece,row,column,player): # vérifie si un placement est valid
     #test si les dimensions globale de la pièce rentre dans le plateau
     
         if(row -c < 0 or  column - d<0):
+            print("ici7")
             return False
         row_buff1, column_buff1 = row, column # copie de row et column 
     
@@ -267,35 +301,9 @@ def IsValid(board,piece,row,column,player): # vérifie si un placement est valid
     row_buff2, column_buff2 = row, column + width-1-d
     
 
-    # Regarde si un bloc allié est au-dessus / en dessous
-    for i in range(width):  
-        if row != 19:  # Vérifie si ce n'est pas la première ligne
-            if is_in_starting_corner(piece,row,column,player):  
-            # Vérifie les coins spécifiques
-                break
-            if board[row + 1][column_buff2] == player and piece[c][i] == 1:
-                return False
-        if row != 0:  # Vérifie si ce n'est pas la dernière ligne
-            if is_in_starting_corner(piece,row,column,player):  
-                break
-            if board[row - c][column_buff2] == player and piece[0][i] == 1:
-                return False
-        column_buff2 -=1  # Déplace à gauche
-    
-        # regarde si un bloc allié est sur le côté 
-    row_buff2, column_buff2 = row, column
-    
-    for i in range(height):
-        if is_in_starting_corner(piece,row,column,player):  
-            # Vérifie les coins spécifiques
-                break  
-        if column != 0 :
-            if board[row_buff2][column-d-1] == player and piece[i][0]==1 :
-                return False
-        if column != 19 :
-            if board[row_buff2][column + width-1-d] == player and piece[i][width-1]==1:
-                return False
-        row_buff2 -= 1
+    if has_common_face(board, piece, row, column, player):
+        print("Face commune détectée")
+        return False
     
     # vérif si soit le block est placé dans le coin du joueur soit qu'il y ai un block allié dans un de ses coins
     
@@ -303,6 +311,7 @@ def IsValid(board,piece,row,column,player): # vérifie si un placement est valid
     (c, d) = most_right_bottom(piece)  # Coordonnées de la case en bas à droite de la pièce
     (a,b)= most_left(piece)
     if not (nexttocorner(board, piece, row, column, player) or is_in_starting_corner(piece,row,column,player)):
+        print("Aucun contact avec un coin")
         return False
 
 
