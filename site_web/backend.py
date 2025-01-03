@@ -4,23 +4,13 @@ import sqlite3
 import json
 from fonctions_bases import place_piece 
 from datetime import datetime 
-<<<<<<< HEAD
-=======
 from piece import *
->>>>>>> a0a51bf (ajout fichier piece)
 
 app = Flask(__name__)
 socketio = SocketIO(app)
 
-<<<<<<< HEAD
-# Connexion à la base de données (éviter `check_same_thread=False` en production)
-
-connected_players = []
-games={}
-=======
 GrapheDesRotations = TournerUnBlocV2(listV2)
 
->>>>>>> a0a51bf (ajout fichier piece)
 def get_db():
     conn = sqlite3.connect("game.db")
     conn.row_factory = sqlite3.Row
@@ -35,22 +25,37 @@ class Joueur:
 class Board:
     def __init__(self, board_data, joueurs):
         self.board = board_data  
-        self.joueurs = joueurs  
-        self.joueur_actuel = 0  
-        self.joueurs_passes = set()  # Ensemble des joueurs ayant passé leur tour : set est une structure de donnée , non ordonnée et sans répétition : {1;2;3}
+        self.joueurs = joueurs  # Liste de joueurs (Joueur(nom, num))
+        self.joueur_actuel = 0  # Index du joueur actif (lié au numéro)
+        self.joueurs_passes = set()  # Ensemble des joueurs ayant passé leur tour
         self.partie_terminee = False
 
     def joueur_suivant(self):
+        """Passer au joueur suivant."""
         self.joueur_actuel = (self.joueur_actuel + 1) % len(self.joueurs)
 
-    def tous_passent(self):
-        return len(self.joueurs_passes) == len(self.joueurs)
+    def joueur_actuel_numero(self):
+        """Retourne le numéro du joueur actif."""
+        return self.joueurs[self.joueur_actuel].numero
 
-    def joueur_actuel_nom(self):
-        return self.joueurs[self.joueur_actuel].nom
+    def retirer_joueur(self, numero):
+        """Supprime un joueur par son numéro et ajuste l'index du joueur actif."""
+        joueur_index = trouver_index_joueur(self.joueurs, numero)
+        if joueur_index is not None:
+            # Vérifier si c'est le tour du joueur qui abandonne
+            joueur_abandonne = (joueur_index == self.joueur_actuel)
 
-    def terminer_partie(self):
-        self.partie_terminee = True
+            # Supprimer le joueur
+            self.joueurs.pop(joueur_index)
+
+            # Réajuster l'index du joueur actif
+            if joueur_abandonne:
+                # Si c'était son tour, passer au joueur suivant
+                self.joueur_actuel = self.joueur_actuel % len(self.joueurs)
+            elif joueur_index < self.joueur_actuel:
+                # Si un joueur précédent est supprimé, ajuster l'index
+                self.joueur_actuel -= 1
+
 
 #route principale
 @app.route('/')
@@ -279,7 +284,7 @@ def handle_join_game():
 
 
     # Diffuser la liste des joueurs à tous les clients
-    socketio.emit('update_players', {'players': connected_players}, broadcast=True
+    socketio.emit('update_players', {'players': connected_players}, broadcast=True)
 
 
 
