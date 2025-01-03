@@ -371,3 +371,8 @@ def place_piece(board, piece, column, row, player):
     # Lever une exception si le placement est invalide
     raise ValueError("Placement non valide")
     
+def get_matrice(nom, liste_tuples):
+    for item in liste_tuples:
+        if item[0] == nom:
+            return item[1]
+    return None

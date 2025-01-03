@@ -2,7 +2,7 @@ from flask import Flask, render_template, request, jsonify
 from flask_socketio import SocketIO, emit
 import sqlite3
 import json
-from fonctions_bases import place_piece 
+from fonctions_bases import * 
 from datetime import datetime 
 from piece import *
 
@@ -213,8 +213,8 @@ def player_action(data):
     """Gère les actions des joueurs."""
     game_id = data['game_id']
     action_type = data['action_type']
-    board = data['board']
-
+    board = app.config.get(f'game_{game_id}')
+    player = data['player']
     if not board:
         emit('error', {"message": "Partie introuvable"})
         return
@@ -225,23 +225,32 @@ def player_action(data):
         board.joueurs_passes.add(joueur_nom)
         emit('player_passed', {"joueur": joueur_nom}, broadcast=True)
     elif action_type == 'place_piece':
-        piece = data['piece']
-        x = data['x']
-        y = data['y']
+        piece_name = data['piece']
+        row = data['row']
+        column = data['column']
+        piece = get_matrice(piece_name,TournerUnBlocV2)
         try:
-            place_piece(board.board, piece, x, y, joueur_nom)
-            board.joueurs_passes.clear()  # Réinitialiser les passes si une pièce est placée
-            emit('update_board', {"board": board.board}, broadcast=True)
-        except ValueError:
-            emit('error', {"message": "Placement non valide"})
+            # Tente de placer la pièce
+            updated_board = place_piece(board.board, piece, row, column, player)
+            board.board = updated_board  # Mettre à jour le plateau dans l'état
+            socketio.emit('placement_result', {
+                'success': True,
+                'index': row * 20 + column,
+                'board': board.board  # Optionnel : Diffuser l'état du plateau
+            }, broadcast=True)
+        except ValueError as e:
+            # En cas de placement invalide, envoyer un message d'erreur
+            emit('placement_result', {'success': False, 'message': str(e)}, to=request.sid)
             return
 
     # Vérifier si tous les joueurs ont passé leur tour
     if board.tous_passent():
-        emit('game_over', {"message": "Tous les joueurs ont passé leur tour. Fin de la partie."}, broadcast=True)
+        socketio.emit('game_over', {"message": "Tous les joueurs ont passé leur tour. Fin de la partie."}, broadcast=True)
 
     # Passer au joueur suivant
     board.joueur_suivant()
+    socketio.emit('update_turn', {"joueur_actuel": board.joueur_actuel_numero()}, broadcast=True)
+
 
 
 @socketio.on('abandon_game')
@@ -253,7 +262,6 @@ def abandon(data):
     # print(f"Game {game_id} abandoned.")
     player_number = data['player_number']
     player_pseudo = data['player_pseudo']
-    board = games.get(game_id)
     players = app.config.get[f'joueurs_{game_id}']
     players.remove(f'{player_pseudo}')
     conn = sqlite3.connect('game.db')
