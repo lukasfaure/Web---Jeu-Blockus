@@ -2,12 +2,14 @@ from flask import Flask, render_template, request, jsonify
 from flask_socketio import SocketIO, emit
 import sqlite3
 import json
-from fonctions_bases import *
+from fonctions_bases import place_piece 
 from datetime import datetime 
-from boucle_de_jeu import *
+from piece import *
 
 app = Flask(__name__)
 socketio = SocketIO(app)
+
+GrapheDesRotations = TournerUnBlocV2(listV2)
 
 # Connexion à la base de données (éviter `check_same_thread=False` en production)
 

@@ -151,39 +151,7 @@ for (let i = 0; i < tailleLigne * tailleLigne; i++) {
     plateau.appendChild(cases);
 }
 
-function envoyerAction(actionType, piece, x, y) {
-    if (joueurActuel !== playerId) {
-        alert("Ce n'est pas votre tour !");
-        return;
-    }
 
-    socket.emit('player_action', {
-        game_id: gameId,
-        action_type: actionType,
-        piece: piece,
-        x: x,
-        y: y,
-        player_number: playerId, // Envoi du numéro du joueur
-    });
-}
-// Écouter l'abandon d'un joueur
-socket.on('player_abandoned', (data) => {
-    console.log(`Le joueur ${data.player_pseudo} (n°${data.player_number}) a abandonné.`);
-    alert(`Le joueur ${data.player_pseudo} a quitté la partie.`);
-});
-
-// Écouter les mises à jour des joueurs restants
-socket.on('update_players', (data) => {
-    console.log(`Joueurs restants :`, data.remaining_players);
-    console.log(`C'est au tour du joueur n°${data.current_turn}`);
-    // Mettre à jour l'affichage de la liste des joueurs et du tour actuel
-});
-
-socket.on('update_turn', (data) => {
-    const joueurActuel = data.joueur_actuel;
-    console.log(`C'est au tour du joueur ${joueurActuel}`);
-    document.getElementById('tour-actuel').textContent = `Tour du joueur : ${joueurActuel}`;
-});
 
 //DRAG AND DROP xD
 const socket = io();
@@ -218,12 +186,6 @@ casesTableau.forEach(casesT => {
             const dropIndex = parseInt(casesT.dataset.index);
             const row = Math.floor(dropIndex / 20);
             const column = dropIndex % 20;
-
-            // Vérifier si c'est le tour du joueur
-            if (joueurActuel !== playerId) {
-                alert("Ce n'est pas votre tour !");
-                return;
-            }
 
             // Envoyer les données au backend pour validation
             socket.emit('player_action', {
