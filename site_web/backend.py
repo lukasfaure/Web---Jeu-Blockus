@@ -4,7 +4,7 @@ import sqlite3
 import json
 from fonctions_bases import *
 from datetime import datetime 
-from boucle_de_jeu import *
+
 
 app = Flask(__name__)
 socketio = SocketIO(app)
