@@ -229,7 +229,9 @@ socket.on('placement_result', (data) => {
 });
 
 
+//TOURNER
 
+//pièce 11
 const boutonTourner_t21 = document.getElementById("t21")
 const boutonTourner_t20 = document.getElementById("t20")
 const piece11a2 = document.getElementById("piece-11a2")

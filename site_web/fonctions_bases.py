@@ -350,7 +350,6 @@ def most_right_up(piece):
             return (row, column)
 
 def place_piece(board, piece, column, row, player):
-    new_board = copy.deepcopy(board)
     height = len(piece)
     width = len(piece[0])
     x = column
@@ -359,14 +358,15 @@ def place_piece(board, piece, column, row, player):
     (c, d) = most_right_bottom(piece)
 
     # Vérifier si le placement est valide
+    print(IsValid(board, piece, y, x, player))
     if IsValid(board, piece, y, x, player):
         # Parcourir la matrice de la pièce
         for i in range(height):
             for j in range(width):
                 if piece[i][j] == 1:  # Si la cellule de la pièce est occupée
                     # Calculer la position réelle sur le plateau
-                    new_board[y - (c - i)][x - (d - j)] = player
-        return new_board
+                    board[y - (c - i)][x - (d - j)] = player
+        return board
 
     # Lever une exception si le placement est invalide
     raise ValueError("Placement non valide")

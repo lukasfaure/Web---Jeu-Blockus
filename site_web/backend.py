@@ -67,10 +67,12 @@ class Board:
 @app.route('/')
 def index():
     return render_template("Page_d_accueil.html")
-    #return render_template('Page_d_accueil.html')  # Rendu du fichier HTML
+
 
 @app.route('/gametest')
 def gametest():
+    global board
+    board = [[0 for i in range(20)] for i in range(20)]
     return render_template("page_jeu.html")
 
 # Route pour se connecter
@@ -209,8 +211,36 @@ def start_game(data):
 # Événement Socket.IO pour gérer les actions des joueurs
 @socketio.on('player_action')
 
-def player_action(data):
+def player_action(data):  # il faut rajouter action pass et si tous les joueurs passent et le passage au tour suivant qui sont au dessus mais faut le faire en java et attendre d'avoir bien set up la création de partie 
     """Gère les actions des joueurs."""
+    action_type = data['action_type']
+
+    player = data['player']
+
+    if action_type == 'place_piece':
+        buff = data['piece']
+        piece_name = buff.split("-")[1]
+        print(piece_name)
+        row = data['row']
+        column = data['column']
+        piece = GrapheDesRotations[piece_name]
+
+        try:
+            # Tente de placer la pièce
+            new = place_piece(board, piece, column, row, player)
+            print(new)
+            socketio.emit('placement_result', {
+                'success': True,
+                'index': row * 20 + column,
+                'board': new  
+            })
+        except ValueError as e:
+            # En cas de placement invalide message d'erreur
+            socketio.emit('placement_result', {'success': False, 'message': str(e)}, to=request.sid)
+            return
+
+"""
+def player_action(data): # il faut rajouter action pass et si tous les joueurs passent et le passage au tour suivant
     game_id = data['game_id']
     action_type = data['action_type']
     board = app.config.get(f'game_{game_id}')
@@ -250,8 +280,7 @@ def player_action(data):
     # Passer au joueur suivant
     board.joueur_suivant()
     socketio.emit('update_turn', {"joueur_actuel": board.joueur_actuel_numero()}, broadcast=True)
-
-
+"""
 
 @socketio.on('abandon_game')
 def abandon(data):
