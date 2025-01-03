@@ -4,14 +4,23 @@ import sqlite3
 import json
 from fonctions_bases import place_piece 
 from datetime import datetime 
+<<<<<<< HEAD
+=======
+from piece import *
+>>>>>>> a0a51bf (ajout fichier piece)
 
 app = Flask(__name__)
 socketio = SocketIO(app)
 
+<<<<<<< HEAD
 # Connexion à la base de données (éviter `check_same_thread=False` en production)
 
 connected_players = []
 games={}
+=======
+GrapheDesRotations = TournerUnBlocV2(listV2)
+
+>>>>>>> a0a51bf (ajout fichier piece)
 def get_db():
     conn = sqlite3.connect("game.db")
     conn.row_factory = sqlite3.Row
