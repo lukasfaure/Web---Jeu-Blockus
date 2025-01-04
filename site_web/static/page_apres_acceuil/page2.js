@@ -30,13 +30,39 @@ function submitGameId() {
 const socket = io(); 
 function createGame(mode) {
     // Émettre l'événement pour créer une partie
-    socket.emit('create_game');
-    socket.on('game_created', (data) => {
+    const chemin = window.location.pathname;
+    const pseudo = chemin.substring(2);
+    socket.emit('join_game', { mode: mode, pseudo: pseudo });
+    socket.on('game_joined', (data) => {
         if (data.success) {
             // Rediriger vers la page de la partie
-            window.location.href = `/game/${data.game_id}`;
+            if (mode == 'duo') {
+            window.location.href = `/game/duo/${data.game_id}`;
+            }
         } else {
             alert("Erreur lors de la création de la partie.");
         }
     });
 }
+
+function joinGame(mode) {
+    // Émettre l'événement pour créer une partie
+    var game_id = gameId.value;
+    const chemin = window.location.pathname;
+    const pseudo = chemin.substring(2);
+    socket.emit('create_game', { mode: mode, pseudo: pseudo });
+    socket.on('game_created', (data) => {
+        if (data.success) {
+            // Rediriger vers la page de la partie
+            if (mode == 'duo') {
+            window.location.href = `/game/duo/${data.game_id}`;
+            }
+            if (mode =='solo') {
+            window.location.href = `/game/solo/${data.game_id}/lancée`;
+            }
+        } else {
+            alert("Veuillez entrer un ID de partie.");
+        }
+    });
+}
+
