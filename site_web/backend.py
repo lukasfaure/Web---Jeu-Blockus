@@ -1,4 +1,4 @@
-from flask import Flask, render_template, request, jsonify
+from flask import Flask, render_template, request, jsonify, redirect, url_for   
 from flask_socketio import SocketIO, emit
 import sqlite3
 import json
@@ -69,7 +69,7 @@ def index():
     return render_template("Page_d_accueil.html")
 
 
-@app.route('/game/01')
+@app.route('/gametest')
 def gametest():
     global board
     board = [[0 for i in range(20)] for i in range(20)]
@@ -89,7 +89,12 @@ def connexion():
     if mdp is None or mdp[0] != Password:
         return "Pseudo ou mot de passe faux1"
     else :
-        return render_template('page_apres_accueil.html')
+        return redirect(url_for('connexion_pseudo', pseudo=Pseudo))
+    
+@app.route('/co<pseudo>')
+def connexion_pseudo(pseudo):
+    # Permet de met /co"pseudo"
+    return render_template('page_apres_accueil.html', pseudo=pseudo)
         
 # Route pour s'inscrire  
 @app.route('/ins', methods=['POST'])        
@@ -126,7 +131,7 @@ def manage_game(game_id):
 
     # Charger les joueurs
     cursor.execute("""
-        SELECT Joueur.Pseudo, 
+        SELECT Joueur.Pseudo 
         FROM Numéro_joueur
         JOIN Joueur ON Numéro_joueur.Pseudo = Joueur.Pseudo
         WHERE Numéro_joueur.id_partie = ?
@@ -157,7 +162,7 @@ def add_new_game():
     cursor.execute("SELECT COUNT(*) FROM Partie")
     idp = cursor.fetchone()[0] + 1 #id de la partie qui correspond au numéro de la partie dans la db ce qui permet d'éviter d'avoir 2 id identiques
     # Convertir le plateau de jeu en chaîne JSON
-    board = [[0 for i in range(20)] for i in range(20)]
+    board = str([[0 for i in range(20)] for i in range(20)])
 
     # Requête SQL pour insérer une nouvelle partie
     requete_ajout_partie = """INSERT INTO Partie
