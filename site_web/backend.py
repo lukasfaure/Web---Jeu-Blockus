@@ -156,7 +156,9 @@ def manage_game(game_id):
 
 @socketio.on('create_game')
 # Connexion à la base de données et insertion d'une nouvelle partie
-def add_new_game():
+def add_new_game(data):
+    mode = data['mode']
+    pseudo = data['pseudo']
     conn = sqlite3.connect('game.db')
     cursor = conn.cursor()
     cursor.execute("SELECT COUNT(*) FROM Partie")
@@ -180,15 +182,30 @@ def add_new_game():
     # Exécution de la requête d'insertion
     date = str(datetime.now())
     cursor.execute(requete_ajout_partie, (idp,date,board ))
+    cursor.execute("INSERT INTO Numéro_joueur (Pseudo,id_partie,numéro_joueur) VALUES (?,?,1)", (pseudo,idp,))
+    """if mode == 'solo':
+        cursor.execute("INSERT INTO Numéro_joueur (Pseudo,id_partie,numéro_joueur) VALUES (?,?,2)", (IA1,idp,))
+        cursor.execute("INSERT INTO Numéro_joueur (Pseudo,id_partie,numéro_joueur) VALUES (?,?,3)", (IA2,idp,))
+        cursor.execute("INSERT INTO Numéro_joueur (Pseudo,id_partie,numéro_joueur) VALUES (?,?,4)", (IA3,idp,))
 
-    # Validation des changements
-    conn.commit()
-    print("Nouvelle partie ajoutée avec succès. ID: {idp}")
+        # Validation des changements
+        conn.commit()
+        print("Nouvelle partie ajoutée avec succès. ID: {idp}")
 
-    # Émettre une réponse vers le client pour rediriger
-    emit('game_created', {'success': True, 'game_id': idp}, broadcast=False)
-    # Fermeture de la connexion
-    conn.close()
+        # Émettre une réponse vers le client pour rediriger
+        emit('game_created', {'success': True, 'game_id': idp}, broadcast=False)
+        # Fermeture de la connexion
+        conn.close()"""
+    
+    if mode == 'duo':
+        # Validation des changements
+        conn.commit()
+        print("Nouvelle partie ajoutée avec succès. ID: {idp}")
+
+        # Émettre une réponse vers le client pour rediriger
+        emit('game_created', {'success': True, 'game_id': idp}, broadcast=False)
+        # Fermeture de la connexion
+        conn.close()
 
 # Événement Socket.IO pour démarrer une partie
 @socketio.on('start_game')
@@ -323,26 +340,38 @@ def abandon(data):
     }, broadcast=True)
 
     
-
 @socketio.on('join_game')
-def handle_join_game():
-    global connected_players
+def join_game(data):
+    game_id = data['game_id']
+    pseudo = data['pseudo']
+    conn = sqlite3.connect('game.db')
+    cursor = conn.cursor()
 
-    if len(connected_players) >= 4:
-        # Refuser si le nombre max de joueurs est atteint
-        emit('assign_player_id', {'playerId': None, 'message': 'Partie complète'})
+    # Vérifier si la partie existe
+    cursor.execute("SELECT * FROM Partie WHERE id_partie = ?", (game_id,))
+    partie = cursor.fetchone()
+    # Sinon on prévient l'utilisateur
+    if not partie:
+        emit('game_joined', {'success': False, 'message': 'La partie n\'existe pas'})
         return
 
-    # Assigner un nouvel ID (1 à 4) basé sur l'ordre de connexion
-    new_player_id = len(connected_players) +1
-    connected_players.append(new_player_id)
+    # Vérifier si la partie est déjà complète
+    cursor.execute("SELECT COUNT(*) FROM Numéro_joueur WHERE id_partie = ?", (game_id,))
+    nombre_de_joueurs = cursor.fetchone()[0]
+    # Sinon on prévient l'utilisateur
+    if nombre_de_joueurs >= 2:  # Si la partie est déjà pleine
+        emit('game_joined', {'success': False, 'message': 'La partie est déjà complète'})
+        return
 
-    # Informer le joueur de son ID
-    emit('assign_player_id', {'playerId': new_player_id, 'message': 'Bienvenue dans la partie'})
+    # Ajoute le joueur à la bd
+    cursor.execute("INSERT INTO Numéro_joueur (Pseudo, id_partie,numéro_joueur) VALUES (?, ?, ?)", 
+                   (pseudo,game_id,nombre_de_joueurs + 1))
 
+    conn.commit()
+    conn.close()
 
-    # Diffuser la liste des joueurs à tous les clients
-    socketio.emit('update_players', {'players': connected_players}, broadcast=True)
+    # Envoie le message de succès au java
+    emit('game_joined', {'success': True, 'game_id': game_id}, broadcast=False)
 
 
 @socketio.on('connect')
