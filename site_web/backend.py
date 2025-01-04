@@ -69,7 +69,7 @@ def index():
     return render_template("Page_d_accueil.html")
 
 
-@app.route('/gametest')
+@app.route('/game/01')
 def gametest():
     global board
     board = [[0 for i in range(20)] for i in range(20)]
@@ -151,8 +151,8 @@ def manage_game(game_id):
 
 @socketio.on('create_game')
 # Connexion à la base de données et insertion d'une nouvelle partie
-def add_new_game(data):
-    conn = sqlite3.connect('.\site_web\game.db')
+def add_new_game():
+    conn = sqlite3.connect('game.db')
     cursor = conn.cursor()
     cursor.execute("SELECT COUNT(*) FROM Partie")
     idp = cursor.fetchone()[0] + 1 #id de la partie qui correspond au numéro de la partie dans la db ce qui permet d'éviter d'avoir 2 id identiques
@@ -160,17 +160,17 @@ def add_new_game(data):
     board = [[0 for i in range(20)] for i in range(20)]
 
     # Requête SQL pour insérer une nouvelle partie
-    requete_ajout_partie = """INSERT INTO db/game.db
-                          (id_partie, date_creation, etat, dernier_joueur, numero_dernier_tour, Matrice) 
+    requete_ajout_partie = """INSERT INTO Partie
+                          (id_partie, date_creation, état, dernier_joueur, numéro_dernier_tour, Matrice) 
                            VALUES 
                           (?,?,'en_cours',1,0,?)"""
 
     # Ajouter les joueurs par défaut en fonction du mode
-    for i in range(1, {"solo": 2, "duo": 3, "trio": 4}[mode]):
+    """for i in range(1, {"solo": 2, "duo": 3, "trio": 4}[mode]):
         cursor.execute(
             "INSERT INTO Numéro_joueur (id_partie, Pseudo) VALUES (?, ?)",
             (idp, f"Joueur{i}")
-        )
+        )"""
     
     # Exécution de la requête d'insertion
     date = str(datetime.now())
@@ -338,48 +338,6 @@ def handle_join_game():
 
     # Diffuser la liste des joueurs à tous les clients
     socketio.emit('update_players', {'players': connected_players}, broadcast=True)
-
-@app.route('/create_game')
-def create_game():
-    mode = request.args.get('mode')  # Récupérer le mode depuis l'URL (solo, duo, trio)
-
-    # Nombre de joueurs en fonction du mode
-    if mode == 'solo':
-        players_count = 1
-    elif mode == 'duo':
-        players_count = 2
-    elif mode == 'trio':
-        players_count = 3
-    else:
-        return jsonify({'success': False, 'message': 'Mode invalide'})
-
-    # Créer une nouvelle partie avec le nombre de joueurs correspondant
-    conn = sqlite3.connect('game.db')
-    cursor = conn.cursor()
-    
-    # Générer un ID unique pour la partie
-    cursor.execute("SELECT COUNT(*) FROM Partie")
-    game_id = cursor.fetchone()[0] + 1
-
-    # Créer un plateau vide pour la partie
-    board = [[0 for i in range(20)] for i in range(20)]
-
-    # Insertion de la partie dans la base de données
-    cursor.execute("""
-        INSERT INTO Partie (id_partie, date_creation, état, dernier_joueur, numero_dernier_tour, Matrice)
-        VALUES (?, ?, 'en_cours', 1, 0, ?)
-    """, (game_id, str(datetime.now()), json.dumps(board)))
-    conn.commit()
-    
-    # Ajouter les joueurs à la partie
-    for i in range(players_count):
-        cursor.execute("INSERT INTO Numéro_joueur (id_partie, Pseudo) VALUES (?, ?)", (game_id, f"Joueur{i+1}"))
-    conn.commit()
-    
-    conn.close()
-
-    # Retourner l'ID de la partie et un message de succès
-    return jsonify({'success': True, 'game_id': game_id})
 
 
 @socketio.on('connect')

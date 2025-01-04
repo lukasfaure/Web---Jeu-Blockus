@@ -30,8 +30,7 @@ function submitGameId() {
 const socket = io(); 
 function createGame(mode) {
     // Émettre l'événement pour créer une partie
-    socket.emit('create_game', { mode: mode });
-    console.log('Bouton cliqué, mode:', mode);
+    socket.emit('create_game');
     socket.on('game_created', (data) => {
         if (data.success) {
             // Rediriger vers la page de la partie
