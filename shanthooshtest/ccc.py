@@ -39,3 +39,46 @@ def place_piece_optimal(board, piece, player):
 
 
 #backend :
+#backend : choix entre placement normal ou optimal
+import random 
+
+def tour_ia(board,niveau):
+    joueur_nom = board.joueur_actuel_nom()
+    proba = 0.0 
+    piece_choisi = None
+    placement_succes = False
+
+    if niveau == 'facile':
+        proba = 0.2
+    elif niveau == 'moyen':
+        proba = 0.5
+    elif niveau == 'difficile':
+        proba = 0.8
+
+    for piece_name, piece in GrapheDesRotations.items():
+        if random.random() < proba:
+            try:
+                new_board = place_piece_optimal(board.board, piece, joueur_nom)
+                board.board = new_board
+                placement_succes = True
+                piece_choisi = piece_name
+                break
+            except ValueError:
+                continue
+        else:
+            for rotation in range(4):  #on regarde pour toutes les rotations
+                for row in range(len(board.board)):
+                    for column in range(len(board.board[0])):
+                        try:
+                            new_board = place_piece(board.board, piece, column, row, joueur_nom)
+                            board.board = new_board
+                            placement_succes = True
+                            piece_choisi = piece_name
+                            break
+                        except ValueError:
+                            continue
+                    if placement_succes:
+                        break
+                if placement_succes:
+                    break
+                piece = TournerUnBlocV2(piece)
