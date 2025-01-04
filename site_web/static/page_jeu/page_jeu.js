@@ -240,6 +240,10 @@ socket.on('placement_result', (data) => {
           targetCell.appendChild(pieceDeplace);
           pieceDeplace.classList.remove('dragging'); // Retirer la classe dragging
           pieceDeplace.style.position = 'relative'; // Si nécessaire pour l'alignement
+          const vertClair=pieceDeplace.querySelector('#vertClair')  //On retire la case vert clair une fois la pièce posée
+          if (vertClair) {
+            vertClair.removeAttribute('id'); 
+          }
           pieceDeplace = null; // Réinitialiser après le placement
       }
   } else {

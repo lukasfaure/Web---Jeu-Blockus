@@ -350,6 +350,7 @@ def most_left_bottom(piece):
     for column in range(len(piece[row])):  # Parcours de gauche à droite
         if piece[row][column] == 1:
             return (row, column)
+
         
 def most_right_up(piece):
     # Récupère les coordonnées de la cellule pleine la plus à droite sur la première ligne
