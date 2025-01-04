@@ -355,6 +355,19 @@ def handle_disconnect():
 
 
 
+players_in_rooms = {}
+
+@socketio.on('joinRoom')
+def handle_join_room(game_id):
+    join_room(game_id)
+    if game_id not in players_in_rooms:
+        players_in_rooms[game_id] = []
+    players_in_rooms[game_id].append(pseudo)  # Ajouter le joueur à la liste
+    print(f'Joueur {pseudo} a rejoint la room {game_id}')
+
+
+
+
 # Démarrer le serveur
 if __name__ == '__main__':
     socketio.run(app, debug=True)
