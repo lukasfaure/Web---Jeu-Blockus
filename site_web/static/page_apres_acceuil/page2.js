@@ -27,3 +27,17 @@ function submitGameId() {
     }
 }
 
+const socket = io(); 
+function createGame(mode) {
+    // Émettre l'événement pour créer une partie
+    socket.emit('create_game', { mode: mode });
+    console.log('Bouton cliqué, mode:', mode);
+    socket.on('game_created', (data) => {
+        if (data.success) {
+            // Rediriger vers la page de la partie
+            window.location.href = `/game/${data.game_id}`;
+        } else {
+            alert("Erreur lors de la création de la partie.");
+        }
+    });
+}
