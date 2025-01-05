@@ -1,3 +1,4 @@
+import random 
 
 def calculer_placeVide(board):
     a = 0
@@ -10,42 +11,45 @@ def calculer_placeVide(board):
 def placement_optimal(board, piece, player):
     meilleur_score = 400
     meilleur_placement = None 
-    for rotation in range(4):
-        for row in range(len(board)):
-            for column in range(len(board[0])):
-                try:
-                    new_board = place_piece(board, piece, column, row, player)               
-                    score = calculer_placeVide(new_board) #on compte le nbr de place vide
-                    if score < meilleur_score: #le but est d'obtenir le moins de carreaux possible (carreau= case d'une piece)
-                        meilleur_score = score   
-                        meilleur_placement = (row, column, rotation)
-                except ValueError:    #on skip les placements invalides
-                    pass
-
-        piece = TournerUnBloc(piece)  #on tourne la pièce à chq itération
-
+    for row in range(len(board)):
+        for column in range(len(board[0])):
+            try:
+                new_board = place_piece(board, piece, column, row, player)               
+                score = calculer_placeVide(new_board) #on compte le nbr de place vide
+                if score < meilleur_score: #le but est d'obtenir le moins de carreaux possible (carreau= case d'une piece)
+                    meilleur_score = score   
+                    meilleur_placement = (row, column)
+            except ValueError:    #on skip les placements invalides
+                pass
     return meilleur_placement 
 
-def place_piece_optimal(board, piece, player):
-    meilleur_placement = placement_optimal(board, piece, player)
-    if meilleur_placement:
-        row, column, rotation = meilleur_placement
-        for _ in range(rotation):
-            piece = TournerUnBloc(piece)
-        return place_piece(board, piece, column, row, player)
+def choix_meilleure_piece(board, GrapheDesRotations, player):
+    meilleur_score = 400
+    meilleure_piece = None
+    meilleur_placement = None
+    for piece_name, piece in GrapheDesRotations.items():
+        placement = placement_optimal(board, piece, player)
+        if placement:
+            row, column, rotation = placement
+            copy_board = [row[:] for row in board]                                              # on copie le plateau
+            try:
+                new_board = place_piece(copy_board, piece, column, row, player)
+                score = calculer_placeVide(new_board) 
+                if score < meilleur_score:
+                    meilleur_score = score
+                    meilleure_piece = piece_name
+                    meilleur_placement = placement
+            except ValueError:
+                continue                                                                # on ignore les placements invalides
 
-    raise ValueError("Placement valide non trouvé")
+    if meilleure_piece is not None:
+        return meilleure_piece, meilleur_placement
+    raise ValueError("Aucune pièce valide ne peut être placée.")
 
-
-
-#backend :
-#backend : choix entre placement normal ou optimal
-import random 
-
-def tour_ia(board,niveau):
+def tour_ia(board, niveau):
     joueur_nom = board.joueur_actuel_nom()
-    proba = 0.0 
-    piece_choisi = None
+    proba = 0.0
+    piece_choisie = None
     placement_succes = False
 
     if niveau == 'facile':
@@ -55,25 +59,18 @@ def tour_ia(board,niveau):
     elif niveau == 'difficile':
         proba = 0.8
 
-    for piece_name, piece in GrapheDesRotations.items():
+    try:
         if random.random() < proba:
-            try:
-                new_board = place_piece_optimal(board.board, piece, joueur_nom)
-                board.board = new_board
-                placement_succes = True
-                piece_choisi = piece_name
-                break
-            except ValueError:
-                continue
+            piece_choisie, placement = choix_meilleure_piece(board.board, GrapheDesRotations, joueur_nom)
         else:
-            for rotation in range(4):  #on regarde pour toutes les rotations
+            for piece_name, piece in GrapheDesRotations.items():
                 for row in range(len(board.board)):
                     for column in range(len(board.board[0])):
                         try:
-                            new_board = place_piece(board.board, piece, column, row, joueur_nom)
-                            board.board = new_board
+                            board.board = place_piece(board.board, piece, column, row, joueur_nom)
                             placement_succes = True
-                            piece_choisi = piece_name
+                            piece_choisie = piece_name
+                            placement = row,column
                             break
                         except ValueError:
                             continue
@@ -81,4 +78,12 @@ def tour_ia(board,niveau):
                         break
                 if placement_succes:
                     break
-                piece = TournerUnBlocV2(piece)
+        if placement_succes:
+            return piece_choisie, placement
+        raise ValueError("Placement valide non trouvé.")
+    except ValueError:
+        print("Aucune pièce ne peut être placée")
+
+
+
+#il faut envoyer 2 info à html pour qu'il fasse le drag and drop automatiquement.
