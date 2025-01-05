@@ -930,3 +930,22 @@ boutonTourner_t133.addEventListener("click", function() {
                                 piece11111a4.style.display="grid";
                                   });
 
+
+
+
+socket.on('update_turn', (data) => {
+    console.log("C'est au tour du joueur :", data.joueur_actuel);
+});
+
+socket.on('player_passed', (data) => {
+    console.log("Le joueur a passé :", data.joueur);
+});
+
+socket.on('player_abandoned', (data) => {
+    console.log("Le joueur a abandonné :", data.joueur);
+});
+
+socket.on('game_over', (data) => {
+    console.log("Fin de la partie :", data.message);
+    alert(data.message); // Affiche un message de fin de partie
+});

@@ -41,6 +41,10 @@ class Board:
     def joueur_suivant(self):
         """Passer au joueur suivant."""
         self.joueur_actuel = (self.joueur_actuel + 1) % len(self.joueurs)
+        while True:
+            self.joueur_actuel = (self.joueur_actuel + 1) % len(self.joueurs)
+            if self.joueurs[self.joueur_actuel].numero not in self.joueurs_passes:
+                break
 
     def joueur_actuel_numero(self):
         """Retourne le numéro du joueur actif."""
@@ -63,6 +67,11 @@ class Board:
             elif joueur_index < self.joueur_actuel:
                 # Si un joueur précédent est supprimé, ajuster l'index
                 self.joueur_actuel -= 1
+    def tous_passent(self):
+        """Vérifie si tous les joueurs restants ont passé leur tour."""
+        return len(self.joueurs_passes) == len(self.joueurs)
+
+
 
 
 #route principale
@@ -294,32 +303,26 @@ def start_game(data):
 def player_action(data):  # il faut rajouter action pass et si tous les joueurs passent et le passage au tour suivant qui sont au dessus mais faut le faire en java et attendre d'avoir bien set up la création de partie 
     """Gère les actions des joueurs."""
     action_type = data['action_type']
-
+    game_id = data['game_id']
     player = data['player']
 
     if action_type == 'place_piece':
         buff = data['piece']
         piece_name = buff.split("-")[1]
-        print(piece_name)
         row = data['row']
         column = data['column']
         piece = GrapheDesRotations[piece_name]
 
         try:
             # Tente de placer la pièce
-            print(row,column)
             new = place_piece(board, piece, column, row, player)
-            print(new)
-            socketio.emit('placement_result', {
-                'success': True,
-                'index': row * 20 + column,
-                'board': new  
-            })
+            socketio.emit('placement_result', {'success': True,'index': row * 20 + column,'board': new  })
         except ValueError as e:
             # En cas de placement invalide message d'erreur
             socketio.emit('placement_result', {'success': False, 'message': str(e)}, to=request.sid)
             return
-
+    board.joueur_suivant()
+    socketio.emit('update_turn', {"joueur_actuel": board.joueur_actuel_numero()}, room=f'partie_{game_id}')
 """
 def player_action(data): # il faut rajouter action pass et si tous les joueurs passent et le passage au tour suivant
     game_id = data['game_id']
@@ -381,12 +384,28 @@ def abandon(data):
             WHERE Pseudo = ? AND id_partie = ?;
                             """
     cursor.execute(update_request, (player_pseudo,game_id)) # enlève la table avec le joueur et l'id de la partie pour montrer qu'il a give up
+    board.retirer_joueur(player_number)
+    emit('abandon_game', {"joueur": player_number}, broadcast=True)
+    if len(board.joueurs) == 0:
+        emit('game_over', {"message": "Tous les joueurs ont abandonné. Fin de la partie."}, broadcast=True)
+    else:
+        emit('update_turn', {"joueur_actuel": board.joueur_actuel_numero()}, broadcast=True)
+        
+        
+@socketio.on('pass_turn')
+def pass_turn(data):
+    """Gestion du passage de tour."""
+    game_id = data['game_id']
+    player = data['player']
+    board = data['board']
+    board.joueur_passe(player)
+    emit('player_passed', {"joueur": player}, broadcast=True)
 
-    # informer 
-    socketio.emit('abandon_game', {
-        'game_id': game_id,
-        'player_number': player_number
-    }, broadcast=True)
+    if board.tous_passent():
+        emit('game_over', {"message": "Tous les joueurs ont passé leur tour. Fin de la partie."}, broadcast=True)
+    else:
+        board.joueur_suivant()
+        emit('update_turn', {"joueur_actuel": board.joueur_actuel_numero()}, broadcast=True)
 
 
 @socketio.on('connect')
@@ -415,3 +434,4 @@ def handle_join_room(game_id):
 # Démarrer le serveur
 if __name__ == '__main__':
     socketio.run(app, debug=True)
+
