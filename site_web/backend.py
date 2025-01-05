@@ -305,7 +305,6 @@ def player_action(data):  # il faut rajouter action pass et si tous les joueurs 
     action_type = data['action_type']
     game_id = data['game_id']
     player = data['player']
-
     if action_type == 'place_piece':
         buff = data['piece']
         piece_name = buff.split("-")[1]
@@ -321,8 +320,11 @@ def player_action(data):  # il faut rajouter action pass et si tous les joueurs 
             # En cas de placement invalide message d'erreur
             socketio.emit('placement_result', {'success': False, 'message': str(e)}, to=request.sid)
             return
+
     board.joueur_suivant()
     socketio.emit('update_turn', {"joueur_actuel": board.joueur_actuel_numero()}, room=f'partie_{game_id}')
+
+
 """
 def player_action(data): # il faut rajouter action pass et si tous les joueurs passent et le passage au tour suivant
     game_id = data['game_id']

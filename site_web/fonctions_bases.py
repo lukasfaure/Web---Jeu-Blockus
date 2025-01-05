@@ -97,7 +97,6 @@ def nexttocorner(board, piece, row, column, player):
 
     # Récupérer les coins de la pièce
     corners = corner_piece(piece)  # Liste des coordonnées des coins de la pièce
-    print(corners)
     # Vérification
     for (x, y) in corners:
         for p in [-1, 1]:  # Vérification dans les directions adjacentes
@@ -115,6 +114,7 @@ def nexttocorner(board, piece, row, column, player):
     return False  # Aucun coin ne touche un bloc allié
 
 def has_common_face(board, piece, row, column, player):
+    print("hascommon",row,column)
     """
     Vérifie si la pièce posée a une face commune avec une autre pièce du même joueur.
     """
@@ -143,127 +143,33 @@ def has_common_face(board, piece, row, column, player):
 def IsValid(board,piece,row,column,player): # vérifie si un placement est valide
     (a,b) = most_left(piece)
     (c,d)= most_right_bottom(piece)
+    
     if player == 1 : 
         height = len(piece)
         width = len(piece[0])
     
     #test si les dimensions globale de la pièce rentre dans le plateau
-    
+
         if row - c < 0 or column-d < 0  :
             print("ici3")
             return False
-        row_buff1, column_buff1 = row, column # copie de row et column 
     
-    # test si l'endroit où l'on veut placer la pièce est bien vierge ou s'il y a déjà une autre pièce
-    
-        
-        column_buff1, row_buff1 = column,row
-        for i in range(width):
-            if board[row][column_buff1] :
-                print("ici4",piece)
-                return False
-            column_buff1 += 1
-            
-        column_buff1, row_buff1 = column,row-1
-                
-        for i in range(0,c,-1):
-            column_buff1 = column
-            for j in range(width):
-                if board[row_buff1][column_buff1] :
-                    print("ici5")
-                    return False
-                column_buff1 += 1
-            row_buff1 -= 1
-                    
-        column_buff1, row_buff1 = column,row+1
-        for i in range(c+1,height):
-            column_buff1 = column
-            for j in range(width):
-                if board[row_buff1][column_buff1] :
-                    print("ici6")
-                    return False
-                column_buff1 += 1
-            row_buff1 += 1
-            
     if player == 4 : 
         height = len(piece)
         width = len(piece[0])
     
     #test si les dimensions globale de la pièce rentre dans le plateau
-    
         if(row -c < 0 or  column - d<0):
             print("ici7")
             return False
-        row_buff1, column_buff1 = row, column # copie de row et column 
-    
-    # test si l'endroit où l'on veut placer la pièce est bien vierge ou s'il y a déjà une autre pièce
-    
-        
-        column_buff1, row_buff1 = column,row
-        for i in range(width):
-            if board[row][column_buff1] :
-                return False
-            column_buff1 += 1
-            
-        column_buff1, row_buff1 = column,row-1
-                
-        for i in range(0,c,-1):
-            column_buff1 = column
-            for j in range(width):
-                if board[row_buff1][column_buff1] :
-                    return False
-                column_buff1 += 1
-            row_buff1 -= 1
-                    
-        column_buff1, row_buff1 = column,row+1
-        for i in range(c+1,height):
-            column_buff1 = column
-            for j in range(width):
-                if board[row_buff1][column_buff1] :
-                    return False
-                column_buff1 += 1
-            row_buff1 += 1
-            
-            
-            
+   
     if player == 2 : 
         height = len(piece)
         width = len(piece[0])
-    
     #test si les dimensions globale de la pièce rentre dans le plateau
-    
         if (row - c < 0 or ( column + (width-1 - d) )<0): 
             return False
-        row_buff1, column_buff1 = row, column # copie de row et column 
-    
-    # test si l'endroit où l'on veut placer la pièce est bien vierge ou s'il y a déjà une autre pièce
         
-        column_buff1, row_buff1 = column,row
-        for i in range(width):
-            if board[row][column_buff1] :
-                return False
-            column_buff1 -= 1
-            
-        column_buff1, row_buff1 = column,row-1
-                
-        for i in range(0,c,-1):
-            column_buff1 = column
-            for j in range(width):
-                if board[row_buff1][column_buff1] :
-                    return False
-                column_buff1 -= 1
-            row_buff1 -= 1
-                    
-        column_buff1, row_buff1 = column,row+1
-        for i in range(c+1,height):
-            column_buff1 = column
-            for j in range(width):
-                if board[row_buff1][column_buff1] :
-                    return False
-                column_buff1 -= 1
-            row_buff1 += 1
-            
-            
     if player == 3 : 
         height = len(piece)
         width = len(piece[0])
@@ -272,12 +178,8 @@ def IsValid(board,piece,row,column,player): # vérifie si un placement est valid
     
         if (row -c < 0 or ((width-1-d) + column)>19) : 
             return False
-        row_buff1, column_buff1 = row, column # copie de row et column 
     
-    # test si l'endroit où l'on veut placer la pièce est bien vierge ou s'il y a déjà une autre pièce
-    
-        
-        column_buff1, row_buff1 = column,row
+    column_buff1, row_buff1 = column,row
         # Parcourir les lignes de la pièce, en commençant par la ligne du plateau correspondante
     for i in range(height):
         board_row = row - (height - 1 - i)  # Ligne sur le plateau
@@ -381,7 +283,7 @@ def place_piece(board, piece, column, row, player):
 
     # Lever une exception si le placement est invalide
     raise ValueError("Placement non valide")
-    
+     
 def get_matrice(nom, liste_tuples):
     for item in liste_tuples:
         if item[0] == nom:

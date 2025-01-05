@@ -215,7 +215,7 @@ casesTableau.forEach(casesT => {
               piece: pieceDeplace.id, // Nom ou ID de la pièce
               row: row,
               column: column,
-              player: 1 // Utilisez une fonction dynamique pour le numéro du joueur si nécessaire
+              player: 4 // Utilisez une fonction dynamique pour le numéro du joueur si nécessaire
           });
 
           console.log("Tentative de placement : ", {
@@ -223,7 +223,7 @@ casesTableau.forEach(casesT => {
               piece: pieceDeplace.id,
               row: row,
               column: column,
-              player: 1
+              player: 4
           });
       }
   });
