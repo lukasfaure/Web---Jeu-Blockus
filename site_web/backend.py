@@ -120,10 +120,6 @@ def inscription():
     conn.close()
     return render_template("Page_d_accueil.html")
 
-@app.route('/game/duo/<game_id>')
-def connexion_lobby_duo(game_id):
-    return render_template("lobby.html")
-
 
     
 # Route pour gérer une partie
@@ -166,6 +162,24 @@ def manage_game(game_id):
 
 
 
+@app.route('/game/duo/<game_id>/<pseudo>')
+def connexion_lobby(game_id, pseudo):
+    print(f"{game_id}")
+    print('connexion au lobby')
+    return render_template("lobby.html")
+
+@socketio.on('rejoindre_la_room')
+def rejoindre_la_room(data):
+    print('REJOINDRE LA ROOM')
+    game_id=data['game_id']
+    pseudo=data['pseudo']
+    nom_de_la_room=f"Lobby n°{game_id}"
+    join_room(nom_de_la_room)
+    user_rooms = rooms(request.sid)  # Liste des rooms associées à cet utilisateur
+    print(f"Rooms for user {request.sid}: {user_rooms}")
+    print(f"Vous avez rejoint la {nom_de_la_room}")
+    emit('player_joined', {'message': f"{pseudo} a rejoint la partie !"}, to=nom_de_la_room)
+
 @socketio.on('join_game')
 def join_game(data):
     game_id = data['game_id']
@@ -192,20 +206,15 @@ def join_game(data):
     if nombre_de_joueurs >= 2:  # Si la partie est déjà pleine
         emit('game_joined', {'success': False, 'message': 'La partie est déjà complète'})
         return
-    time.sleep(0.5)
     # Ajoute le joueur à la bd
     cursor.execute("INSERT INTO Numéro_joueur (Pseudo, id_partie,numéro_joueur) VALUES (?, ?, ?)", 
                    (pseudo,game_id,nombre_de_joueurs + 1))
 
     conn.commit()
     conn.close()
-    print('toujours la')
-    join_room(f"partie_{game_id}")  # Une salle où les joueurs sont insérés
+    print('juste avant le emit de join game')
     # Envoie le message de succès au java
-    emit('game_joined', {'success': True, 'game_id': game_id,  'message': f"Bienvenue dans la partie {game_id} !"}, to=request.sid)
-    emit('player_joined', {'message': 'Un joueur a join la partie'}, to=f"partie_{game_id}")
-    print(f"Événement player_joined émis pour la room partie_{game_id}")
-    print(f"Le joueur {pseudo} a rejoint la room partie_{game_id}")
+    emit('game_joined', {'success': True, 'game_id': game_id, 'pseudo':pseudo, 'messag': f"Bienvenue dans la partie {game_id} !"}, to=request.sid)
 
 
 
@@ -258,10 +267,9 @@ def add_new_game(data):
         # Validation des changements
         conn.commit()
         print("Nouvelle partie ajoutée avec succès. ID: {idp}")
-        join_room(f"partie_{idp}")
-        time.sleep(0.5)
+        #On rejoint la salle du lobby
         # Émettre une réponse vers le client pour rediriger
-        emit('game_created', {'success': True, 'game_id': idp}, broadcast=False)
+        emit('game_created', {'success': True, 'pseudo': pseudo, 'game_id': idp}, broadcast=False)
         # Fermeture de la connexion
         conn.close()
         print('fin de create game')
