@@ -93,24 +93,25 @@ def nexttocorner(board, piece, row, column, player):
     # Obtenir les dimensions de la pièce
     height = len(piece)
     width = len(piece[0])
+    (c, d) = most_right_bottom(piece)
 
     # Récupérer les coins de la pièce
     corners = corner_piece(piece)  # Liste des coordonnées des coins de la pièce
-
-    # Initialiser la vérification
+    print(corners)
+    # Vérification
     for (x, y) in corners:
         for p in [-1, 1]:  # Vérification dans les directions adjacentes
             for q in [-1, 1]:
-                # Calculer les coordonnées globales
-                global_row = row - (height - 1 - x) + p
-                global_col = column - (width - 1 - y) + q
-
+                # Calculer les coordonnées globales sur le plateau
+                global_row = row - c + x + p
+                global_col = column - (d - y) + q
+                print("(global_row,global_col)=",(global_row,global_col))
                 # Vérifie si les coordonnées sont dans les limites du plateau
                 if 0 <= global_row < len(board) and 0 <= global_col < len(board[0]):
                     # Vérifie si c'est un bloc allié
+                    print(board[global_row][global_col])
                     if board[global_row][global_col] == player:
                         return True  # Un coin touche un bloc allié
-    print("ici1")
     return False  # Aucun coin ne touche un bloc allié
 
 def has_common_face(board, piece, row, column, player):
@@ -119,12 +120,12 @@ def has_common_face(board, piece, row, column, player):
     """
     height = len(piece)
     width = len(piece[0])
-
+    (c,d) = most_right_bottom(piece) # c = row d= column
     for i in range(height):
         for j in range(width):
             if piece[i][j] == 1:  # Cellule pleine de la pièce
-                global_row = row - (height - 1 - i)  # Conversion en coordonnées du plateau
-                global_col = column - (width - 1 - j)
+                global_row = row - c + i  # Conversion en coordonnées du plateau
+                global_col = column - d + j
 
                 # Vérifie les cellules adjacentes (haut, bas, gauche, droite)
                 for dr, dc in [(0, 1), (1, 0), (0, -1), (-1, 0)]:
