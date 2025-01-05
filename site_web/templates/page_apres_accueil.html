@@ -29,7 +29,7 @@
     
         </table>
 
-        <button id="ouvre_popup" class="btn_rejoindre">Rejoindre une partie</button>
+        <button class="btn_rejoindre" onclick="ouvrirPopup()">Rejoindre une partie</button>
 
 
     </div>
@@ -38,7 +38,7 @@
         <div class="popup_contenu">
             <h5>ID de la partie :</h5>
             <input type="text" id="game_id" placeholder="ID de partie" required class="champ-a-remplir">
-            <button class="button_soumettre" onclick="submitGameId()">Soumettre</button>
+            <button class="button_soumettre" onclick="joinGame('duo')">Soumettre</button>
         </div>
     </div>
     
