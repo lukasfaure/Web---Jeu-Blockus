@@ -1,6 +1,7 @@
 
 const popup = document.getElementById("popup_id");
 const gameId = document.getElementById("game_id");
+const socket = io();
 
 // Ouvrir la fenêtre popup
 function ouvrirPopup() {
@@ -26,7 +27,7 @@ function submitGameId() {
     }
 }
 
-const socket = io(); 
+ 
 function createGame(mode) {
     // Émettre l'événement pour créer une partie
     const chemin = window.location.pathname;

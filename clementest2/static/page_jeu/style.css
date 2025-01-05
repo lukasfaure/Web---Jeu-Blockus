@@ -16,7 +16,7 @@ h1{
 }
 
 .Tour{
-    color:black;
+    color:white;
     font-size: 3vh;
     top:75%;
     left:37%;
@@ -157,6 +157,28 @@ h1{
 .n00:hover{
   background-color: rgb(0, 50, 0);
 }
+
+.bt112, .bt1321 {
+  color: #fff;
+  text-align: center;
+  background-color: green;
+  cursor: pointer;
+  position: fixed;
+  border: none;
+  padding: 10px 20px;
+  font-size: 18px;
+  border-radius: 5px;
+  text-transform: uppercase;
+  left:15%;
+  transition: background-color 0.3s ease;
+}
+
+.bt112:hover, .bt1321:hover{
+  background-color: rgb(0, 50, 0);
+}
+
+
+
 
 .n010, .n020, .n030, .n040, .n050, .n060, .n070{
   display: flex;
@@ -303,98 +325,391 @@ body {
   }
 
   .piece#piece-21a1 {
+    display: grid;
     grid-template-columns: repeat(3, 20px);
     grid-template-rows: repeat(3, 20px);
   }
 
-  .piece#piece-111 {
+  .piece#piece-21a2 {
+    display: none;
+    grid-template-columns: repeat(3, 20px);
+    grid-template-rows: repeat(3, 20px);
+  }
+
+  .piece#piece-21a3 {
+    display: none;
+    grid-template-columns: repeat(3, 20px);
+    grid-template-rows: repeat(3, 20px);
+  }
+
+  .piece#piece-21a4 {
+    display: none;
+    grid-template-columns: repeat(3, 20px);
+    grid-template-rows: repeat(3, 20px);
+  }
+
+  .piece#piece-111a1 {
+    display: grid;
     grid-template-columns: repeat(5, 20px);
     grid-template-rows: repeat(1, 20px);
   }
 
-  .piece#piece-22 {
+  .piece#piece-111a2 {
+    display: none;
+    grid-template-columns: repeat(1, 20px);
+    grid-template-rows: repeat(5, 20px);
+  }
+  .piece#piece-22a1 {
     grid-template-columns: repeat(3, 20px);
     grid-template-rows: repeat(3, 20px);
   }
 
-  .piece#piece-121 {
+  .piece#piece-121a1 {
+    display: grid;
     grid-template-columns: repeat(5, 20px);
     grid-template-rows: repeat(3, 20px);
   }
 
-  .piece#piece-1111 {
+  .piece#piece-121a2 {
+    display: none;
+    grid-template-columns: repeat(5, 20px);
+    grid-template-rows: repeat(5, 20px);
+  }
+
+  .piece#piece-121a3 {
+    display: none;
+    grid-template-columns: repeat(3, 20px);
+    grid-template-rows: repeat(3, 20px);
+  }
+
+  .piece#piece-121a4 {
+    display: none;
+    grid-template-columns: repeat(5, 20px);
+    grid-template-rows: repeat(3, 20px);
+  }
+
+  .piece#piece-1111a1 {
+    display:grid;
     grid-template-columns: repeat(7, 20px);
     grid-template-rows: repeat(1, 20px);
   }
 
-  .piece#piece-112 {
+  .piece#piece-1111a2 {
+    display: none;
+    grid-template-columns: repeat(1, 20px);
+    grid-template-rows: repeat(7, 20px);
+  }
+
+  .piece#piece-112a1 {
+    display:grid;
     grid-template-columns: repeat(5, 20px);
     grid-template-rows: repeat(3, 20px);
   }
 
-  .piece#piece-1201 {
-    grid-template-columns: repeat(5, 20px);
-    grid-template-rows: repeat(3, 20px);
-  }
-
-  .piece#piece-1112 {
-    grid-template-columns: repeat(7, 20px);
-    grid-template-rows: repeat(3, 20px);
-  }
-
-  .piece#piece-131 {
-    grid-template-columns: repeat(5, 20px);
-    grid-template-rows: repeat(5, 20px);
-  }
-
-  .piece#piece-311 {
-    grid-template-columns: repeat(5, 20px);
-    grid-template-rows: repeat(5, 20px);
-  }
-
-  .piece#piece-11201 {
-    grid-template-columns: repeat(7, 20px);
-    grid-template-rows: repeat(3, 20px);
-  }
-
-  .piece#piece-122 {
-    grid-template-columns: repeat(5, 20px);
-    grid-template-rows: repeat(3, 20px);
-  }
-
-  .piece#piece-212 {
-    grid-template-columns: repeat(5, 20px);
-    grid-template-rows: repeat(3, 20px);
-  }
-
-  .piece#piece-1121 {
-    grid-template-columns: repeat(7, 20px);
-    grid-template-rows: repeat(3, 20px);
-  }
-
-  .piece#piece-20102 {
-    grid-template-columns: repeat(5, 20px);
-    grid-template-rows: repeat(5, 20px);
-  }
-
-  .piece#piece-1202 {
-    grid-template-columns: repeat(5, 20px);
-    grid-template-rows: repeat(5, 20px);
-  }
-
-  .piece#piece-20201 {
+  .piece#piece-112a2 {
+    display: none;
     grid-template-columns: repeat(3, 20px);
     grid-template-rows: repeat(5, 20px);
   }
 
-  .piece#piece-O1301 {
+  .piece#piece-112a3 {
+    display: none;
+    grid-template-columns: repeat(5, 20px);
+    grid-template-rows: repeat(3, 20px);
+  }
+
+  .piece#piece-112a4 {
+    display: none;
     grid-template-columns: repeat(3, 20px);
     grid-template-rows: repeat(5, 20px);
   }
 
-  .piece#piece-11111 {
+  .piece#piece-1201a1 {
+    display: grid;
+    grid-template-columns: repeat(5, 20px);
+    grid-template-rows: repeat(3, 20px);
+  }
+
+  .piece#piece-1201a2 {
+    display: none;
+    grid-template-columns: repeat(3, 20px);
+    grid-template-rows: repeat(5, 20px);
+  }
+
+  .piece#piece-1112a1 {
+    display: grid;
+    grid-template-columns: repeat(7, 20px);
+    grid-template-rows: repeat(3, 20px);
+  }
+
+  .piece#piece-1112a2 {
+    display: none;
+    grid-template-columns: repeat(3, 20px);
+    grid-template-rows: repeat(7, 20px);
+  }
+
+  .piece#piece-1112a3 {
+    display: none;
+    grid-template-columns: repeat(7, 20px);
+    grid-template-rows: repeat(3, 20px);
+  }
+
+  .piece#piece-1112a4 {
+    display: none;
+    grid-template-columns: repeat(3, 20px);
+    grid-template-rows: repeat(7, 20px);
+  }
+
+  .piece#piece-131a1 {
+    display: grid;
+    grid-template-columns: repeat(5, 20px);
+    grid-template-rows: repeat(5, 20px);
+  }
+
+  .piece#piece-131a2 {
+    display: none;
+    grid-template-columns: repeat(5, 20px);
+    grid-template-rows: repeat(5, 20px);
+  }
+
+  .piece#piece-131a3 {
+    display: none;
+    grid-template-columns: repeat(5, 20px);
+    grid-template-rows: repeat(5, 20px);
+  }
+
+  .piece#piece-131a4 {
+    display: none;
+    grid-template-columns: repeat(5, 20px);
+    grid-template-rows: repeat(5, 20px);
+  }
+
+  .piece#piece-311a1 {
+    display: grid;
+    grid-template-columns: repeat(5, 20px);
+    grid-template-rows: repeat(5, 20px);
+  }
+
+  .piece#piece-311a2 {
+    display: none;
+    grid-template-columns: repeat(5, 20px);
+    grid-template-rows: repeat(5, 20px);
+  }
+
+  .piece#piece-311a3 {
+    display: none;
+    grid-template-columns: repeat(5, 20px);
+    grid-template-rows: repeat(5, 20px);
+  }
+
+  .piece#piece-311a4 {
+    display: none;
+    grid-template-columns: repeat(5, 20px);
+    grid-template-rows: repeat(5, 20px);
+  }
+
+  .piece#piece-11201a1 {
+    display: grid;
+    grid-template-columns: repeat(7, 20px);
+    grid-template-rows: repeat(3, 20px);
+  }
+
+  .piece#piece-11201a2 {
+    display: none;
+    grid-template-columns: repeat(3, 20px);
+    grid-template-rows: repeat(7, 20px);
+  }
+
+  .piece#piece-11201a3 {
+    display: none;
+    grid-template-columns: repeat(7, 20px);
+    grid-template-rows: repeat(3, 20px);
+  }
+
+  .piece#piece-11201a4 {
+    display: none;
+    grid-template-columns: repeat(3, 20px);
+    grid-template-rows: repeat(7, 20px);
+  }
+
+
+
+
+
+  .piece#piece-122a1 {
+    display: grid;
+    grid-template-columns: repeat(5, 20px);
+    grid-template-rows: repeat(3, 20px);
+  }
+
+  .piece#piece-122a2 {
+    display: none;
+    grid-template-columns: repeat(3, 20px);
+    grid-template-rows: repeat(5, 20px);
+  }
+
+  .piece#piece-122a3 {
+    display: none;
+    grid-template-columns: repeat(5, 20px);
+    grid-template-rows: repeat(3, 20px);
+  }
+
+  .piece#piece-122a4 {
+    display: none;
+    grid-template-columns: repeat(3, 20px);
+    grid-template-rows: repeat(5, 20px);
+  }
+
+
+
+  .piece#piece-212a1 {
+    display: grid;
+    grid-template-columns: repeat(5, 20px);
+    grid-template-rows: repeat(3, 20px);
+  }
+
+  .piece#piece-212a2 {
+    display: none;
+    grid-template-columns: repeat(3, 20px);
+    grid-template-rows: repeat(5, 20px);
+  }
+
+  .piece#piece-212a3 {
+    display: none;
+    grid-template-columns: repeat(5, 20px);
+    grid-template-rows: repeat(3, 20px);
+  }
+
+  .piece#piece-212a4 {
+    display: none;
+    grid-template-columns: repeat(3, 20px);
+    grid-template-rows: repeat(5, 20px);
+  }
+
+
+  .piece#piece-1121a1 {
+    display: grid;
+    grid-template-columns: repeat(7, 20px);
+    grid-template-rows: repeat(3, 20px);
+  }
+
+  .piece#piece-1121a2 {
+    display: none;
+    grid-template-columns: repeat(3, 20px);
+    grid-template-rows: repeat(7, 20px);
+  }
+
+  .piece#piece-1121a3 {
+    display: none;
+    grid-template-columns: repeat(7, 20px);
+    grid-template-rows: repeat(3, 20px);
+  }
+
+  .piece#piece-1121a4 {
+    display: none;
+    grid-template-columns: repeat(3, 20px);
+    grid-template-rows: repeat(7, 20px);
+  }
+
+
+  .piece#piece-20102a1 {
+    display: grid;
+    grid-template-columns: repeat(5, 20px);
+    grid-template-rows: repeat(5, 20px);
+  }
+
+  .piece#piece-20102a2 {
+    display: none;
+    grid-template-columns: repeat(5, 20px);
+    grid-template-rows: repeat(5, 20px);
+  }
+
+  .piece#piece-20102a3 {
+    display: none;
+    grid-template-columns: repeat(5, 20px);
+    grid-template-rows: repeat(5, 20px);
+  }
+
+  .piece#piece-20102a4 {
+    display: none;
+    grid-template-columns: repeat(5, 20px);
+    grid-template-rows: repeat(5, 20px);
+  }
+
+  .piece#piece-1202a1 {
+    display: grid ;
+    grid-template-columns: repeat(5, 20px);
+    grid-template-rows: repeat(5, 20px);
+  }
+
+  .piece#piece-1202a2 {
+    display: none ;
+    grid-template-columns: repeat(5, 20px);
+    grid-template-rows: repeat(5, 20px);
+  }
+
+  .piece#piece-1202a3 {
+    display: none ;
+    grid-template-columns: repeat(5, 20px);
+    grid-template-rows: repeat(5, 20px);
+  }
+
+  .piece#piece-1202a4 {
+    display: none ;
+    grid-template-columns: repeat(5, 20px);
+    grid-template-rows: repeat(5, 20px);
+  }
+
+
+  .piece#piece-20201a1 {
+    display: grid;
+    grid-template-columns: repeat(3, 20px);
+    grid-template-rows: repeat(5, 20px);
+  }
+
+  .piece#piece-20201a2 {
+    display: none;
+    grid-template-columns: repeat(3, 20px);
+    grid-template-rows: repeat(5, 20px);
+  }
+
+  .piece#piece-20201a3 {
+    display: none ;
+    grid-template-columns: repeat(5, 20px);
+    grid-template-rows: repeat(5, 20px);
+  }
+
+  .piece#piece-20201a4 {
+    display: none ;
+    grid-template-columns: repeat(3, 20px);
+    grid-template-rows: repeat(5, 20px);
+  }
+
+  .piece#piece-91301a1 {
+    grid-template-columns: repeat(3, 20px);
+    grid-template-rows: repeat(5, 20px);
+  }
+
+  .piece#piece-11111a1 {
+    display: grid;
     grid-template-columns: repeat(9, 20px);
     grid-template-rows: repeat(1, 20px);
+  }
+
+  .piece#piece-11111a2 {
+    display: none;
+    grid-template-columns: repeat(1, 20px);
+    grid-template-rows: repeat(9, 20px);
+  }
+  .piece#piece-11111a3 {
+    display: none;
+    grid-template-columns: repeat(9, 20px);
+    grid-template-rows: repeat(1, 20px);
+  }
+  .piece#piece-11111a4 {
+    display: none;
+    grid-template-columns: repeat(1, 20px);
+    grid-template-rows: repeat(9, 20px);
   }
 
   .case_piece {

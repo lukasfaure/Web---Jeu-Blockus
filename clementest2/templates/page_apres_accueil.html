@@ -20,15 +20,15 @@
     <div class="containeur">
         <table>
             <tr>
-                <td><button><img src="../static/images/image_solo.png"></button></td>
-                <td><button><img src="../static/images/image_duo.png"></button></td>
-                <td><button><img src="../static/images/image_trio.png"></button></td>
+                <td><button onclick="createGame('solo')"><img src="../static/images/image_solo.png"></button></td>
+                <td><button onclick="createGame('duo')"><img src="../static/images/image_duo.png"></button></td>
+                <td><button onclick="createGame('trio')"><img src="../static/images/image_trio.png"></button></td>
                 
             </tr>
     
         </table>
 
-        <button id="ouvre_popup" class="btn_rejoindre">Rejoindre une partie</button>
+        <button class="btn_rejoindre" onclick="ouvrirPopup()">Rejoindre une partie</button>
 
 
     </div>
@@ -37,13 +37,13 @@
         <div class="popup_contenu">
             <h5>ID de la partie :</h5>
             <input type="text" id="game_id" placeholder="ID de partie" required class="champ-a-remplir">
-            <button class="button_soumettre" onclick="submitGameId()">Soumettre</button>
+            <button class="button_soumettre" onclick="joinGame('duo')">Soumettre</button>
         </div>
     </div>
     
     
 
-
+<script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
 <script src="../static/page_apres_acceuil/page2.js"></script>
 </body>
 
