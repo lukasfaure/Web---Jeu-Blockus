@@ -6,6 +6,8 @@ from fonctions_bases import *
 from datetime import datetime 
 from piece import *
 import time
+import random
+from ia import *
 
 
 app = Flask(__name__)
@@ -81,8 +83,10 @@ class Board:
     def tous_passent(self):
         """Vérifie si tous les joueurs restants ont passé leur tour."""
         return len(self.joueurs_passes) == len(self.joueurs)
-
-
+    
+    def joueur_actuel_ia(self):
+        """vérifie si le joueur actuel est ia"""
+        return "IA" in self.joueurs[self.joueur_actuel].nom
 
 
 #route principale
@@ -356,6 +360,11 @@ def player_action(data): # il faut rajouter action pass et si tous les joueurs p
 
     joueur_nom = board.joueur_actuel_nom()
 
+    if board.joueur_actuel_est_ia():
+        joueur_ia = board.joueur_actuel_numero()
+        jouer_tour_ia(board, joueur_ia)
+        return
+
     if action_type == 'pass':
         board.joueurs_passes.add(joueur_nom)
         emit('player_passed', {"joueur": joueur_nom}, broadcast=True)
@@ -378,6 +387,7 @@ def player_action(data): # il faut rajouter action pass et si tous les joueurs p
             emit('placement_result', {'success': False, 'message': str(e)}, to=request.sid)
             return
 
+
     # Vérifier si tous les joueurs ont passé leur tour
     if board.tous_passent():
         socketio.emit('game_over', {"message": "Tous les joueurs ont passé leur tour. Fin de la partie."}, broadcast=True)
@@ -386,6 +396,29 @@ def player_action(data): # il faut rajouter action pass et si tous les joueurs p
     board.joueur_suivant()
     socketio.emit('update_turn', {"joueur_actuel": board.joueur_actuel_numero()}, broadcast=True)
 """
+
+
+@socketio.on('jouer_tour_ia')
+def jouer_tour_ia(board,joueur_ia):
+    niveau=['facile'] #pour l'instant
+    try: 
+        piece_choisie, placement = tour_ia(board,joueur_ia,niveau)
+        row, column = placement  
+        piece = GrapheDesRotations[piece_choisie]
+        board.board = place_piece(board.board, piece, row, column, joueur_ia)
+        
+        socketio.emit('ia_joue', {
+            "joueur": joueur_ia,
+            "piece_choisie": piece_choisie,
+            "row": row,
+            "column": column
+        })
+        
+    except ValueError as e:
+        socketio.emit('ia_echoue', {
+            "message": "L'IA n'a pas pu placer sa pièce."
+        })
+
 
 @socketio.on('abandon_game')
 def abandon(data):

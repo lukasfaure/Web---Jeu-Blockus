@@ -229,6 +229,7 @@ casesTableau.forEach(casesT => {
   });
 });
 
+
 // Écouter la réponse du backend sur la tentative de placement
 socket.on('placement_result', (data) => {
   if (data.success) {
@@ -252,6 +253,19 @@ socket.on('placement_result', (data) => {
   }
 });
 
+socket.on('ia_joue', (data) => {
+  const pieceChoisie = data.piece_choisie;
+  const row = data.row;
+  const column = data.column;
+  const dataIndex = (row * 20) + column;
+
+  const piece = document.getElementById(`piece-${pieceChoisie}`);
+  const targetCell = document.querySelector(`.case_tableau[data-index="${dataIndex}"]`); // cible
+
+  if (piece && targetCell) {
+      targetCell.appendChild(piece);
+  }
+});
 
 
 //TOURNER
