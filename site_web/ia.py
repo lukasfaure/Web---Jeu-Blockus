@@ -44,7 +44,7 @@ def choix_meilleure_piece(board, GrapheDesRotations, player):
             except ValueError:
                 continue                                                                # on ignore les placements invalides
 
-    if meilleure_piece is not None and meilleur_placement is not None:
+    if meilleure_piece is not None:
         return meilleure_piece, meilleur_placement
     raise ValueError("Aucune pièce valide ne peut être placée.")
 
@@ -84,3 +84,7 @@ def tour_ia(board, joueur_ia, niveau):
         raise ValueError("Placement valide non trouvé.")
     except ValueError:
         print("Aucune pièce ne peut être placée")
+
+
+
+#il faut envoyer 2 info à html pour qu'il fasse le drag and drop automatiquement.
