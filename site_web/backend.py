@@ -14,7 +14,7 @@ socketio = SocketIO(app)
 GrapheDesRotations = TournerUnBlocV2(listV2)
 print(GrapheDesRotations['1121a1'])
 def get_db():
-    conn = sqlite3.connect("game.db")
+    conn = sqlite3.connect("2game.db")
     conn.row_factory = sqlite3.Row
     return conn
 
@@ -89,7 +89,7 @@ def gametest():
 # Route pour se connecter
 @app.route('/co', methods=['POST'])
 def connexion():
-    conn = sqlite3.connect("game.db") #ouverture de la bd
+    conn = sqlite3.connect("2game.db") #ouverture de la bd
     cursor = conn.cursor() # nécessaire pour intéragir avec la bd
     donnees = request.form
     Pseudo = donnees.get('pseudo')
@@ -110,7 +110,7 @@ def connexion_pseudo(pseudo):
 # Route pour s'inscrire  
 @app.route('/ins', methods=['POST'])        
 def inscription():
-    conn = sqlite3.connect("game.db") #ouverture de la bd
+    conn = sqlite3.connect("2game.db") #ouverture de la bd
     cursor = conn.cursor() # nécessaire pour intéragir avec la bd
     donnees = request.form
     pseudo = donnees.get('pseudo')
@@ -184,7 +184,7 @@ def rejoindre_la_room(data):
 def join_game(data):
     game_id = data['game_id']
     pseudo = data['pseudo']
-    conn = sqlite3.connect('game.db')
+    conn = sqlite3.connect('2game.db')
     cursor = conn.cursor()
 
     # Vérifier si la partie existe
@@ -225,7 +225,7 @@ def join_game(data):
 def add_new_game(data):
     mode = data['mode']
     pseudo = data['pseudo']
-    conn = sqlite3.connect('game.db')
+    conn = sqlite3.connect('2game.db')
     cursor = conn.cursor()
     cursor.execute("SELECT COUNT(*) FROM Partie")
     idp = cursor.fetchone()[0] + 1 #id de la partie qui correspond au numéro de la partie dans la db ce qui permet d'éviter d'avoir 2 id identiques
@@ -387,7 +387,7 @@ def abandon(data):
     player_pseudo = data['player_pseudo']
     players = app.config.get[f'joueurs_{game_id}']
     players.remove(f'{player_pseudo}')
-    conn = sqlite3.connect('game.db')
+    conn = sqlite3.connect('2game.db')
     cursor = conn.cursor()
     update_request = """
         DELETE FROM Numéro_joueur
