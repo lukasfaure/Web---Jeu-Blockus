@@ -23,3 +23,9 @@ socket.on('player_joined', (data) => {
             const pseudo = mots_url[4]; 
             socket.emit('rejoindre_la_room' , {'game_id':game_id, 'pseudo':pseudo})
         });
+
+        socket.on('start_game', function(data) {
+            let game_id = data.game_id;
+            // Redirige vers la page de jeu
+            window.location.href = `/game/duo/${game_id}`;
+        });

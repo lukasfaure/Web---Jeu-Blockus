@@ -199,13 +199,31 @@ def connexion_lobby(game_id, pseudo):
     print('connexion au lobby')
     return render_template("lobby.html")
 
+players_in_lobby = {}
 @socketio.on('rejoindre_la_room')
 def rejoindre_la_room(data):
     print('REJOINDRE LA ROOM')
     game_id=data['game_id']
     pseudo=data['pseudo']
+    mode=data['mode']
+    mod=0
+    if mode == 'duo':
+        mod=2
+    if mode == 'trio':
+        mod=3
     nom_de_la_room=f"Lobby n°{game_id}"
     join_room(nom_de_la_room)
+
+    if game_id not in players_in_lobby:
+        players_in_lobby[game_id] = []
+    
+    players_in_lobby[game_id].append(pseudo)
+
+     # Si tout les joueurs sont dans le lobby, démarrer la partie
+    if len(players_in_lobby[game_id]) == mod:
+        print(f"Tout joueurs sont dans la room {nom_de_la_room}. Démarrage de la partie.")
+        emit('start_game', {'game_id': game_id}, to=nom_de_la_room)
+
     user_rooms = rooms(request.sid)  # Liste des rooms associées à cet utilisateur
     print(f"Rooms for user {request.sid}: {user_rooms}")
     print(f"Vous avez rejoint la {nom_de_la_room}")
@@ -300,6 +318,8 @@ def add_new_game(data):
 
     
     if mode == 'duo':
+        cursor.execute("INSERT INTO Numéro_joueur (Pseudo,id_partie,numéro_joueur) VALUES (?,?,2)", ('IA1',idp,))
+        cursor.execute("INSERT INTO Numéro_joueur (Pseudo,id_partie,numéro_joueur) VALUES (?,?,3)", ('IA2',idp,))
         # Validation des changements
         conn.commit()
         print("Nouvelle partie ajoutée avec succès. ID: {idp}")
@@ -308,6 +328,19 @@ def add_new_game(data):
         emit('game_created', {'success': True, 'pseudo': pseudo, 'game_id': idp}, broadcast=False)
         # Fermeture de la connexion
         conn.close()
+
+if mode == 'trio':
+        cursor.execute("INSERT INTO Numéro_joueur (Pseudo,id_partie,numéro_joueur) VALUES (?,?,2)", ('IA1',idp,))
+        
+        # Validation des changements
+        conn.commit()
+        print("Nouvelle partie ajoutée avec succès. ID: {idp}")
+        #On rejoint la salle du lobby
+        # Émettre une réponse vers le client pour rediriger
+        emit('game_created', {'success': True, 'pseudo': pseudo, 'game_id': idp}, broadcast=False)
+        # Fermeture de la connexion
+        conn.close()
+
         print('fin de create game')
 # Événement Socket.IO pour démarrer une partie
 @socketio.on('start_game')
