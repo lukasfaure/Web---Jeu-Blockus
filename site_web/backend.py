@@ -11,12 +11,23 @@ import time
 app = Flask(__name__)
 socketio = SocketIO(app)
 
+from flask import g
+
+def get_db():
+    if "db" not in g:
+        g.db = sqlite3.connect("2game.db")
+        g.db.row_factory = sqlite3.Row
+    return g.db
+
+@app.teardown_appcontext
+def close_db(exception):
+    db = g.pop("db", None)
+    if db is not None:
+        db.close()
+
 GrapheDesRotations = TournerUnBlocV2(listV2)
 print(GrapheDesRotations['1121a1'])
-def get_db():
-    conn = sqlite3.connect("2game.db")
-    conn.row_factory = sqlite3.Row
-    return conn
+
 
 def trouver_index_joueur(joueurs, numero):
     for i, joueur in enumerate(joueurs):
@@ -89,7 +100,7 @@ def gametest():
 # Route pour se connecter
 @app.route('/co', methods=['POST'])
 def connexion():
-    conn = sqlite3.connect("2game.db") #ouverture de la bd
+    conn = get_db() #ouverture de la bd
     cursor = conn.cursor() # nécessaire pour intéragir avec la bd
     donnees = request.form
     Pseudo = donnees.get('pseudo')
@@ -110,7 +121,7 @@ def connexion_pseudo(pseudo):
 # Route pour s'inscrire  
 @app.route('/ins', methods=['POST'])        
 def inscription():
-    conn = sqlite3.connect("2game.db") #ouverture de la bd
+    conn = get_db() #ouverture de la bd
     cursor = conn.cursor() # nécessaire pour intéragir avec la bd
     donnees = request.form
     pseudo = donnees.get('pseudo')
@@ -184,10 +195,9 @@ def rejoindre_la_room(data):
 def join_game(data):
     game_id = data['game_id']
     pseudo = data['pseudo']
-    conn = sqlite3.connect('2game.db')
+    conn = get_db()
     cursor = conn.cursor()
     mode = data['mode']
-
     # Vérifier si la partie existe
     cursor.execute("SELECT id_partie FROM Partie WHERE id_partie = ?", (game_id,))
     id_partie = cursor.fetchone()
@@ -204,7 +214,7 @@ def join_game(data):
     nombre_de_joueurs = nombre_de_joueurs[0]
     print(nombre_de_joueurs)
     # Sinon on prévient l'utilisateur
-    if nombre_de_joueurs >= mode:  # Si la partie est déjà pleine
+    if nombre_de_joueurs >= mode :  # Si la partie est déjà pleine
         emit('game_joined', {'success': False, 'message': 'La partie est déjà complète'})
         return
     # Ajoute le joueur à la bd
@@ -226,7 +236,7 @@ def join_game(data):
 def add_new_game(data):
     mode = data['mode']
     pseudo = data['pseudo']
-    conn = sqlite3.connect('2game.db')
+    conn = get_db()
     cursor = conn.cursor()
     cursor.execute("SELECT COUNT(*) FROM Partie")
     idp = cursor.fetchone()[0] + 1 #id de la partie qui correspond au numéro de la partie dans la db ce qui permet d'éviter d'avoir 2 id identiques
@@ -388,7 +398,7 @@ def abandon(data):
     player_pseudo = data['player_pseudo']
     players = app.config.get[f'joueurs_{game_id}']
     players.remove(f'{player_pseudo}')
-    conn = sqlite3.connect('2game.db')
+    conn = get_db()
     cursor = conn.cursor()
     update_request = """
         DELETE FROM Numéro_joueur
@@ -431,18 +441,7 @@ def handle_disconnect():
 
 players_in_rooms = {}
 
-@socketio.on('joinRoom')
-def handle_join_room(game_id):
-    join_room(game_id)
-    if game_id not in players_in_rooms:
-        players_in_rooms[game_id] = []
-    players_in_rooms[game_id].append(pseudo)  # Ajouter le joueur à la liste
-    print(f'Joueur {pseudo} a rejoint la room {game_id}')
 
-
-
-
-# Démarrer le serveur
-if __name__ == '__main__':
-    socketio.run(app, debug=True)
-
+if __name__ == "__main__":
+    # Pour ceux qui veulent lancer "python backend.py"
+    socketio.run(app, host="0.0.0.0", port=5050, debug=True)
