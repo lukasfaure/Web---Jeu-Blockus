@@ -254,6 +254,7 @@ def join_game(data):
 @socketio.on('create_game')
 # Connexion à la base de données et insertion d'une nouvelle partie
 def add_new_game(data):
+    print('create game lancée')
     mode = data['mode']
     pseudo = data['pseudo']
     conn = get_db()

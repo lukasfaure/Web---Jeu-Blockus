@@ -20,6 +20,7 @@ function createGame(mode) {
     // Émettre l'événement pour créer une partie
     const chemin = window.location.pathname;
     const pseudo = chemin.substring(3);
+    console.log('create game va p-e etre lancée')
     socket.emit('create_game', { mode: mode, pseudo: pseudo });
     socket.on('game_created', (data) => {
         if (data.success) {
