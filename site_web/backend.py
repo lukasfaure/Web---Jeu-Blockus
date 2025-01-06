@@ -186,6 +186,7 @@ def join_game(data):
     pseudo = data['pseudo']
     conn = sqlite3.connect('2game.db')
     cursor = conn.cursor()
+    mode = data['mode']
 
     # Vérifier si la partie existe
     cursor.execute("SELECT id_partie FROM Partie WHERE id_partie = ?", (game_id,))
@@ -203,7 +204,7 @@ def join_game(data):
     nombre_de_joueurs = nombre_de_joueurs[0]
     print(nombre_de_joueurs)
     # Sinon on prévient l'utilisateur
-    if nombre_de_joueurs >= 2:  # Si la partie est déjà pleine
+    if nombre_de_joueurs >= mode:  # Si la partie est déjà pleine
         emit('game_joined', {'success': False, 'message': 'La partie est déjà complète'})
         return
     # Ajoute le joueur à la bd
