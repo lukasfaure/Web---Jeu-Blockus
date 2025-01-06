@@ -79,3 +79,10 @@ socket.on('connect', () => {
 socket.on('disconnect', () => {
     console.log('Déconnecté du serveur WebSocket');
 });
+
+socket.on('lance_la_game', (data) => {
+    console.log('lance la game en cours');
+    const joueursJSON = JSON.stringify(data.joueurs);
+
+    window.location.href = `/game/solo/${encodeURIComponent(joueursJSON)}`
+});

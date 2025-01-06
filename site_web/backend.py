@@ -43,6 +43,12 @@ class Joueur:
         self.nom = nom
         self.numero = num
 
+    def to_dict(self):
+        return {
+            "nom": self.nom,
+            "numero": self.numero
+        }
+    
 class Board:
     def __init__(self, board_data, joueurs):
         self.board = board_data  
@@ -51,6 +57,10 @@ class Board:
         self.joueurs_passes = set()  # Ensemble des joueurs ayant passé leur tour
         self.partie_terminee = False
 
+    def board_create(self,taille=20):
+       
+        return [[0 for _ in range(taille)] for _ in range(taille)]
+    
     def joueur_suivant(self):
         """Passer au joueur suivant."""
         self.joueur_actuel = (self.joueur_actuel + 1) % len(self.joueurs)
@@ -95,11 +105,17 @@ def index():
     return render_template("Page_d_accueil.html")
 
 
-@app.route('/gametest')
-def gametest():
+@app.route('/game/solo/<joueurs>')
+def gametest(joueurs):
+    liste_joueurs = json.loads(joueurs)
+    
+    joueurs= [Joueur(d["nom"], d["numero"]) for d in liste_joueurs]
+    print(joueurs)
+    print('gametest activé')
     global board
-    board = [[0 for i in range(20)] for i in range(20)]
+    board = Board([[0 for i in range(20)] for i in range(20)],joueurs=joueurs)
     return render_template("page_jeu.html")
+
 
 # Route pour se connecter
 @app.route('/co', methods=['POST'])
@@ -264,19 +280,23 @@ def add_new_game(data):
     date = str(datetime.now())
     cursor.execute(requete_ajout_partie, (idp,date,board ))
     cursor.execute("INSERT INTO Numéro_joueur (Pseudo,id_partie,numéro_joueur) VALUES (?,?,1)", (pseudo,idp,))
-    """if mode == 'solo':
-        cursor.execute("INSERT INTO Numéro_joueur (Pseudo,id_partie,numéro_joueur) VALUES (?,?,2)", (IA1,idp,))
-        cursor.execute("INSERT INTO Numéro_joueur (Pseudo,id_partie,numéro_joueur) VALUES (?,?,3)", (IA2,idp,))
-        cursor.execute("INSERT INTO Numéro_joueur (Pseudo,id_partie,numéro_joueur) VALUES (?,?,4)", (IA3,idp,))
-
+    if mode == 'solo':
+        cursor.execute("INSERT INTO Numéro_joueur (Pseudo,id_partie,numéro_joueur) VALUES (?,?,2)", ('IA1',idp,))
+        cursor.execute("INSERT INTO Numéro_joueur (Pseudo,id_partie,numéro_joueur) VALUES (?,?,3)", ('IA2',idp,))
+        cursor.execute("INSERT INTO Numéro_joueur (Pseudo,id_partie,numéro_joueur) VALUES (?,?,4)", ('IA3',idp,))
+        # Créer les objets Joueur pour la classe
+        joueurs = [Joueur(pseudo, 1),Joueur("IA1", 2),Joueur("IA2", 3),Joueur("IA3", 4)]
+        
         # Validation des changements
         conn.commit()
-        print("Nouvelle partie ajoutée avec succès. ID: {idp}")
+        conn.close()
+        print(f"Nouvelle partie ajoutée avec succès. ID: {idp}")
 
         # Émettre une réponse vers le client pour rediriger
-        emit('game_created', {'success': True, 'game_id': idp}, broadcast=False)
+        emit('lance_la_game', {"joueurs":[joueur.to_dict() for joueur in joueurs]})
+        return
         # Fermeture de la connexion
-        conn.close()"""
+
     
     if mode == 'duo':
         # Validation des changements

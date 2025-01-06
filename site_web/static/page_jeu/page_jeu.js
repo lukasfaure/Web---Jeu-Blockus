@@ -1,3 +1,7 @@
+let joueur_actuel = 1
+
+console.log('Jeu prêt !')
+
 // Fonction pour jouer l'audio
 function playAudio() {
   var audio = document.getElementById('laMusique');
@@ -215,7 +219,7 @@ casesTableau.forEach(casesT => {
               piece: pieceDeplace.id, // Nom ou ID de la pièce
               row: row,
               column: column,
-              player: 4 // Utilisez une fonction dynamique pour le numéro du joueur si nécessaire
+              player: joueur_actuel // Utilisez une fonction dynamique pour le numéro du joueur si nécessaire
           });
 
           console.log("Tentative de placement : ", {
@@ -223,12 +227,16 @@ casesTableau.forEach(casesT => {
               piece: pieceDeplace.id,
               row: row,
               column: column,
-              player: 4
+              player: joueur_actuel
           });
       }
   });
 });
 
+socket.on('update_turn', (data) => {
+  joueur_actuel = data['joueur_actuel']
+  ;
+});
 
 // Écouter la réponse du backend sur la tentative de placement
 socket.on('placement_result', (data) => {
@@ -947,9 +955,7 @@ boutonTourner_t133.addEventListener("click", function() {
 
 
 
-socket.on('update_turn', (data) => {
-    console.log("C'est au tour du joueur :", data.joueur_actuel);
-});
+
 
 socket.on('player_passed', (data) => {
     console.log("Le joueur a passé :", data.joueur);
@@ -962,4 +968,9 @@ socket.on('player_abandoned', (data) => {
 socket.on('game_over', (data) => {
     console.log("Fin de la partie :", data.message);
     alert(data.message); // Affiche un message de fin de partie
+});
+
+socket.on('update_turn', (data) => {
+  joueur_actuel = data['joueur_actuel']
+  ;
 });
