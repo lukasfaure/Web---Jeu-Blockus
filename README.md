@@ -40,7 +40,7 @@ Listez les prérequis nécessaires pour utiliser ce projet (langages, dépendanc
 
 - **Langage(s) :**  Python 3.10
 - **Frameworks :**  Flask, socketio
-- **Dépendances :** Voir le fichier `requirements.txt` (si applicable).
+- **Dépendances :** Voir le fichier `requirements.txt`.
 
 
 ## Installation
