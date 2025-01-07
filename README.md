@@ -54,7 +54,7 @@ Listez les prérequis nécessaires pour utiliser ce projet (langages, dépendanc
    cd grp09
    ```
 
-2. Installez les dépendances (si applicable) :
+2. Installez les dépendances :
     ```bash
     pip install -r requirements.txt
     ```
@@ -72,8 +72,7 @@ Expliquez comment exécuter le projet.
        Executez:  python backend.py
     ```
 
-2. Autres instructions spécifiques à votre projet.
-        S’inscrire dans la base de données en appuyant sur Jouer (ou se connecter si on a déjà un compte)
+2. S’inscrire dans la base de données en appuyant sur Jouer (ou se connecter si on a déjà un compte)
     Cliquer sur « Solo », « Duo » ou « Trio » afin de démarrer le mode que l’on souhaite.
     Rejoindre une partie créer en utilisant le bouton « Rejoindre une partie » et en indiquant l’ID de la partie à rejoindre. 
 
