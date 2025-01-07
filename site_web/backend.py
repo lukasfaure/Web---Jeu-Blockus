@@ -412,7 +412,7 @@ def player_action(data):  # il faut rajouter action pass et si tous les joueurs 
             socketio.emit('placement_result', {'success': False, 'message': str(e)}, to=request.sid)
             return
     
-
+    board.joueur_suivant()
     n = board.joueur_actuel
     print(n)
     if mod ==1 :
