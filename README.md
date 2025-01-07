@@ -22,7 +22,6 @@ Bienvenue dans le projet **PPII - Semestre S5**. Ce projet est réalisé dans le
 - **Lukas Fauré** - [lukas.faure@telecomnancy.eu](mailto:lukas.faure@telecomnancy.eu)
 - **Senthuran Shanthoosh** - [shanthoosh.senthuran@telecomnancy.eu](mailto:shanthoosh.senthuran@telecomnancy.eu)
 - **Yanis STOUTAH** - [yanis.stoutah@telecomnancy.eu](mailto:yanis.stoutah@telecomnancy.eu)
-- ...
 
 
 ## Description du projet
