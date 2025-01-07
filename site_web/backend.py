@@ -9,6 +9,7 @@ import time
 import random
 from ia import *
 
+
 mod = None
 
 app = Flask(__name__)
@@ -40,14 +41,16 @@ def trouver_index_joueur(joueurs, numero):
 
 # Classe Joueur et Board
 class Joueur:
-    def __init__(self, nom, num):
+    def __init__(self, nom, num,est_ia):
         self.nom = nom
         self.numero = num
+        self.est_ia = est_ia
 
     def to_dict(self):
         return {
             "nom": self.nom,
-            "numero": self.numero
+            "numero": self.numero,
+            "est_ia": self.est_ia
         }
     
 class Board:
@@ -62,7 +65,7 @@ class Board:
         """Convertit un JSON en un objet Board."""
         board_dict = json.loads(board_json)
         self.board = board_dict.get("plateau")
-        self.joueurs = [Joueur(j["nom"], j["numero"]) for j in board_dict.get("joueurs", [])]
+        self.joueurs = [Joueur(j["nom"], j["numero"],j["est_ia"]) for j in board_dict.get("joueurs", [])]
         self.joueur_actuel = board_dict.get("joueur_actuel", 0)
         self.joueurs_passes = set(board_dict.get("joueurs_passes", []))
         self.partie_terminee = board_dict.get("partie_terminee", False)
@@ -82,12 +85,13 @@ class Board:
     
     def joueur_suivant(self):
         """Passer au joueur suivant."""
-        self.joueur_actuel = (self.joueur_actuel + 1)%4
+        self.joueur_actuel = (self.joueur_actuel % 4) + 1
 
 
     def joueur_actuel_numero(self):
         """Retourne le numéro du joueur actif."""
-        return self.joueurs[self.joueur_actuel].numero
+        
+        return self.joueur_actuel
 
     def retirer_joueur(self, numero):
         """Supprime un joueur par son numéro et ajuste l'index du joueur actif."""
@@ -109,11 +113,11 @@ class Board:
     def tous_passent(self):
         """Vérifie si tous les joueurs restants ont passé leur tour."""
         return len(self.joueurs_passes) == len(self.joueurs)
-    
-    def joueur_actuel_ia(self):
-        """vérifie si le joueur actuel est ia"""
-        return "IA" in self.joueurs[self.joueur_actuel].nom
 
+
+def est_tour_ia(board):
+    joueur_actuel = board.joueurs[board.joueur_actuel-1]
+    return joueur_actuel.est_ia
 
 #route principale
 @app.route('/')
@@ -125,7 +129,8 @@ def index():
 def game_test(joueurs):
     nom_de_la_room= 1 
     liste_joueurs = json.loads(joueurs)
-    joueurs= [Joueur(d["nom"], d["numero"]) for d in liste_joueurs]
+    joueurs= [Joueur(d["nom"], d["numero"],d["est_ia"]) for d in liste_joueurs]
+    print(joueurs)
     print(joueurs)
     print('gametest activé')
     global board
@@ -148,7 +153,7 @@ def rejoindre_la_room(nom_de_la_r):
 def gametest(joueurs,game_id,pseudo):
     liste_joueurs = json.loads(joueurs)
     
-    joueurs= [Joueur(d["nom"], d["numero"]) for d in liste_joueurs]
+    joueurs= [Joueur(d["nom"], d["numero"],d['est_ia']) for d in liste_joueurs]
     print(joueurs)
     print('gametest activé')
     global board
@@ -272,7 +277,7 @@ def join_game(data):
     if mode  == 'duo' :  # Si la partie est déjà pleine
         if  nombre_de_joueurs <= 4:
             print('juste avant game_joined en backend', nombre_de_joueurs)
-            joueurs.append(Joueur(pseudo, 4))
+            joueurs.append(Joueur(pseudo, 4,False))
             emit('game_joined', { 'success': True , 'nombre_de_joueurs':nombre_de_joueurs, 'game_id': game_id, 'pseudo':pseudo, 'messag': f"Bienvenue dans la partie {game_id} !"}, to=request.sid)
             return
         else :
@@ -329,7 +334,7 @@ def add_new_game(data):
         cursor.execute("INSERT INTO Numéro_joueur (Pseudo,id_partie,numéro_joueur) VALUES (?,?,3)", ('IA2',idp,))
         cursor.execute("INSERT INTO Numéro_joueur (Pseudo,id_partie,numéro_joueur) VALUES (?,?,4)", ('IA3',idp,))
         # Créer les objets Joueur pour la classe
-        joueurs = [Joueur(pseudo, 1),Joueur("IA1", 2),Joueur("IA2", 3),Joueur("IA3", 4)]
+        joueurs = [Joueur(pseudo, 1,False),Joueur("IA1", 2,True),Joueur("IA2", 3,True),Joueur("IA3", 4,True)]
         
         # Validation des changements
         conn.commit()
@@ -345,7 +350,7 @@ def add_new_game(data):
     if mode == 'duo':
         cursor.execute("INSERT INTO Numéro_joueur (Pseudo,id_partie,numéro_joueur) VALUES (?,?,2)", ('IA1',idp,))
         cursor.execute("INSERT INTO Numéro_joueur (Pseudo,id_partie,numéro_joueur) VALUES (?,?,3)", ('IA2',idp,))
-        joueurs = [Joueur(pseudo, 1),Joueur("IA1", 2),Joueur("IA2", 3),Joueur("IA3", 4)]
+        joueurs = [Joueur(pseudo, 1,False),Joueur("IA1", 2,True),Joueur("IA2", 3,True)]
         # Validation des changements
         conn.commit()
         print("Nouvelle partie ajoutée avec succès. ID: {idp}")
@@ -423,12 +428,14 @@ def player_action(data):  # il faut rajouter action pass et si tous les joueurs 
 
 
 @socketio.on('update_turnia')
-
 def update_turnia(data): 
-    global board  
-    if board.joueur_actuel_ia():
-        joueur_ia = board.joueur_actuel_numero()
-        jouer_tour_ia(board, joueur_ia)
+    global board
+    print(est_tour_ia(board))
+    if est_tour_ia(board):
+        joueur = board.joueur_actuel_numero() 
+        if joueur ==1 : 
+            return 
+        jouer_tour_ia( joueur)
         return
 
 """
@@ -482,7 +489,9 @@ def player_action(data): # il faut rajouter action pass et si tous les joueurs p
 
 
 @socketio.on('jouer_tour_ia')
-def jouer_tour_ia(board,joueur_ia):
+def jouer_tour_ia(joueur_ia):
+    global board
+    global mod
     niveau=['facile'] #pour l'instant
     try: 
         piece_choisie, placement = tour_ia(board,joueur_ia,niveau)
@@ -496,13 +505,18 @@ def jouer_tour_ia(board,joueur_ia):
             "row": row,
             "column": column
         })
-        
+        print(board.board)
     except ValueError as e:
         board.joueurs_passes.add(joueur_ia)  
         board.joueur_suivant()
         socketio.emit('ia_echoue', {
             "message": "L'IA n'a pas pu placer sa pièce."
         })
+    board.joueur_suivant()
+    if mod ==1 :
+         socketio.emit('update_turn',{ "joueur_actuel": board.joueur_actuel_numero()},to=request.sid)    
+
+
 
 
 @socketio.on('abandon_game')

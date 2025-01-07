@@ -1,6 +1,7 @@
 import random 
 from piece import *
 from fonctions_bases import *
+from backend import *
 
 def calculer_placeVide(board):
     a = 0
@@ -68,7 +69,7 @@ def tour_ia(board, joueur_ia, niveau):
                 for row in range(len(board.board)):
                     for column in range(len(board.board[0])):
                         try:
-                            board.board = place_piece(board.board, piece, column, row, joueur_ia)
+                            board.board = place_piece(board, piece, column, row, joueur_ia)
                             placement_succes = True
                             piece_choisie = piece_name
                             placement = row,column

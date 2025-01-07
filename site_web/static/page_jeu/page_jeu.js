@@ -1,7 +1,7 @@
-let joueur_actuel = 1
+let joueur_actuel = 0
 const socket = io(); // Initialiser la connexion Socket.IO
 console.log('Jeu prêt !')
-
+console.log("Le joueur est :", joueur_actuel)
 
 
 socket.on('connect', () => {
@@ -257,11 +257,6 @@ casesTableau.forEach(casesT => {
   });
 });
 
-socket.on('update_turn', (data) => {
-  joueur_actuel = data['joueur_actuel']
-  ;
-  socket.emit('update_turnia',(data))
-});
 
 // Écouter la réponse du backend sur la tentative de placement
 socket.on('placement_result', (data) => {
@@ -1009,6 +1004,8 @@ socket.on('update_turn', (data) => {
   joueur_actuel = data['joueur_actuel']
   ;
   console.log("JOUEUR:", joueur_actuel);
+  socket.emit('update_turnia',(data));
+  console.log("ia lancé")
 });
 
 socket.on('rejoindre_la_room_solo', (roomName) => {
