@@ -10,12 +10,15 @@ socket.on('player_joined', (data) => {
                 messageAutresJoueurs.innerHTML += `<p>${data.message}</p>`;
                 console.log('le message a été transféré au html')
                 nombre_de_joueurs = data['nombre_de_joueurs']
-                const joueursJSON = JSON.stringify(data.joueurs);
                 if (nombre_de_joueurs === 4) {
                     console.log('le lien de la partie se lance dans 1seconde')
+                    console.log('voici', data.joueurs);
                     setTimeout(() => {
-                        window.location.href = `/game/duo/${data.game_id}/${data.pseudo}/${encodeURIComponent(joueursJSON)}`;
-                    }, 1000);
+                        const joueursJSON = JSON.stringify(data.joueurs);
+                        const game_id = data.game_id
+                        const pseudo = data.pseudo
+                        window.location.href = `/game/duo/${game_id}/${pseudo}/${encodeURIComponent(joueursJSON)}`;
+                    }, 5000);
                 }
             } else {
                 // Si on veut juste ignorer, on ne fait rien

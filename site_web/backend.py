@@ -167,42 +167,6 @@ def inscription():
 # Route pour gérer une partie
 #@app.route('/game/<int:game_id>')
 
-def manage_game(game_id):
-    conn = get_db()
-    cursor = conn.cursor()
-    
-    # Vérifier si la partie existe
-    cursor.execute("SELECT * FROM Partie WHERE id_partie = ?", (game_id,))
-    partie = cursor.fetchone()
-
-    if not partie:
-        return render_template('partie_non_trouve.html')
-
-    # Vérifier l'état de la partie
-    if partie['état'] == "terminée":
-        return render_template('partie_finie.html')
-
-    # Charger les joueurs
-    cursor.execute("""
-        SELECT Joueur.Pseudo 
-        FROM Numéro_joueur
-        JOIN Joueur ON Numéro_joueur.Pseudo = Joueur.Pseudo
-        WHERE Numéro_joueur.id_partie = ?
-    """, (game_id,))
-    joueurs_data = cursor.fetchall()
-    joueurs = []
-    for row in joueurs_data:
-        joueurs.append(Joueur(nom=row['Pseudo'], num=i))
-        i += 1
-
-    # Charger la matrice (plateau de jeu)
-    board = json.loads(partie['Matrice'])
-
-    conn.close()
-
-    return render_template('game_page.html', game_id=game_id, board=board, joueurs=[joueur.nom for joueur in joueurs])
-
-
 
 @app.route('/game/duo/<game_id>/<pseudo>')
 def connexion_lobby(game_id, pseudo):
@@ -229,7 +193,7 @@ def rejoindre_la_room(data):
         join_room(nom_de_la_room)
         conn.commit()
         conn.close()
-        emit('player_joined', {'game_id':game_id, 'pseudo':pseudo,
+        emit('player_joined', {"joueurs":[joueur.to_dict() for joueur in joueurs], 'game_id':game_id, 'pseudo':pseudo, 
                                 'message': f"{pseudo} a rejoint la partie !", 'nombre_de_joueurs' : nombre_de_joueurs}, to=nom_de_la_room)
         print(nombre_de_joueurs)
         if nombre_de_joueurs == 4:
@@ -239,11 +203,7 @@ def rejoindre_la_room(data):
             """emit("connexion_au_jeu_duo",
                   {"joueurs":[joueur.to_dict() for joueur in joueurs],"game_id":game_id, "pseudo":pseudo,
                     "joueurs":[joueur.to_dict() for joueur in joueurs]})"""
-            conn.commit()
-            conn.close()
             return
-        conn.commit()
-        conn.close()
         return
 
     """if mode == 'trio':
@@ -383,38 +343,8 @@ def add_new_game(data):
         conn.close()
 
         print('fin de create game')
-# Événement Socket.IO pour démarrer une partie
-@socketio.on('start_game')
 
-def start_game(data):
-    game_id = data['game_id']
-    conn = get_db()
-    cursor = conn.cursor()
-
-    cursor.execute("SELECT Matrice FROM Partie WHERE id_partie = ?", (game_id,))
-    board = json.loads(cursor.fetchone()['Matrice'])
-
-    cursor.execute("""
-        SELECT Joueur.Pseudo 
-        FROM Numéro_joueur
-        JOIN Joueur ON Numéro_joueur.Pseudo = Joueur.Pseudo
-        WHERE Numéro_joueur.id_partie = ?
-    """, (game_id,))
-    joueurs_data = cursor.fetchall()
-    joueurs = []
-    for row in joueurs_data:
-        joueurs.append(Joueur(nom=row['Pseudo'], num=i))
-        i += 1
-    app.config['jouer_{game_id}'] = joueurs #permet de sauvegarder temporairement les joueurs et y accéder dans d'autres fonctions
-    # Initialiser le plateau et la partie
-    board = Board(board, joueurs)
-    app.config['board'] = board
-    # Émettre l'état initial du jeu
-    emit('update_board', {'board': board.board, 'joueurs': [joueur.nom for joueur in joueurs]})
-
-    conn.close()
-
-
+        
 # Événement Socket.IO pour gérer les actions des joueurs
 @socketio.on('player_action')
 
