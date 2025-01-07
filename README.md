@@ -16,7 +16,7 @@ Bienvenue dans le projet **PPII - Semestre S5**. Ce projet est réalisé dans le
 
 
 ## Membres du groupe
-Veuillez compléter cette section avec les noms des membres du groupe :
+
 
 - **Siccardi Clément** - [clement.siccardi@telecomnancy.eu](mailto:clement.siccardi@telecomnancy.eu)
 - **Lukas Fauré** - [lukas.faure@telecomnancy.eu](mailto:lukas.faure@telecomnancy.eu)
@@ -27,7 +27,7 @@ Veuillez compléter cette section avec les noms des membres du groupe :
 
 ## Description du projet
 
-Ajoutez ici une description du projet, ses objectifs, et toute autre information pertinente :
+
 
 - **Sujet :** Blokus
 - **Objectifs :** Jouer en multijoueur local à 3/2/1 + une ia ou plus 
@@ -36,7 +36,7 @@ Ajoutez ici une description du projet, ses objectifs, et toute autre information
 
 ## Prérequis
 
-Listez les prérequis nécessaires pour utiliser ce projet (langages, dépendances, etc.) :
+
 
 - **Langage(s) :**  Python 3.10
 - **Frameworks :**  Flask, socketio
@@ -59,12 +59,12 @@ Listez les prérequis nécessaires pour utiliser ce projet (langages, dépendanc
     pip install -r requirements.txt
     ```
 
-3. Autres étapes spécifiques à votre projet.
+
  
 
 ## Exécution
 
-Expliquez comment exécuter le projet.
+
 
 1. Lancer l'application :
 
