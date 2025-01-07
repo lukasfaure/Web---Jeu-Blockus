@@ -38,8 +38,8 @@ Ajoutez ici une description du projet, ses objectifs, et toute autre information
 
 Listez les prérequis nécessaires pour utiliser ce projet (langages, dépendances, etc.) :
 
-- **Langage(s) :** Ex. Python 3.10
-- **Frameworks :** Ex. Flask, socketio
+- **Langage(s) :**  Python 3.10
+- **Frameworks :**  Flask, socketio
 - **Dépendances :** Voir le fichier `requirements.txt` (si applicable).
 
 
