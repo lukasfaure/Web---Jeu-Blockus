@@ -1,6 +1,25 @@
 let joueur_actuel = 1
-
+const socket = io(); // Initialiser la connexion Socket.IO
 console.log('Jeu prêt !')
+
+
+
+socket.on('connect', () => {
+  console.log('Connecté au serveur Socket.IO');
+});
+
+socket.on('disconnect', () => {
+  console.log('Déconnecté du serveur Socket.IO');
+});
+
+socket.on('connect_error', (err) => {
+  console.error('Erreur de connexion :', err);
+});
+
+
+
+
+
 
 // Fonction pour jouer l'audio
 function playAudio() {
@@ -178,7 +197,7 @@ for (let i = 0; i < tailleLigne * tailleLigne; i++) {
 
 
 //DRAG AND DROP xD
-const socket = io(); // Initialiser la connexion Socket.IO
+
 
 // Déclarer `pieceDeplace` globalement pour suivre la pièce en cours
 let pieceDeplace = null;
@@ -212,9 +231,13 @@ casesTableau.forEach(casesT => {
           const dropIndex = parseInt(casesT.dataset.index); // Identifier la case cible
           const row = Math.floor(dropIndex / 20); // Calculer la ligne
           const column = dropIndex % 20; // Calculer la colonne
+          const chemin = window.location.pathname;
+            const mots_url = chemin.split('/');
+            const game_id = mots_url[3]; 
 
           // Envoyer les informations au backend pour validation
           socket.emit('player_action', {
+              "game_id":game_id,
               action_type: 'place_piece',
               piece: pieceDeplace.id, // Nom ou ID de la pièce
               row: row,
@@ -223,6 +246,7 @@ casesTableau.forEach(casesT => {
           });
 
           console.log("Tentative de placement : ", {
+              "game_id":game_id,
               action_type: 'place_piece',
               piece: pieceDeplace.id,
               row: row,
@@ -236,10 +260,12 @@ casesTableau.forEach(casesT => {
 socket.on('update_turn', (data) => {
   joueur_actuel = data['joueur_actuel']
   ;
+  socket.emit('update_turnia',(data))
 });
 
 // Écouter la réponse du backend sur la tentative de placement
 socket.on('placement_result', (data) => {
+  console.log("Réponse placement_result reçue :", data);
   if (data.success) {
       console.log("Placement validé :", data);
 
@@ -253,6 +279,15 @@ socket.on('placement_result', (data) => {
           if (vertClair) {
             vertClair.removeAttribute('id'); 
           }
+          const idPiece = pieceDeplace.id;
+          const pieceaRetirer = document.querySelectorAll('.piece');
+          const idretirer = idPiece.split('a')[0]; 
+          pieceaRetirer.forEach(piece => {
+              const id = piece.id;
+              if (id.startsWith(idretirer) && id !== idPiece) {
+                  piece.remove(); 
+              }
+            });
           pieceDeplace = null; // Réinitialiser après le placement
       }
   } else {
@@ -973,4 +1008,14 @@ socket.on('game_over', (data) => {
 socket.on('update_turn', (data) => {
   joueur_actuel = data['joueur_actuel']
   ;
+  console.log("JOUEUR:", joueur_actuel);
+});
+
+socket.on('rejoindre_la_room_solo', (roomName) => {
+  console.log("Rejoindre la room :", roomName);
+  socket.emit('rejoindre_la_room_solo', roomName);
+});
+
+socket.on('pas_tour',() => {
+  alert(`Ce n'est pas votre tour !`);
 });

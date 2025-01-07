@@ -66,7 +66,7 @@ def is_in_starting_corner(piece, row, column, player):
         return False  # Joueur invalide
 
     # Vérifier si la cellule se trouve dans le coin de départ
-    print("ici:",(actual_row, actual_col) == (target_row, target_col))
+    #print("ici:",(actual_row, actual_col) == (target_row, target_col))
     return (actual_row, actual_col) == (target_row, target_col)
 """
 def nexttocorner(board,piece,row,column,player): # verif qu'un coin de pièce touche bien un autre block allié 
@@ -104,17 +104,17 @@ def nexttocorner(board, piece, row, column, player):
                 # Calculer les coordonnées globales sur le plateau
                 global_row = row - c + x + p
                 global_col = column - (d - y) + q
-                print("(global_row,global_col)=",(global_row,global_col))
+                #print("(global_row,global_col)=",(global_row,global_col))
                 # Vérifie si les coordonnées sont dans les limites du plateau
                 if 0 <= global_row < len(board) and 0 <= global_col < len(board[0]):
                     # Vérifie si c'est un bloc allié
-                    print(board[global_row][global_col])
+                    #print(board[global_row][global_col])
                     if board[global_row][global_col] == player:
                         return True  # Un coin touche un bloc allié
     return False  # Aucun coin ne touche un bloc allié
 
 def has_common_face(board, piece, row, column, player):
-    print("hascommon",row,column)
+    #print("hascommon",row,column)
     """
     Vérifie si la pièce posée a une face commune avec une autre pièce du même joueur.
     """
@@ -136,13 +136,15 @@ def has_common_face(board, piece, row, column, player):
                     if 0 <= adj_row < len(board) and 0 <= adj_col < len(board[0]):
                         if board[adj_row][adj_col] == player:
                             # Log pour le débogage
-                            print(f"Face commune détectée : ({adj_row}, {adj_col}) avec joueur {player}")
+                            #print(f"Face commune détectée : ({adj_row}, {adj_col}) avec joueur {player}")
                             return True
     return False
 
 def IsValid(board,piece,row,column,player): # vérifie si un placement est valide
     (a,b) = most_left(piece)
     (c,d)= most_right_bottom(piece)
+    height = len(piece)
+    width = len(piece[0])
     
     if player == 1 : 
         height = len(piece)
@@ -205,7 +207,7 @@ def IsValid(board,piece,row,column,player): # vérifie si un placement est valid
     
 
     if has_common_face(board, piece, row, column, player):
-        print("Face commune détectée")
+        #print("Face commune détectée")
         return False
     
     # vérif si soit le block est placé dans le coin du joueur soit qu'il y ai un block allié dans un de ses coins
@@ -214,7 +216,7 @@ def IsValid(board,piece,row,column,player): # vérifie si un placement est valid
     (c, d) = most_right_bottom(piece)  # Coordonnées de la case en bas à droite de la pièce
     (a,b)= most_left(piece)
     if not (nexttocorner(board, piece, row, column, player) or is_in_starting_corner(piece,row,column,player)):
-        print("Aucun contact avec un coin")
+        #print("Aucun contact avec un coin")
         return False
 
 
@@ -271,21 +273,15 @@ def place_piece(board, piece, column, row, player):
     (c, d) = most_right_bottom(piece)
 
     # Vérifier si le placement est valide
-    print(IsValid(board, piece, y, x, player))
-    if IsValid(board, piece, y, x, player):
+    if IsValid(board.board, piece, y, x, player):
         # Parcourir la matrice de la pièce
         for i in range(height):
             for j in range(width):
                 if piece[i][j] == 1:  # Si la cellule de la pièce est occupée
                     # Calculer la position réelle sur le plateau
-                    board[y - (c - i)][x - (d - j)] = player
-        return board
+                    board.board[y - (c - i)][x - (d - j)] = player
+        return board.board
 
     # Lever une exception si le placement est invalide
     raise ValueError("Placement non valide")
      
-def get_matrice(nom, liste_tuples):
-    for item in liste_tuples:
-        if item[0] == nom:
-            return item[1]
-    return None

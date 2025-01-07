@@ -9,6 +9,7 @@ import time
 import random
 from ia import *
 
+mod = None
 
 app = Flask(__name__)
 socketio = SocketIO(app)
@@ -53,21 +54,36 @@ class Board:
     def __init__(self, board_data, joueurs):
         self.board = board_data  
         self.joueurs = joueurs  # Liste de joueurs (Joueur(nom, num))
-        self.joueur_actuel = 0  # Index du joueur actif (lié au numéro)
+        self.joueur_actuel = 1  # Index du joueur actif (lié au numéro)
         self.joueurs_passes = set()  # Ensemble des joueurs ayant passé leur tour
         self.partie_terminee = False
 
+    def jsontoboard(self, board_json):
+        """Convertit un JSON en un objet Board."""
+        board_dict = json.loads(board_json)
+        self.board = board_dict.get("plateau")
+        self.joueurs = [Joueur(j["nom"], j["numero"]) for j in board_dict.get("joueurs", [])]
+        self.joueur_actuel = board_dict.get("joueur_actuel", 0)
+        self.joueurs_passes = set(board_dict.get("joueurs_passes", []))
+        self.partie_terminee = board_dict.get("partie_terminee", False)
+
+    def to_dict(self):
+        return {
+        "plateau": self.board, 
+        "joueurs": [joueur.to_dict() for joueur in self.joueurs],  # Convertir chaque joueur en dict
+        "joueur_actuel": self.joueur_actuel,
+        "joueurs_passes": list(self.joueurs_passes),  # Convertir l'ensemble en liste pour JSON
+        "partie_terminee": self.partie_terminee
+        }
+    
     def board_create(self,taille=20):
        
         return [[0 for _ in range(taille)] for _ in range(taille)]
     
     def joueur_suivant(self):
         """Passer au joueur suivant."""
-        self.joueur_actuel = (self.joueur_actuel + 1) % len(self.joueurs)
-        while True:
-            self.joueur_actuel = (self.joueur_actuel + 1) % len(self.joueurs)
-            if self.joueurs[self.joueur_actuel].numero not in self.joueurs_passes:
-                break
+        self.joueur_actuel = (self.joueur_actuel + 1)%4
+
 
     def joueur_actuel_numero(self):
         """Retourne le numéro du joueur actif."""
@@ -107,14 +123,26 @@ def index():
 
 @app.route('/game/solo/<joueurs>')
 def game_test(joueurs):
+    nom_de_la_room= 1 
     liste_joueurs = json.loads(joueurs)
-    
     joueurs= [Joueur(d["nom"], d["numero"]) for d in liste_joueurs]
     print(joueurs)
     print('gametest activé')
     global board
+    global mod 
+    mod = 1
     board = Board([[0 for i in range(20)] for i in range(20)],joueurs=joueurs)
-    return render_template("page_jeu.html")
+    board.joueur_actuel = 1
+    print(nom_de_la_room)
+    socketio.emit('rejoindre_la_room_solo', nom_de_la_room)
+    return render_template("page_jeu.html",nom_de_la_room=nom_de_la_room)
+
+@socketio.on('rejoindre_la_room_solo')
+def rejoindre_la_room(nom_de_la_r):
+    room = nom_de_la_r
+    join_room(room)
+    print(f"Client {request.sid} a rejoint la room : {room}")
+    emit('room_joined', {'room': room}, to=request.sid)  # Réponse au client
 
 @app.route('/game/duo/<game_id>/<pseudo>/<joueurs>')
 def gametest(joueurs,game_id,pseudo):
@@ -125,9 +153,8 @@ def gametest(joueurs,game_id,pseudo):
     print('gametest activé')
     global board
     board = Board([[0 for i in range(20)] for i in range(20)],joueurs=joueurs)
+
     return render_template("page_jeu.html")
-
-
 # Route pour se connecter
 @app.route('/co', methods=['POST'])
 def connexion():
@@ -163,16 +190,14 @@ def inscription():
     return render_template("Page_d_accueil.html")
 
 
-    
-# Route pour gérer une partie
-#@app.route('/game/<int:game_id>')
-
 
 @app.route('/game/duo/<game_id>/<pseudo>')
 def connexion_lobby(game_id, pseudo):
     print(f"{game_id}")
     print('connexion au lobby')
     return render_template("lobby.html")
+
+
 
 @socketio.on('rejoindre_la_room')
 def rejoindre_la_room(data):
@@ -343,16 +368,28 @@ def add_new_game(data):
         conn.close()
 
         print('fin de create game')
+#
 
-        
+
 # Événement Socket.IO pour gérer les actions des joueurs
 @socketio.on('player_action')
 
 def player_action(data):  # il faut rajouter action pass et si tous les joueurs passent et le passage au tour suivant qui sont au dessus mais faut le faire en java et attendre d'avoir bien set up la création de partie 
     """Gère les actions des joueurs."""
+    global board
+    global mod
+    n = board.joueur_actuel
     action_type = data['action_type']
     game_id = data['game_id']
-    player = data['player']
+    player = board.joueur_actuel
+    print(n)
+    if mod ==1 :
+         socketio.emit('update_turn',{ "joueur_actuel": board.joueur_actuel_numero()},to=request.sid) 
+
+    if is_not_turn(player):
+          socketio.emit('pas_tour', to=request.sid)
+          return
+    
     if action_type == 'place_piece':
         buff = data['piece']
         piece_name = buff.split("-")[1]
@@ -361,17 +398,38 @@ def player_action(data):  # il faut rajouter action pass et si tous les joueurs 
         piece = GrapheDesRotations[piece_name]
 
         try:
-            # Tente de placer la pièce
-            new = place_piece(board, piece, column, row, player)
-            socketio.emit('placement_result', {'success': True,'index': row * 20 + column,'board': new  })
+            board.board = place_piece(board, piece, column, row, player)
+            print(board.board)
+            # Émettre un résultat de placement réussi
+            if mod ==1 :
+                     socketio.emit('placement_result',{'success': True, 'index': row * 20 + column,'player':player}, to=request.sid)
+            socketio.emit('placement_result',{'success': True, 'index': row * 20 + column,}, to=request.sid)
+            print(f'piece_placée{player}')
+            print(f"Événement 'placement_result' émis pour partie {game_id}, index: {row * 20 + column}")
+
         except ValueError as e:
             # En cas de placement invalide message d'erreur
             socketio.emit('placement_result', {'success': False, 'message': str(e)}, to=request.sid)
             return
+    
 
-    board.joueur_suivant()
-    socketio.emit('update_turn', {"joueur_actuel": board.joueur_actuel_numero()}, room=f'partie_{game_id}')
+    n = board.joueur_actuel
+    print(n)
+    if mod ==1 :
+         socketio.emit('update_turn',{ "joueur_actuel": board.joueur_actuel_numero()},to=request.sid)    
 
+    socketio.emit(
+        'update_turn',{ "joueur_actuel": board.joueur_actuel_numero()},room=f'partie_{game_id}')
+
+
+@socketio.on('update_turnia')
+
+def update_turnia(data): 
+    global board  
+    if board.joueur_actuel_ia():
+        joueur_ia = board.joueur_actuel_numero()
+        jouer_tour_ia(board, joueur_ia)
+        return
 
 """
 def player_action(data): # il faut rajouter action pass et si tous les joueurs passent et le passage au tour suivant
@@ -388,7 +446,7 @@ def player_action(data): # il faut rajouter action pass et si tous les joueurs p
     if board.joueur_actuel_est_ia():
         joueur_ia = board.joueur_actuel_numero()
         jouer_tour_ia(board, joueur_ia)
-        return+
+        return
 
     if action_type == 'pass':
         board.joueurs_passes.add(joueur_nom)
@@ -430,8 +488,8 @@ def jouer_tour_ia(board,joueur_ia):
         piece_choisie, placement = tour_ia(board,joueur_ia,niveau)
         row, column = placement  
         piece = GrapheDesRotations[piece_choisie]
-        board.board = place_piece(board.board, piece, row, column, joueur_ia)
-        
+        board.board = place_piece(board, piece, row, column, joueur_ia)
+        print(f'ia_piece_placée{joueur_ia}')
         socketio.emit('ia_joue', {
             "joueur": joueur_ia,
             "piece_choisie": piece_choisie,
@@ -440,6 +498,8 @@ def jouer_tour_ia(board,joueur_ia):
         })
         
     except ValueError as e:
+        board.joueurs_passes.add(joueur_ia)  
+        board.joueur_suivant()
         socketio.emit('ia_echoue', {
             "message": "L'IA n'a pas pu placer sa pièce."
         })
@@ -499,7 +559,15 @@ def handle_disconnect():
 
 players_in_rooms = {}
 
+def is_not_turn(player):
+    global board
+    print("player=",player)
+    return not(player == board.joueur_actuel)
+
+
+
 
 if __name__ == "__main__":
     # Pour ceux qui veulent lancer "python backend.py"
     socketio.run(app, host="0.0.0.0", port=5050, debug=True)
+    
