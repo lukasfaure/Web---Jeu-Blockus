@@ -73,4 +73,7 @@ Expliquez comment exécuter le projet.
     ```
 
 2. Autres instructions spécifiques à votre projet.
-        inscrivez vous pour jouer 
+        S’inscrire dans la base de données en appuyant sur Jouer (ou se connecter si on a déjà un compte)
+    Cliquer sur « Solo », « Duo » ou « Trio » afin de démarrer le mode que l’on souhaite.
+    Rejoindre une partie créer en utilisant le bouton « Rejoindre une partie » et en indiquant l’ID de la partie à rejoindre. 
+
