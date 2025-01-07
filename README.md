@@ -30,7 +30,7 @@ Veuillez compléter cette section avec les noms des membres du groupe :
 Ajoutez ici une description du projet, ses objectifs, et toute autre information pertinente :
 
 - **Sujet :Blokus** 
-- **Objectifs :** Jouer en multijoueur local à 3 + une ia 
+- **Objectifs :** Jouer en multijoueur local à 3/1/1 + une ia ou plus 
 - **Technologies utilisées :** Python : socketio et flask, CSS, html, JavaScript
 
 
