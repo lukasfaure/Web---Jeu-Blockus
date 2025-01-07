@@ -40,7 +40,7 @@ function joinGame(mode) {
     const chemin = window.location.pathname;            // Récuperer le pseudo du compte
     const pseudo = chemin.substring(3);
     console.log('le java se lance');
-    socket.emit('join_game', { mode: mode, game_id: game_id, pseudo: pseudo });
+    socket.emit('join_game', { 'mode': mode, 'game_id': game_id, pseudo: pseudo });
     socket.on('game_joined', (data) => {
         if (data.success) {
             console.log(data.messag);  
@@ -58,8 +58,8 @@ function joinGame(mode) {
         });
     };
 
-    socket.on('player_joined', (data) => {
-        console.log('player_joined est activé');
+    /*socket.on('player_joined', (data) => {
+        console.log('player_joined est activé!!!');
         console.log(data.message); 
             const messageAutresJoueurs = document.getElementById('message');
             if (messageAutresJoueurs) {
@@ -67,11 +67,20 @@ function joinGame(mode) {
                 console.log(data.message);
                 messageAutresJoueurs.innerHTML += `<p>${data.message}</p>`;
                 console.log('le message a été transféré au html')
+                nombre_de_joueurs = data['nombre_de_joueurs']
+                print(nombre_de_joueurs)
+                if (nombre_de_joueurs === 4) {
+                    console.log('le lien de la partie se lance dans 1seconde')
+                    setTimeout(() => {
+                        window.location.href = `/game/duo/${data.game_id}/${data.pseudo}/${encodeURIComponent(joueursJSON)}`;
+                    }, 1000);
+                }
+                    
             } else {
                 // Si on veut juste ignorer, on ne fait rien
                 // ou bien on log un message: console.log("Pas de #message dans cette page");
             }
-        });
+        });*/
 
 socket.on('connect', () => {
     console.log('Connecté au serveur WebSocket');

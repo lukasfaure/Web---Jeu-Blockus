@@ -106,7 +106,18 @@ def index():
 
 
 @app.route('/game/solo/<joueurs>')
-def gametest(joueurs):
+def game_test(joueurs):
+    liste_joueurs = json.loads(joueurs)
+    
+    joueurs= [Joueur(d["nom"], d["numero"]) for d in liste_joueurs]
+    print(joueurs)
+    print('gametest activé')
+    global board
+    board = Board([[0 for i in range(20)] for i in range(20)],joueurs=joueurs)
+    return render_template("page_jeu.html")
+
+@app.route('/game/duo/<game_id>/<pseudo>/<joueurs>')
+def gametest(joueurs,game_id,pseudo):
     liste_joueurs = json.loads(joueurs)
     
     joueurs= [Joueur(d["nom"], d["numero"]) for d in liste_joueurs]
@@ -199,38 +210,54 @@ def connexion_lobby(game_id, pseudo):
     print('connexion au lobby')
     return render_template("lobby.html")
 
-players_in_lobby = {}
 @socketio.on('rejoindre_la_room')
 def rejoindre_la_room(data):
     print('REJOINDRE LA ROOM')
+    global joueurs
     game_id=data['game_id']
     pseudo=data['pseudo']
-    mode=data['mode']
-    mod=0
+    mode= data['mode']
+    conn = get_db()
+    cursor = conn.cursor()
+    cursor.execute("SELECT COUNT(*) FROM Numéro_joueur WHERE id_partie = ?", (game_id,))
+    nbr_joueurs = cursor.fetchone()
+    nombre_de_joueurs = nbr_joueurs[0]
+    print(nombre_de_joueurs)
+
     if mode == 'duo':
-        mod=2
-    if mode == 'trio':
-        mod=3
-    nom_de_la_room=f"Lobby n°{game_id}"
-    join_room(nom_de_la_room)
+        nom_de_la_room=f"Lobby n°{game_id}"
+        join_room(nom_de_la_room)
+        conn.commit()
+        conn.close()
+        emit('player_joined', {'game_id':game_id, 'pseudo':pseudo,
+                                'message': f"{pseudo} a rejoint la partie !", 'nombre_de_joueurs' : nombre_de_joueurs}, to=nom_de_la_room)
+        print(nombre_de_joueurs)
+        if nombre_de_joueurs == 4:
+            print(f"Vous avez rejoint la {nom_de_la_room}")
+            time.sleep(2)
+            print('fin du sleep')
+            """emit("connexion_au_jeu_duo",
+                  {"joueurs":[joueur.to_dict() for joueur in joueurs],"game_id":game_id, "pseudo":pseudo,
+                    "joueurs":[joueur.to_dict() for joueur in joueurs]})"""
+            conn.commit()
+            conn.close()
+            return
+        conn.commit()
+        conn.close()
+        return
 
-    if game_id not in players_in_lobby:
-        players_in_lobby[game_id] = []
-    
-    players_in_lobby[game_id].append(pseudo)
-
-     # Si tout les joueurs sont dans le lobby, démarrer la partie
-    if len(players_in_lobby[game_id]) == mod:
-        print(f"Tout joueurs sont dans la room {nom_de_la_room}. Démarrage de la partie.")
-        emit('start_game', {'game_id': game_id}, to=nom_de_la_room)
+    """if mode == 'trio':
+        nom_de_la_room=f"Lobby n°{game_id}"
+        join_room(nom_de_la_room)
 
     user_rooms = rooms(request.sid)  # Liste des rooms associées à cet utilisateur
     print(f"Rooms for user {request.sid}: {user_rooms}")
     print(f"Vous avez rejoint la {nom_de_la_room}")
-    emit('player_joined', {'message': f"{pseudo} a rejoint la partie !"}, to=nom_de_la_room)
+    emit('player_joined', {'message': f"{pseudo} a rejoint la partie !"}, to=nom_de_la_room)"""
 
 @socketio.on('join_game')
 def join_game(data):
+    global joueurs
     game_id = data['game_id']
     pseudo = data['pseudo']
     conn = get_db()
@@ -247,17 +274,29 @@ def join_game(data):
     id_partie = id_partie[0]
     # Vérifier si la partie est déjà complète
     cursor.execute("SELECT COUNT(*) FROM Numéro_joueur WHERE id_partie = ?", (game_id,))
-    nombre_de_joueurs = cursor.fetchone()
-    print(nombre_de_joueurs)
-    nombre_de_joueurs = nombre_de_joueurs[0]
-    print(nombre_de_joueurs)
-    # Sinon on prévient l'utilisateur
-    if nombre_de_joueurs >= mode :  # Si la partie est déjà pleine
-        emit('game_joined', {'success': False, 'message': 'La partie est déjà complète'})
-        return
-    # Ajoute le joueur à la bd
+    nbr_joueurs = cursor.fetchone()
+    nombre_de_joueurs = nbr_joueurs[0]
+    print('juste avant la bd', nombre_de_joueurs)
     cursor.execute("INSERT INTO Numéro_joueur (Pseudo, id_partie,numéro_joueur) VALUES (?, ?, ?)", 
                    (pseudo,game_id,nombre_de_joueurs + 1))
+    conn.commit()
+    conn.close()
+    nombre_de_joueurs = nombre_de_joueurs + 1
+    print(nombre_de_joueurs)
+    # Sinon on prévient l'utilisateur
+    if mode  == 'duo' :  # Si la partie est déjà pleine
+        if  nombre_de_joueurs <= 4:
+            print('juste avant game_joined en backend', nombre_de_joueurs)
+            joueurs.append(Joueur(pseudo, 4))
+            emit('game_joined', { 'success': True , 'nombre_de_joueurs':nombre_de_joueurs, 'game_id': game_id, 'pseudo':pseudo, 'messag': f"Bienvenue dans la partie {game_id} !"}, to=request.sid)
+            return
+        else :
+            emit('game_joined', {'success': False, 'message': 'La partie est déjà complète'})
+        return
+    if mode == 'trio':
+        pass
+    else :
+        return 'nothing'
 
     conn.commit()
     conn.close()
@@ -272,6 +311,7 @@ def join_game(data):
 @socketio.on('create_game')
 # Connexion à la base de données et insertion d'une nouvelle partie
 def add_new_game(data):
+    global joueurs
     print('create game lancée')
     mode = data['mode']
     pseudo = data['pseudo']
@@ -294,7 +334,7 @@ def add_new_game(data):
             "INSERT INTO Numéro_joueur (id_partie, Pseudo) VALUES (?, ?)",
             (idp, f"Joueur{i}")
         )"""
-    
+
     # Exécution de la requête d'insertion
     date = str(datetime.now())
     cursor.execute(requete_ajout_partie, (idp,date,board ))
@@ -320,16 +360,17 @@ def add_new_game(data):
     if mode == 'duo':
         cursor.execute("INSERT INTO Numéro_joueur (Pseudo,id_partie,numéro_joueur) VALUES (?,?,2)", ('IA1',idp,))
         cursor.execute("INSERT INTO Numéro_joueur (Pseudo,id_partie,numéro_joueur) VALUES (?,?,3)", ('IA2',idp,))
+        joueurs = [Joueur(pseudo, 1),Joueur("IA1", 2),Joueur("IA2", 3),Joueur("IA3", 4)]
         # Validation des changements
         conn.commit()
         print("Nouvelle partie ajoutée avec succès. ID: {idp}")
         #On rejoint la salle du lobby
         # Émettre une réponse vers le client pour rediriger
-        emit('game_created', {'success': True, 'pseudo': pseudo, 'game_id': idp}, broadcast=False)
+        emit('game_created', {'success': True, 'pseudo': pseudo, 'game_id': idp,"joueurs":[joueur.to_dict() for joueur in joueurs]},  broadcast=False)
         # Fermeture de la connexion
         conn.close()
 
-if mode == 'trio':
+    if mode == 'trio':
         cursor.execute("INSERT INTO Numéro_joueur (Pseudo,id_partie,numéro_joueur) VALUES (?,?,2)", ('IA1',idp,))
         
         # Validation des changements
@@ -417,7 +458,7 @@ def player_action(data): # il faut rajouter action pass et si tous les joueurs p
     if board.joueur_actuel_est_ia():
         joueur_ia = board.joueur_actuel_numero()
         jouer_tour_ia(board, joueur_ia)
-        return
+        return+
 
     if action_type == 'pass':
         board.joueurs_passes.add(joueur_nom)
