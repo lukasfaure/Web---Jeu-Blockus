@@ -21,7 +21,7 @@ Veuillez compléter cette section avec les noms des membres du groupe :
 - **Siccardi Clément** - [clement.siccardi@telecomnancy.eu](mailto:clement.siccardi@telecomnancy.eu)
 - **Lukas Fauré** - [lukas.faure@telecomnancy.eu](mailto:lukas.faure@telecomnancy.eu)
 - **Senthuran Shanthoosh** - [shanthoosh.senthuran@telecomnancy.eu](mailto:shanthoosh.senthuran@telecomnancy.eu)
-- **Yanis STOUTAH ** - [yanis.stoutah@telecomnancy.eu](mailto:yanis.stoutah@telecomnancy.eu)
+- **Yanis STOUTAH** - [yanis.stoutah@telecomnancy.eu](mailto:yanis.stoutah@telecomnancy.eu)
 - ...
 
 
@@ -30,8 +30,8 @@ Veuillez compléter cette section avec les noms des membres du groupe :
 Ajoutez ici une description du projet, ses objectifs, et toute autre information pertinente :
 
 - **Sujet :Blokus** 
-- **Objectifs :**
-- **Technologies utilisées :**
+- **Objectifs :** Jouer en multijoueur local à 3 + une ia 
+- **Technologies utilisées :** Python : socketio et flask, CSS, html, JavaScript
 
 
 ## Prérequis
@@ -39,20 +39,19 @@ Ajoutez ici une description du projet, ses objectifs, et toute autre information
 Listez les prérequis nécessaires pour utiliser ce projet (langages, dépendances, etc.) :
 
 - **Langage(s) :** Ex. Python 3.10
-- **Frameworks :** Ex. Flask, Django, etc.
+- **Frameworks :** Ex. Flask, socketio
 - **Dépendances :** Voir le fichier `requirements.txt` (si applicable).
 
 
 ## Installation
 
-Expliquez comment installer le projet sur une machine locale.
 
 ### Étapes générales :
 
 1. Clonez ce dépôt :
    ```bash
-   git clone https://gibson.telecomnancy.univ-lorraine.fr/projets/2425/ppii-s5/grpXX
-   cd grpXX
+   git clone https://gibson.telecomnancy.univ-lorraine.fr/projets/2425/ppii-s5/grp09
+   cd grp09
    ```
 
 2. Installez les dépendances (si applicable) :
@@ -61,7 +60,7 @@ Expliquez comment installer le projet sur une machine locale.
     ```
 
 3. Autres étapes spécifiques à votre projet.
-
+ 
 
 ## Exécution
 
@@ -70,7 +69,8 @@ Expliquez comment exécuter le projet.
 1. Lancer l'application :
 
     ```bash
-    python main.py
+       Executez:  python backend.py
     ```
 
 2. Autres instructions spécifiques à votre projet.
+        inscrivez vous pour jouer 

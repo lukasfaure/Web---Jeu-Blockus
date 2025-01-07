@@ -1,0 +1,46 @@
+.btn_retour {
+    position: fixed;
+    bottom: 100px;
+    left: 20px;
+    background-color: #5d3a02;
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    font-size: 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    text-transform: uppercase;   /*met en majuscule */
+    transition: background-color 0.3s ease;
+
+}
+
+.btn_retour:hover {
+    background-color: #743c04;   /*quand on passe dessous il devient plus foncé */
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-size: cover;
+    background-repeat: no-repeat;
+    object-fit: cover;
+    position: fixed;
+    height: 100vh;
+}
+
+.containeur{
+    text-align: center;
+    color: white;
+    font-family:Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    
+}
+
+img{
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -1;
+}
